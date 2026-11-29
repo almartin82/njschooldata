@@ -28,6 +28,5 @@ Vector of valid grades (may include character values like "ALG1")
 get_valid_grades("njask", 2010)
 #> [1] 3 4 5 6 7 8
 get_valid_grades("parcc", 2023)
-#>  [1] "3"    "4"    "5"    "6"    "7"    "8"    "9"    "10"   "ALG1" "GEO" 
-#> [11] "ALG2"
+#>  [1] "3"    "4"    "5"    "6"    "7"    "8"    "9"    "ALG1" "GEO"  "ALG2"
 ```

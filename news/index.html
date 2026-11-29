@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">njschooldata</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,10 @@
       <small>Source: <a href="https://github.com/almartin82/njschooldata/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.5" id="njschooldata-0115">njschooldata 0.11.5<a class="anchor" aria-label="anchor" href="#njschooldata-0115"></a></h2>
+<ul><li>Assessment 2022-2025 is now served from held workbooks. The request grid asked for a grade-10 ELA workbook NJDOE does not list for those years, so <code><a href="../reference/fetch_all_parcc.html">fetch_all_parcc()</a></code> failed by default and the years read as live. ELA grades now come from one rule (3-11 through 2018, 3-10 in 2019, 3-9 from 2022), used by the grid, <code><a href="../reference/get_valid_grades.html">get_valid_grades()</a></code>, parameter validation and <code><a href="../reference/calculate_agg_parcc_prof.html">calculate_agg_parcc_prof()</a></code>. The four gap rows added in 0.11.4 are removed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.11.4" id="njschooldata-0114">njschooldata 0.11.4<a class="anchor" aria-label="anchor" href="#njschooldata-0114"></a></h2>
 <ul><li>Add 181 original PARCC/NJSLA publisher workbooks for 2015-2019 and 2022-2026 to the verified release store, using the existing assessment parser.</li>

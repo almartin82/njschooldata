@@ -207,11 +207,11 @@ alg1_2024 <- fetch_parcc(
 
 ### Available Grade Levels
 
-| Subject      | PARCC (2015-2018) | NJSLA (2019+)   |
-|--------------|-------------------|-----------------|
-| ELA          | Grades 3-11       | Grades 3-10     |
-| Math         | Grades 3-8        | Grades 3-8      |
-| Math Courses | ALG1, GEO, ALG2   | ALG1, GEO, ALG2 |
+| Subject      | PARCC (2015-2018) | NJSLA (2019+)                      |
+|--------------|-------------------|------------------------------------|
+| ELA          | Grades 3-11       | Grades 3-10 in 2019, 3-9 from 2022 |
+| Math         | Grades 3-8        | Grades 3-8                         |
+| Math Courses | ALG1, GEO, ALG2   | ALG1, GEO, ALG2                    |
 
 ### Legacy Assessments (2004-2014)
 
@@ -412,7 +412,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] purrr_1.2.2         dplyr_1.2.1         njschooldata_0.11.4
+#> [1] purrr_1.2.2         dplyr_1.2.1         njschooldata_0.11.5
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] rappdirs_0.3.4    sass_0.5.0        generics_0.1.4    tidyr_1.3.2      
