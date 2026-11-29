@@ -2767,6 +2767,2721 @@
         "file_id": "njschooldata-sped-2018"
       },
       "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-10"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-10"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-ela-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-ela-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2015-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2015-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-10"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-10"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-ela-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-ela-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2016-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2016-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-10"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-10"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-ela-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-ela-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2017-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2017-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-10"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-10"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-ela-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-ela-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2018-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2018-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-ela-10"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-ela-10"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-science-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-science-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-science-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-science-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2019-science-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2019-science-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-science-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-science-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-science-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-science-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2022-science-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2022-science-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-science-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-science-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-science-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-science-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2023-science-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2023-science-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-science-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-science-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-science-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-science-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2024-science-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2024-science-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-science-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-science-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-science-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-science-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2025-science-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2025-science-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-ela-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-ela-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-ela-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-ela-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-ela-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-ela-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-ela-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-ela-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-ela-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-ela-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-ela-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-ela-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-ela-9"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-ela-9"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-ALG1"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-ALG1"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-GEO"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-GEO"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-math-ALG2"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-math-ALG2"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-science-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-science-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-science-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-science-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-assessment-2026-science-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "njschooldata-assessment-2026-science-11"
+      },
+      "workspace_bytes": 0
     }
   ],
   "schema_version": "source-validation-contract/v2",

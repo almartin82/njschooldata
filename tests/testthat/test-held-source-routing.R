@@ -33,7 +33,7 @@ test_that("held workbook URLs bypass publisher transport on every call", {
       file.copy(source_adapter_fixture("spr-district-2025.xlsx"), destination)
       invisible(destination)
     }, .package = "njschooldata")
-  arts <- Filter(function(a) a$storage$tag %in% c("sources-2026-11-10", "sources-2026-11-28-wp1") &&
+  arts <- Filter(function(a) a$storage$tag %in% c("sources-2026-11-10", "sources-2026-11-28-wp1", "sources-2026-11-28-wp2", "sources-2026-11-28-wp3") &&
                    a$publisher_identity$source_type == "xlsx",
                  .nj_release_documents()$manifest$artifacts)
   for (a in arts) {

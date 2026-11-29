@@ -1,3 +1,14 @@
+# njschooldata 0.11.4
+
+* Add 181 original PARCC/NJSLA publisher workbooks for 2015-2019 and 2022-2026
+  to the verified release store, using the existing assessment parser.
+* Correct the 2019 science URLs to NJDOE's linked `SC05.xlsx`, `SC08.xlsx` and
+  `SC11.xlsx` workbooks. These files are published and parse normally.
+* Record the unpublished grade-10 ELA workbook requests for 2022-2025 as gaps.
+  The other workbooks are held; those four incomplete request grids remain live.
+* Held-source tests retain access to warm source stores when parsed caches are
+  isolated.
+
 # njschooldata 0.11.3
 
 * Hold the original IDEA-618 classification archives for end years 2015-2018

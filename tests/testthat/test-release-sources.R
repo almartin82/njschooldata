@@ -17,10 +17,10 @@ small_url <- paste0(
 test_that("the release contract validates and pins every file to one immutable release", {
   docs <- njschooldata:::.nj_release_documents()
   arts <- docs$manifest$artifacts
-  expect_length(arts, 184L)
+  expect_length(arts, 365L)
   storage <- lapply(arts, `[[`, "storage")
   expect_true(all(vapply(storage, `[[`, "", "backend") == "release_asset"))
-  expect_setequal(vapply(storage, `[[`, "", "tag"), c("sources-2026-11-08", "sources-2026-11-10", "sources-2026-11-28-wp1", "sources-2026-11-28-wp2"))
+  expect_setequal(vapply(storage, `[[`, "", "tag"), c("sources-2026-11-08", "sources-2026-11-10", "sources-2026-11-28-wp1", "sources-2026-11-28-wp2", "sources-2026-11-28-wp3"))
   expect_false(anyDuplicated(vapply(arts, `[[`, "", "sha256")) > 0)
   expect_false(anyDuplicated(vapply(storage, `[[`, "", "asset_name")) > 0)
   urls <- vapply(arts, `[[`, "", "source_identity")

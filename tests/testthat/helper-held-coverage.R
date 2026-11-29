@@ -1,6 +1,12 @@
 # Exercise locally available cells through their real fetchers, while recording
 # acquisition at the boundary independently of the registry's declarations.
 expect_nj_held_cells <- function(types = NULL) {
+  # Keep an existing configured source store, or use the shared store rather
+  # than the suite's empty parsed-cache directory. Explicit source roots win.
+  source_root <- .historical_root(.nj_release_root())
+  if (!file.exists(file.path(source_root, "STORE-V1")) &&
+      !dir.exists(file.path(source_root, "blobs"))) source_root <- .historical_root()
+  withr::local_envvar(STATE_SCHOOLDATA_HISTORICAL_ROOT = source_root)
   withr::local_options(njschooldata.release_sources = TRUE,
                        njschooldata.workbook_cache = FALSE)
   withr::local_envvar(c(http_proxy = "http://127.0.0.1:9", https_proxy = "http://127.0.0.1:9",

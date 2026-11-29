@@ -173,8 +173,7 @@ for (spec in parcc_math_g4_pins) {
 test_that("fetch_parcc works for standard ELA grades in 2024", {
   skip_if_no_live_tests()
 
-  # NJSLA 2019+ has grades 3-9 for ELA (10 and 11 may not be available)
-  # Grade 10 ELA was discontinued starting 2024
+  # NJDOE's 2024 download index links ELA workbooks for grades 3-9.
   for (grade in 3:9) {
     p <- tryCatch(
       fetch_parcc(2024, grade, "ela"),

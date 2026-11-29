@@ -5,6 +5,7 @@ live-baseline run may be reused with --reuse; otherwise re-pull each source.
 Run the fetchers on the captured bytes before publishing and compare held output
 against those live baselines afterward.
 Missing publications are reported individually, never inferred as empty data.
+Use a fresh --tag for each batch: published releases are immutable.
 """
 import argparse
 import csv
@@ -60,7 +61,7 @@ def main():
     parser.add_argument("--reuse", action="store_true")
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--register-existing", action="store_true")
-    parser.add_argument("--tag", default="sources-2026-11-28-wp2")
+    parser.add_argument("--tag", required=True)
     args = parser.parse_args()
     base = ROOT / "inst/extdata/source-contract/contracts/new_jersey_release_sources"
     manifest = json.loads((base / "artifact-manifest.json").read_text())
@@ -110,9 +111,12 @@ def main():
         existing = subprocess.run(["gh", "release", "view", args.tag, "--repo", REPO],
                                   capture_output=True)
         if existing.returncode:
+            notes = ("Unmodified NJDOE IDEA-618 public-reporting archives."
+                     if args.family == "sped" else
+                     "Unmodified NJDOE PARCC/NJSLA publisher workbooks.")
             gh("release", "create", args.tag, "--repo", REPO, "--draft",
                "--title", "NJDOE source files " + args.tag, "--notes",
-               "Unmodified NJDOE IDEA-618 archives and PARCC/NJSLA publisher workbooks.")
+               notes)
         release = json.loads(gh("release", "view", args.tag, "--repo", REPO,
                                 "--json", "assets"))
         uploaded = {a["name"] for a in release["assets"]}

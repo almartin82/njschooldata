@@ -425,8 +425,8 @@ source_host_allowlist <- function() {
   subject_prefix <- switch(subject,
     ela = "ELA",
     math = "MAT",
-    # NJDOE names the science files SC05/SC08/SC11 (2021-22 on); the 2018-19 results
-    # were published as PDF reports only, so a 2019 science request has no xlsx to find.
+    # The linked 2019 science workbooks use short SC05/SC08/SC11 filenames;
+    # later releases add the NJSLA and school-year suffix.
     science = "SC",
     stop("`subject` must be one of: ela, math, science.", call. = FALSE)
   )
@@ -470,7 +470,9 @@ source_host_allowlist <- function() {
   }
 
   year_suffix <- paste0(end_year - 1L, "-", substr(end_year, 3, 4))
-  filename <- if (end_year == 2019 || end_year >= 2025) {
+  filename <- if (end_year == 2019 && subject == "science") {
+    paste0(subject_prefix, grade_token, ".xlsx")
+  } else if (end_year == 2019 || end_year >= 2025) {
     paste0(subject_prefix, grade_token, "%20NJSLA%20DATA%20",
            year_suffix, ".xlsx")
   } else {

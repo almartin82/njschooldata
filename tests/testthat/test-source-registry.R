@@ -1,3 +1,11 @@
+test_that("2019 science uses the publisher's linked workbook filenames", {
+  local_nj_offline_transport()
+  for (grade in c(5L, 8L, 11L)) {
+    expect_identical(resolve_source_url("parcc", 2019L, grade = grade, subject = "science"),
+      sprintf("https://www.nj.gov/education/assessment/results/reports/1819/spring/SC%02d.xlsx", grade))
+  }
+})
+
 test_that("the source registry owns verified boundary and skipped years", {
   expect_equal(get_valid_years("enrollment"), 1999:2026)
   expect_equal(get_available_years("enrollment"), 1999:2026)
