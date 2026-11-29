@@ -5119,6 +5119,646 @@
         "tag": "sources-2026-11-10"
       },
       "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-access-2022",
+      "byte_length": 980487,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ACCESS_ELLS_DataFile_2021-22.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:23.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/ACCESS_ELLS_DataFile_2021-22.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "assessment_access",
+        "file_id": "njschooldata-access-2022"
+      },
+      "sha256": "e962ce9dcfc141dc56cd369b2b540215db7fc30f75f670720482d98523e3efe5",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/ACCESS_ELLS_DataFile_2021-22.xlsx",
+      "storage": {
+        "asset_id": 806714229,
+        "asset_name": "njschooldata-access-2022.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-access-2022.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-access-2023",
+      "byte_length": 860682,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ACCESS_ELLS_DataFile_2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:23.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2223/access/ACCESS_ELLS_DataFile_2022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment_access",
+        "file_id": "njschooldata-access-2023"
+      },
+      "sha256": "dc8190ee5d0e68d0c8c0d0d2307fd95e1222f3aa4f86f2707ddfe865a2dfd298",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2223/access/ACCESS_ELLS_DataFile_2022-23.xlsx",
+      "storage": {
+        "asset_id": 806714262,
+        "asset_name": "njschooldata-access-2023.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-access-2023.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-access-2024",
+      "byte_length": 887457,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ACCESS_ELLS_DataFile_2023-24.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:25.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2324/access/ACCESS_ELLS_DataFile_2023-24.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "assessment_access",
+        "file_id": "njschooldata-access-2024"
+      },
+      "sha256": "15b878386d60d6a4364d6ec23f30a9e2e32da3961c1f9c7e4088d7c65d13fca4",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2324/access/ACCESS_ELLS_DataFile_2023-24.xlsx",
+      "storage": {
+        "asset_id": 806714295,
+        "asset_name": "njschooldata-access-2024.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-access-2024.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-access-2025",
+      "byte_length": 907180,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ACCESS_ELLS_DataFile_2024-25.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:27.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2425/access/ACCESS_ELLS_DataFile_2024-25.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2025",
+        "family": "assessment_access",
+        "file_id": "njschooldata-access-2025"
+      },
+      "sha256": "ce9f541f59273d57e2ca1b5099b4f3dce6859a602faf836e7eba9070dee9c408",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2425/access/ACCESS_ELLS_DataFile_2024-25.xlsx",
+      "storage": {
+        "asset_id": 806714336,
+        "asset_name": "njschooldata-access-2025.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-access-2025.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2022-ela",
+      "byte_length": 618007,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELAGP_NJGPA_DATA_2021-22.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:28.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/spring/ELAGP_NJGPA_DATA_2021-22.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2022-ela"
+      },
+      "sha256": "957a70b8c1d357473de530fd186c95fb2b6e8ede7890dc10e50876324158e636",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/spring/ELAGP_NJGPA_DATA_2021-22.xlsx",
+      "storage": {
+        "asset_id": 806714368,
+        "asset_name": "njschooldata-njgpa-2022-ela.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2022-ela.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2022-math",
+      "byte_length": 625098,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MATGP_NJGPA_DATA_2021-22.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:28.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/spring/MATGP_NJGPA_DATA_2021-22.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2022-math"
+      },
+      "sha256": "08bae7c053b89c6df7ea6306ac70c7d9e54ed9a8b8728b2386e23bf890d6e5db",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/spring/MATGP_NJGPA_DATA_2021-22.xlsx",
+      "storage": {
+        "asset_id": 806714398,
+        "asset_name": "njschooldata-njgpa-2022-math.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2022-math.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2023-ela",
+      "byte_length": 741649,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELAGP_NJGPA_DATA_2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:30.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2223/njgpa/ELAGP_NJGPA_DATA_2022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2023-ela"
+      },
+      "sha256": "8dc4cb0f0e505d9871e5f5c415b86c83229f2705e265421dbf41e844a2617d5c",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2223/njgpa/ELAGP_NJGPA_DATA_2022-23.xlsx",
+      "storage": {
+        "asset_id": 806714457,
+        "asset_name": "njschooldata-njgpa-2023-ela.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2023-ela.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2023-math",
+      "byte_length": 650380,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MATGP_NJGPA_DATA_2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:31.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2223/njgpa/MATGP_NJGPA_DATA_2022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2023-math"
+      },
+      "sha256": "0d654cd61d90e49c1328b2b329ddc524666826e728c7be8737d67af1ad1581e6",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2223/njgpa/MATGP_NJGPA_DATA_2022-23.xlsx",
+      "storage": {
+        "asset_id": 806714514,
+        "asset_name": "njschooldata-njgpa-2023-math.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2023-math.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2024-ela",
+      "byte_length": 646121,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELAGP_NJGPA_DATA_2023-24.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:32.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2324/njgpa/ELAGP_NJGPA_DATA_2023-24.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2024-ela"
+      },
+      "sha256": "ed78aaf7824d16b784f2b122346817f52c73a9a35b845e3fddf69c17693fd3dd",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2324/njgpa/ELAGP_NJGPA_DATA_2023-24.xlsx",
+      "storage": {
+        "asset_id": 806714579,
+        "asset_name": "njschooldata-njgpa-2024-ela.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2024-ela.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2024-math",
+      "byte_length": 659154,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MATGP_NJGPA_DATA_2023-24.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:34.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2324/njgpa/MATGP_NJGPA_DATA_2023-24.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2024-math"
+      },
+      "sha256": "fc9ce724c8047cb1325e865db0f06816599b0558b9687e5abe05c1ead730da67",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2324/njgpa/MATGP_NJGPA_DATA_2023-24.xlsx",
+      "storage": {
+        "asset_id": 806714625,
+        "asset_name": "njschooldata-njgpa-2024-math.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2024-math.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2025-ela",
+      "byte_length": 656738,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELAGP NJGPA DATA 2024-25.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:36.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2425/njgpa/ELAGP%20NJGPA%20DATA%202024-25.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2025",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2025-ela"
+      },
+      "sha256": "a10493da5ceddc2a2724e1ad6c13f6add2d48aeac23674f08ba5dc8faa91830c",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2425/njgpa/ELAGP%20NJGPA%20DATA%202024-25.xlsx",
+      "storage": {
+        "asset_id": 806714680,
+        "asset_name": "njschooldata-njgpa-2025-ela.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2025-ela.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2025-math",
+      "byte_length": 669086,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MATGP NJGPA DATA 2024-25.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:38.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2425/njgpa/MATGP%20NJGPA%20DATA%202024-25.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2025",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2025-math"
+      },
+      "sha256": "ade3c500fd67506c60974265e5d2a6416e97fdcf90794f14d187edd352f1d5d5",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2425/njgpa/MATGP%20NJGPA%20DATA%202024-25.xlsx",
+      "storage": {
+        "asset_id": 806714742,
+        "asset_name": "njschooldata-njgpa-2025-math.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2025-math.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2026-ela",
+      "byte_length": 873660,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELAGP_NJGPA_DATA_2025_26.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:39.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2526/njgpa/ELAGP_NJGPA_DATA_2025_26.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2026",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2026-ela"
+      },
+      "sha256": "0330b544c20d2e368a524332f7ceb7f64e0044203eff833e8b68cebff16e3d91",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2526/njgpa/ELAGP_NJGPA_DATA_2025_26.xlsx",
+      "storage": {
+        "asset_id": 806714792,
+        "asset_name": "njschooldata-njgpa-2026-ela.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2026-ela.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-njgpa-2026-math",
+      "byte_length": 880611,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MATGP_NJGPA_DATA_2025_26.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:39.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2526/njgpa/MATGP_NJGPA_DATA_2025_26.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2026",
+        "family": "assessment_njgpa",
+        "file_id": "njschooldata-njgpa-2026-math"
+      },
+      "sha256": "556ce83ea95696542456098916b46a57016a9f6b6aa49b4554129ab3dbc569f8",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2526/njgpa/MATGP_NJGPA_DATA_2025_26.xlsx",
+      "storage": {
+        "asset_id": 806714845,
+        "asset_name": "njschooldata-njgpa-2026-math.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-njgpa-2026-math.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-essa_chronic_absence-2017",
+      "byte_length": 3442626,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Final 2016-17 Accountability Workbook File, Comprehensive Support and Improvement.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:40.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/title1/accountability/docs/18/Final%202016-17%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "essa_chronic_absence",
+        "file_id": "njschooldata-essa_chronic_absence-2017"
+      },
+      "sha256": "1e817bb8efb8d3b66d8e68d1c450d510d0cff93ef868cabb3bb0117196808cfb",
+      "source_identity": "https://www.nj.gov/education/title1/accountability/docs/18/Final%202016-17%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx",
+      "storage": {
+        "asset_id": 806714892,
+        "asset_name": "njschooldata-essa_chronic_absence-2017.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-essa_chronic_absence-2017.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-essa_chronic_absence-2018",
+      "byte_length": 3631234,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Final 2017-18 Accountability Workbook File, Comprehensive Support and Improvement.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:48.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/title1/accountability/docs/18/Final%202017-18%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "essa_chronic_absence",
+        "file_id": "njschooldata-essa_chronic_absence-2018"
+      },
+      "sha256": "f7c6b27f8440d403d5a8af66357e2e88676ef6c4ab40763e391c455021a8029a",
+      "source_identity": "https://www.nj.gov/education/title1/accountability/docs/18/Final%202017-18%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx",
+      "storage": {
+        "asset_id": 806714966,
+        "asset_name": "njschooldata-essa_chronic_absence-2018.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-essa_chronic_absence-2018.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-essa_chronic_absence-2019",
+      "byte_length": 3672490,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2018-19 Accountability Workbook File, Comprehensive Support and Improvement.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:49.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/title1/accountability/docs/19/2018-19%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "essa_chronic_absence",
+        "file_id": "njschooldata-essa_chronic_absence-2019"
+      },
+      "sha256": "0353145c7530b3499b0e3ab0ce4b9bd59a0522f58eb43c783f384b40a0107726",
+      "source_identity": "https://www.nj.gov/education/title1/accountability/docs/19/2018-19%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx",
+      "storage": {
+        "asset_id": 806715023,
+        "asset_name": "njschooldata-essa_chronic_absence-2019.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-essa_chronic_absence-2019.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-essa_chronic_absence-2022",
+      "byte_length": 2751149,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Public_Comprehensive_Workbook_File_January_2023.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:50.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/title1/accountability/docs/22/Public_Comprehensive_Workbook_File_January_2023.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "essa_chronic_absence",
+        "file_id": "njschooldata-essa_chronic_absence-2022"
+      },
+      "sha256": "15f1de68ead2813fda44e5cf8f1df89e3265840ef5951dbbe53a0bab217ee162",
+      "source_identity": "https://www.nj.gov/education/title1/accountability/docs/22/Public_Comprehensive_Workbook_File_January_2023.xlsx",
+      "storage": {
+        "asset_id": 806715076,
+        "asset_name": "njschooldata-essa_chronic_absence-2022.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-essa_chronic_absence-2022.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-essa_chronic_absence-2023",
+      "byte_length": 2697380,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2022_2023_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:55:55.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/title1/accountability/docs/2024/2022_2023_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "essa_chronic_absence",
+        "file_id": "njschooldata-essa_chronic_absence-2023"
+      },
+      "sha256": "fa221c170189503d9d5f649806269b793cd742f059cf1305d6b4f169796d78a7",
+      "source_identity": "https://www.nj.gov/education/title1/accountability/docs/2024/2022_2023_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx",
+      "storage": {
+        "asset_id": 806715125,
+        "asset_name": "njschooldata-essa_chronic_absence-2023.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-essa_chronic_absence-2023.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-essa_chronic_absence-2024",
+      "byte_length": 2597391,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2023_24_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T01:56:01.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/title1/accountability/docs/2024/2023_24_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "essa_chronic_absence",
+        "file_id": "njschooldata-essa_chronic_absence-2024"
+      },
+      "sha256": "6fd672acfaacac052bf479da9434c544aa5a896a2a561400016bfb88cbb06340",
+      "source_identity": "https://www.nj.gov/education/title1/accountability/docs/2024/2023_24_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx",
+      "storage": {
+        "asset_id": 806715190,
+        "asset_name": "njschooldata-essa_chronic_absence-2024.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp1/njschooldata-essa_chronic_absence-2024.xlsx",
+        "release_id": 462002077,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp1"
+      },
+      "tier": "shipped"
     }
   ],
   "contract_id": "new_jersey_release_sources",

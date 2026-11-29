@@ -2,6 +2,9 @@
 
 * Available-year modes now follow the complete source dependencies in the shipped
   and release manifests. Held years report package mode without contacting NJDOE.
+* Hold the complete ACCESS 2022-2025, NJGPA ELA/math 2022-2026 and ESSA
+  chronic-absence 2017-2019/2022-2024 workbooks as verified release assets.
+  All use the existing fetchers and parsers.
 
 # njschooldata (development version)
 
