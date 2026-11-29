@@ -1,7 +1,7 @@
 # Get available end years under default selectors
 
-Reports years served by a type's fetcher with \`source = "live"\` or
-\`source = "package"\`, and all other selectors at their defaults.
+Reports years served by a type's fetcher. NJ fetchers automatically use
+verified held sources where available and have no \`source\` argument.
 Coverage is computed offline from the declarations the fetchers enforce.
 Years requiring non-default selectors or private stores are excluded.
 
@@ -30,9 +30,8 @@ Enrollment, absence, graduation, finance, sped, sped_by_grade,
 sped_share, ell, graduation_count, graduation_6yr, assessment_access,
 state_aid and essa_chronic_absence coverage is declared. Absence
 excludes 2020, when chronic absenteeism was not published. Assessment
-requires explicit grade/course and subject selectors and remains
-undeclared. Other known fetch families raise an error containing
-"coverage not yet declared".
+requires explicit grade/course and subject selectors. Other known fetch
+families raise an error containing "coverage not yet declared".
 
 ## Examples
 

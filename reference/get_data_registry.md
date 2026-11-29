@@ -167,219 +167,213 @@ subset(reg, status == "served")
 #> 156    NJ       graduation     2024     school_performance_reports_database
 #> 157    NJ       graduation     2025 adjusted_cohort_graduation_rate_reports
 #> 158    NJ       graduation     2025     school_performance_reports_database
-#> 159    NJ             sped     2015  idea_618_district_classification_rates
-#> 160    NJ             sped     2015      idea_618_public_reporting_archives
-#> 161    NJ             sped     2016  idea_618_district_classification_rates
-#> 162    NJ             sped     2016      idea_618_public_reporting_archives
-#> 163    NJ             sped     2017  idea_618_district_classification_rates
-#> 164    NJ             sped     2017      idea_618_public_reporting_archives
-#> 165    NJ             sped     2018  idea_618_district_classification_rates
-#> 166    NJ             sped     2018      idea_618_public_reporting_archives
-#> 167    NJ             sped     2019      idea_618_public_reporting_archives
-#> 168    NJ             sped     2020      idea_618_public_reporting_archives
-#> 169    NJ             sped     2021      idea_618_public_reporting_archives
-#> 170    NJ             sped     2022  idea_618_district_classification_rates
-#> 171    NJ             sped     2022       opra_response_iep_counts_by_grade
-#> 172    NJ             sped     2023      idea_618_public_reporting_archives
-#> 173    NJ             sped     2023       opra_response_iep_counts_by_grade
-#> 174    NJ             sped     2024      idea_618_public_reporting_archives
-#> 175    NJ             sped     2024       opra_response_iep_counts_by_grade
-#> 176    NJ             sped     2025      idea_618_public_reporting_archives
-#> 177    NJ             sped     2025       opra_response_iep_counts_by_grade
-#> 178    NJ             sped     2026       opra_response_iep_counts_by_grade
-#> 179    NJ sped_environment     2023            nj_sped_environment_snapshot
-#> 180    NJ sped_environment     2024            nj_sped_environment_snapshot
-#> 181    NJ sped_environment     2025            nj_sped_environment_snapshot
-#> 183    NJ       sped_share     2023                  nj_sped_share_snapshot
-#> 184    NJ       sped_share     2023       opra_response_iep_counts_by_grade
-#> 185    NJ       sped_share     2024                  nj_sped_share_snapshot
-#> 186    NJ       sped_share     2024       opra_response_iep_counts_by_grade
-#> 187    NJ       sped_share     2025                  nj_sped_share_snapshot
-#> 188    NJ       sped_share     2025       opra_response_iep_counts_by_grade
-#> 189    NJ       sped_share     2026       opra_response_iep_counts_by_grade
-#> 192    NJ        stability     2024                   nj_stability_snapshot
-#> 193    NJ        stability     2025                   nj_stability_snapshot
-#>     variant status mode                        fetcher n_source_files
-#> 1      <NA> served live fetch_essa_chronic_absenteeism              0
-#> 2      <NA> served live                  fetch_absence              0
-#> 3      <NA> served live fetch_essa_chronic_absenteeism              0
-#> 4      <NA> served live                  fetch_absence              0
-#> 5      <NA> served live fetch_essa_chronic_absenteeism              0
-#> 6      <NA> served live                  fetch_absence              0
-#> 8      <NA> served live                  fetch_absence              0
-#> 9      <NA> served live fetch_essa_chronic_absenteeism              0
-#> 10     <NA> served live                  fetch_absence              0
-#> 11     <NA> served live fetch_essa_chronic_absenteeism              0
-#> 12     <NA> served live                  fetch_absence              0
-#> 13     <NA> served live fetch_essa_chronic_absenteeism              0
-#> 14     <NA> served live                  fetch_absence              0
-#> 15     <NA> served live                  fetch_absence              0
-#> 30     <NA> served live                    fetch_parcc              0
-#> 31     <NA> served live                    fetch_parcc              0
-#> 32     <NA> served live                    fetch_parcc              0
-#> 33     <NA> served live                    fetch_parcc              1
-#> 34     <NA> served live                    fetch_parcc              1
-#> 37     <NA> served live                   fetch_access              0
-#> 38     <NA> served live                    fetch_njgpa              0
-#> 39     <NA> served live                    fetch_parcc              1
-#> 40     <NA> served live                   fetch_access              0
-#> 41     <NA> served live                    fetch_njgpa              0
-#> 42     <NA> served live                    fetch_parcc              1
-#> 43     <NA> served live                   fetch_access              0
-#> 44     <NA> served live                    fetch_njgpa              0
-#> 45     <NA> served live                    fetch_parcc              1
-#> 46     <NA> served live                   fetch_access              0
-#> 47     <NA> served live                    fetch_njgpa              0
-#> 48     <NA> served live                    fetch_parcc              1
-#> 49     <NA> served live                    fetch_njgpa              0
-#> 50     <NA> served live                    fetch_parcc              0
-#> 52     <NA> served live                      fetch_ell              0
-#> 53     <NA> served live                      fetch_ell              0
-#> 54     <NA> served live                      fetch_ell              0
-#> 55     <NA> served live                      fetch_ell              0
-#> 56     <NA> served live                      fetch_ell              0
-#> 57     <NA> served live                      fetch_ell              0
-#> 58     <NA> served live                      fetch_ell              0
-#> 59     <NA> served live                      fetch_ell              0
-#> 60     <NA> served live                      fetch_ell              0
-#> 61     <NA> served live                      fetch_ell              0
-#> 62     <NA> served live                      fetch_ell              0
-#> 63     <NA> served live                      fetch_ell              0
-#> 64     <NA> served live                      fetch_ell              0
-#> 65     <NA> served live                      fetch_ell              0
-#> 66     <NA> served live                      fetch_ell              0
-#> 67     <NA> served live                      fetch_ell              0
-#> 68     <NA> served live                      fetch_ell              0
-#> 69     <NA> served live                      fetch_ell              0
-#> 70     <NA> served live                      fetch_ell              0
-#> 71     <NA> served live                      fetch_ell              0
-#> 72     <NA> served live                      fetch_ell              0
-#> 73     <NA> served live                      fetch_enr              1
-#> 74     <NA> served live                      fetch_enr              1
-#> 75     <NA> served live                      fetch_enr              1
-#> 76     <NA> served live                      fetch_enr              1
-#> 77     <NA> served live                      fetch_enr              1
-#> 78     <NA> served live                      fetch_enr              1
-#> 79     <NA> served live                      fetch_enr              1
-#> 80     <NA> served live                      fetch_enr              1
-#> 81     <NA> served live                      fetch_enr              1
-#> 82     <NA> served live                      fetch_enr              1
-#> 83     <NA> served live                      fetch_enr              1
-#> 84     <NA> served live                      fetch_enr              1
-#> 85     <NA> served live                      fetch_enr              1
-#> 86     <NA> served live                      fetch_enr              1
-#> 87     <NA> served live                      fetch_enr              1
-#> 88     <NA> served live                      fetch_enr              1
-#> 89     <NA> served live                      fetch_enr              1
-#> 90     <NA> served live                      fetch_enr              1
-#> 91     <NA> served live                      fetch_enr              1
-#> 92     <NA> served live                      fetch_enr              1
-#> 93     <NA> served live                      fetch_enr              1
-#> 94     <NA> served live                      fetch_enr              1
-#> 95     <NA> served live                      fetch_enr              1
-#> 96     <NA> served live                      fetch_enr              1
-#> 97     <NA> served live                      fetch_enr              1
-#> 98     <NA> served live                      fetch_enr              1
-#> 99     <NA> served live                      fetch_enr              1
-#> 100    <NA> served live                      fetch_enr              1
-#> 104    <NA> served live                  fetch_finance              1
-#> 105    <NA> served live                  fetch_finance              1
-#> 106    <NA> served live                  fetch_finance              1
-#> 107    <NA> served live                  fetch_finance              1
-#> 108    <NA> served live                  fetch_finance              1
-#> 109    <NA> served live                  fetch_finance              1
-#> 110    <NA> served live                  fetch_finance              1
-#> 111    <NA> served live                  fetch_finance              1
-#> 112    <NA> served live                  fetch_finance              1
-#> 113    <NA> served live                  fetch_finance              1
-#> 114    <NA> served live                  fetch_finance              1
-#> 115    <NA> served live                  fetch_finance              1
-#> 116    <NA> served live                  fetch_finance              1
-#> 117    <NA> served live                  fetch_finance              1
-#> 118    <NA> served live                  fetch_finance              1
-#> 119    <NA> served live                  fetch_finance              1
-#> 120    <NA> served live                  fetch_finance              1
-#> 121    <NA> served live                  fetch_finance              1
-#> 122    <NA> served live fetch_finance; fetch_state_aid              1
-#> 123    <NA> served live                  fetch_finance              1
-#> 124    <NA> served live fetch_finance; fetch_state_aid              1
-#> 125    <NA> served live                  fetch_finance              1
-#> 126    <NA> served live fetch_finance; fetch_state_aid              1
-#> 127    <NA> served live                  fetch_finance              1
-#> 128    <NA> served live fetch_finance; fetch_state_aid              1
-#> 129    <NA> served live                  fetch_finance              1
-#> 130    <NA> served live fetch_finance; fetch_state_aid              1
-#> 131    <NA> served live                  fetch_finance              1
-#> 132    <NA> served live fetch_finance; fetch_state_aid              1
-#> 133    <NA> served live                  fetch_finance              1
-#> 134    <NA> served live fetch_finance; fetch_state_aid              1
-#> 135    <NA> served live fetch_finance; fetch_state_aid              1
-#> 136    <NA> served live                fetch_state_aid              1
-#> 139    <NA> served live                fetch_grad_rate              0
-#> 140    <NA> served live                fetch_grad_rate              3
-#> 141    <NA> served live                fetch_grad_rate              2
-#> 142    <NA> served live                fetch_grad_rate              2
-#> 143    <NA> served live                fetch_grad_rate              2
-#> 144    <NA> served live                fetch_grad_rate              2
-#> 145    <NA> served live                fetch_grad_rate              2
-#> 146    <NA> served live                fetch_grad_rate              2
-#> 147    <NA> served live                fetch_grad_rate              2
-#> 148    <NA> served live                fetch_grad_rate              1
-#> 149    <NA> served live                fetch_grad_rate              1
-#> 150    <NA> served live            fetch_6yr_grad_rate              0
-#> 151    <NA> served live                fetch_grad_rate              1
-#> 152    <NA> served live            fetch_6yr_grad_rate              0
-#> 153    <NA> served live                fetch_grad_rate              1
-#> 154    <NA> served live            fetch_6yr_grad_rate              0
-#> 155    <NA> served live                fetch_grad_rate              1
-#> 156    <NA> served live            fetch_6yr_grad_rate              0
-#> 157    <NA> served live                fetch_grad_rate              1
-#> 158    <NA> served live            fetch_6yr_grad_rate              0
-#> 159    <NA> served live                     fetch_sped              0
-#> 160    <NA> served live                     fetch_sped              0
-#> 161    <NA> served live                     fetch_sped              0
-#> 162    <NA> served live                     fetch_sped              0
-#> 163    <NA> served live                     fetch_sped              0
-#> 164    <NA> served live                     fetch_sped              0
-#> 165    <NA> served live                     fetch_sped              0
-#> 166    <NA> served live                     fetch_sped              0
-#> 167    <NA> served live                     fetch_sped              1
-#> 168    <NA> served live                     fetch_sped              1
-#> 169    <NA> served live                     fetch_sped              1
-#> 170    <NA> served live                     fetch_sped              1
-#> 171    <NA> served live            fetch_sped_by_grade              0
-#> 172    <NA> served live                     fetch_sped              0
-#> 173    <NA> served live            fetch_sped_by_grade              0
-#> 174    <NA> served live                     fetch_sped              0
-#> 175    <NA> served live            fetch_sped_by_grade              0
-#> 176    <NA> served live                     fetch_sped              0
-#> 177    <NA> served live            fetch_sped_by_grade              0
-#> 178    <NA> served live            fetch_sped_by_grade              0
-#> 179    <NA> served live         fetch_sped_environment              0
-#> 180    <NA> served live         fetch_sped_environment              0
-#> 181    <NA> served live         fetch_sped_environment              0
-#> 183    <NA> served live               fetch_sped_share              0
-#> 184    <NA> served live               fetch_sped_share              0
-#> 185    <NA> served live               fetch_sped_share              0
-#> 186    <NA> served live               fetch_sped_share              0
-#> 187    <NA> served live               fetch_sped_share              0
-#> 188    <NA> served live               fetch_sped_share              0
-#> 189    <NA> served live               fetch_sped_share              0
-#> 192    <NA> served live                fetch_stability              0
-#> 193    <NA> served live                fetch_stability              0
+#> 159    NJ             sped     2015      idea_618_public_reporting_archives
+#> 160    NJ             sped     2016      idea_618_public_reporting_archives
+#> 161    NJ             sped     2017      idea_618_public_reporting_archives
+#> 162    NJ             sped     2018      idea_618_public_reporting_archives
+#> 163    NJ             sped     2019      idea_618_public_reporting_archives
+#> 164    NJ             sped     2020      idea_618_public_reporting_archives
+#> 165    NJ             sped     2021      idea_618_public_reporting_archives
+#> 166    NJ             sped     2022  idea_618_district_classification_rates
+#> 167    NJ             sped     2022       opra_response_iep_counts_by_grade
+#> 168    NJ             sped     2023  idea_618_district_classification_rates
+#> 169    NJ             sped     2023       opra_response_iep_counts_by_grade
+#> 170    NJ             sped     2024  idea_618_district_classification_rates
+#> 171    NJ             sped     2024       opra_response_iep_counts_by_grade
+#> 172    NJ             sped     2025  idea_618_district_classification_rates
+#> 173    NJ             sped     2025       opra_response_iep_counts_by_grade
+#> 174    NJ             sped     2026       opra_response_iep_counts_by_grade
+#> 175    NJ sped_environment     2023        local_special_education_profiles
+#> 176    NJ sped_environment     2024        local_special_education_profiles
+#> 177    NJ sped_environment     2025        local_special_education_profiles
+#> 179    NJ       sped_share     2023                  nj_sped_share_snapshot
+#> 180    NJ       sped_share     2023       opra_response_iep_counts_by_grade
+#> 181    NJ       sped_share     2024                  nj_sped_share_snapshot
+#> 182    NJ       sped_share     2024       opra_response_iep_counts_by_grade
+#> 183    NJ       sped_share     2025                  nj_sped_share_snapshot
+#> 184    NJ       sped_share     2025       opra_response_iep_counts_by_grade
+#> 185    NJ       sped_share     2026                  nj_sped_share_snapshot
+#> 186    NJ       sped_share     2026       opra_response_iep_counts_by_grade
+#> 189    NJ        stability     2024                   nj_stability_snapshot
+#> 190    NJ        stability     2025                   nj_stability_snapshot
+#>     variant status    mode                        fetcher n_source_files
+#> 1      <NA> served package fetch_essa_chronic_absenteeism              1
+#> 2      <NA> served package                  fetch_absence              0
+#> 3      <NA> served package fetch_essa_chronic_absenteeism              1
+#> 4      <NA> served package                  fetch_absence              0
+#> 5      <NA> served package fetch_essa_chronic_absenteeism              1
+#> 6      <NA> served package                  fetch_absence              0
+#> 8      <NA> served package                  fetch_absence              0
+#> 9      <NA> served package fetch_essa_chronic_absenteeism              1
+#> 10     <NA> served package                  fetch_absence              0
+#> 11     <NA> served package fetch_essa_chronic_absenteeism              1
+#> 12     <NA> served package                  fetch_absence              0
+#> 13     <NA> served package fetch_essa_chronic_absenteeism              1
+#> 14     <NA> served package                  fetch_absence              0
+#> 15     <NA> served package                  fetch_absence              0
+#> 30     <NA> served    live                    fetch_parcc              0
+#> 31     <NA> served    live                    fetch_parcc              0
+#> 32     <NA> served    live                    fetch_parcc              0
+#> 33     <NA> served    live                    fetch_parcc              1
+#> 34     <NA> served    live                    fetch_parcc              1
+#> 37     <NA> served package                   fetch_access              1
+#> 38     <NA> served package                    fetch_njgpa              2
+#> 39     <NA> served    live                    fetch_parcc              1
+#> 40     <NA> served package                   fetch_access              1
+#> 41     <NA> served package                    fetch_njgpa              2
+#> 42     <NA> served    live                    fetch_parcc              1
+#> 43     <NA> served package                   fetch_access              1
+#> 44     <NA> served package                    fetch_njgpa              2
+#> 45     <NA> served    live                    fetch_parcc              1
+#> 46     <NA> served package                   fetch_access              1
+#> 47     <NA> served package                    fetch_njgpa              2
+#> 48     <NA> served    live                    fetch_parcc              1
+#> 49     <NA> served package                    fetch_njgpa              2
+#> 50     <NA> served    live                    fetch_parcc              0
+#> 52     <NA> served package                      fetch_ell              0
+#> 53     <NA> served package                      fetch_ell              0
+#> 54     <NA> served package                      fetch_ell              0
+#> 55     <NA> served package                      fetch_ell              0
+#> 56     <NA> served package                      fetch_ell              0
+#> 57     <NA> served package                      fetch_ell              0
+#> 58     <NA> served package                      fetch_ell              0
+#> 59     <NA> served package                      fetch_ell              0
+#> 60     <NA> served package                      fetch_ell              0
+#> 61     <NA> served package                      fetch_ell              0
+#> 62     <NA> served package                      fetch_ell              0
+#> 63     <NA> served package                      fetch_ell              0
+#> 64     <NA> served package                      fetch_ell              0
+#> 65     <NA> served package                      fetch_ell              0
+#> 66     <NA> served package                      fetch_ell              0
+#> 67     <NA> served package                      fetch_ell              0
+#> 68     <NA> served package                      fetch_ell              0
+#> 69     <NA> served package                      fetch_ell              0
+#> 70     <NA> served package                      fetch_ell              0
+#> 71     <NA> served package                      fetch_ell              0
+#> 72     <NA> served package                      fetch_ell              0
+#> 73     <NA> served package                      fetch_enr              1
+#> 74     <NA> served package                      fetch_enr              1
+#> 75     <NA> served package                      fetch_enr              1
+#> 76     <NA> served package                      fetch_enr              1
+#> 77     <NA> served package                      fetch_enr              1
+#> 78     <NA> served package                      fetch_enr              1
+#> 79     <NA> served package                      fetch_enr              1
+#> 80     <NA> served package                      fetch_enr              1
+#> 81     <NA> served package                      fetch_enr              1
+#> 82     <NA> served package                      fetch_enr              1
+#> 83     <NA> served package                      fetch_enr              1
+#> 84     <NA> served package                      fetch_enr              1
+#> 85     <NA> served package                      fetch_enr              1
+#> 86     <NA> served package                      fetch_enr              1
+#> 87     <NA> served package                      fetch_enr              1
+#> 88     <NA> served package                      fetch_enr              1
+#> 89     <NA> served package                      fetch_enr              1
+#> 90     <NA> served package                      fetch_enr              1
+#> 91     <NA> served package                      fetch_enr              1
+#> 92     <NA> served package                      fetch_enr              1
+#> 93     <NA> served package                      fetch_enr              1
+#> 94     <NA> served package                      fetch_enr              1
+#> 95     <NA> served package                      fetch_enr              1
+#> 96     <NA> served package                      fetch_enr              1
+#> 97     <NA> served package                      fetch_enr              1
+#> 98     <NA> served package                      fetch_enr              1
+#> 99     <NA> served package                      fetch_enr              1
+#> 100    <NA> served package                      fetch_enr              1
+#> 104    <NA> served package                  fetch_finance              1
+#> 105    <NA> served package                  fetch_finance              1
+#> 106    <NA> served package                  fetch_finance              1
+#> 107    <NA> served package                  fetch_finance              1
+#> 108    <NA> served package                  fetch_finance              1
+#> 109    <NA> served package                  fetch_finance              1
+#> 110    <NA> served package                  fetch_finance              1
+#> 111    <NA> served package                  fetch_finance              1
+#> 112    <NA> served package                  fetch_finance              1
+#> 113    <NA> served package                  fetch_finance              1
+#> 114    <NA> served package                  fetch_finance              1
+#> 115    <NA> served package                  fetch_finance              1
+#> 116    <NA> served package                  fetch_finance              1
+#> 117    <NA> served package                  fetch_finance              1
+#> 118    <NA> served package                  fetch_finance              1
+#> 119    <NA> served package                  fetch_finance              1
+#> 120    <NA> served package                  fetch_finance              1
+#> 121    <NA> served package                  fetch_finance              1
+#> 122    <NA> served package fetch_finance; fetch_state_aid              1
+#> 123    <NA> served package                  fetch_finance              1
+#> 124    <NA> served package fetch_finance; fetch_state_aid              1
+#> 125    <NA> served package                  fetch_finance              1
+#> 126    <NA> served package fetch_finance; fetch_state_aid              1
+#> 127    <NA> served package                  fetch_finance              1
+#> 128    <NA> served package fetch_finance; fetch_state_aid              1
+#> 129    <NA> served package                  fetch_finance              1
+#> 130    <NA> served package fetch_finance; fetch_state_aid              1
+#> 131    <NA> served package                  fetch_finance              1
+#> 132    <NA> served package fetch_finance; fetch_state_aid              1
+#> 133    <NA> served package                  fetch_finance              1
+#> 134    <NA> served package fetch_finance; fetch_state_aid              1
+#> 135    <NA> served package fetch_finance; fetch_state_aid              1
+#> 136    <NA> served package                fetch_state_aid              1
+#> 139    <NA> served package                fetch_grad_rate              1
+#> 140    <NA> served package                fetch_grad_rate              2
+#> 141    <NA> served package                fetch_grad_rate              2
+#> 142    <NA> served package                fetch_grad_rate              2
+#> 143    <NA> served package                fetch_grad_rate              2
+#> 144    <NA> served package                fetch_grad_rate              2
+#> 145    <NA> served package                fetch_grad_rate              2
+#> 146    <NA> served package                fetch_grad_rate              2
+#> 147    <NA> served package                fetch_grad_rate              2
+#> 148    <NA> served package                fetch_grad_rate              1
+#> 149    <NA> served package                fetch_grad_rate              1
+#> 150    <NA> served package            fetch_6yr_grad_rate              0
+#> 151    <NA> served package                fetch_grad_rate              1
+#> 152    <NA> served package            fetch_6yr_grad_rate              0
+#> 153    <NA> served package                fetch_grad_rate              1
+#> 154    <NA> served package            fetch_6yr_grad_rate              0
+#> 155    <NA> served package                fetch_grad_rate              1
+#> 156    <NA> served package            fetch_6yr_grad_rate              0
+#> 157    <NA> served package                fetch_grad_rate              1
+#> 158    <NA> served package            fetch_6yr_grad_rate              0
+#> 159    <NA> served    live                     fetch_sped              0
+#> 160    <NA> served    live                     fetch_sped              0
+#> 161    <NA> served    live                     fetch_sped              0
+#> 162    <NA> served    live                     fetch_sped              0
+#> 163    <NA> served package                     fetch_sped              1
+#> 164    <NA> served package                     fetch_sped              1
+#> 165    <NA> served package                     fetch_sped              1
+#> 166    <NA> served package                     fetch_sped              1
+#> 167    <NA> served package            fetch_sped_by_grade              0
+#> 168    <NA> served package                     fetch_sped              1
+#> 169    <NA> served package            fetch_sped_by_grade              0
+#> 170    <NA> served package                     fetch_sped              1
+#> 171    <NA> served package            fetch_sped_by_grade              0
+#> 172    <NA> served package                     fetch_sped              1
+#> 173    <NA> served package            fetch_sped_by_grade              0
+#> 174    <NA> served package            fetch_sped_by_grade              0
+#> 175    <NA> served package         fetch_sped_environment              0
+#> 176    <NA> served package         fetch_sped_environment              0
+#> 177    <NA> served package         fetch_sped_environment              1
+#> 179    <NA> served package               fetch_sped_share              0
+#> 180    <NA> served package               fetch_sped_share              0
+#> 181    <NA> served package               fetch_sped_share              0
+#> 182    <NA> served package               fetch_sped_share              0
+#> 183    <NA> served package               fetch_sped_share              0
+#> 184    <NA> served package               fetch_sped_share              0
+#> 185    <NA> served package               fetch_sped_share              0
+#> 186    <NA> served package               fetch_sped_share              0
+#> 189    <NA> served package                fetch_stability              0
+#> 190    <NA> served package                fetch_stability              0
 #>     n_derived_files   bytes
-#> 1                 0       0
+#> 1                 0 3442626
 #> 2                 0       0
-#> 3                 0       0
+#> 3                 0 3631234
 #> 4                 0       0
-#> 5                 0       0
+#> 5                 0 3672490
 #> 6                 0       0
 #> 8                 0       0
-#> 9                 0       0
+#> 9                 0 2751149
 #> 10                0       0
-#> 11                0       0
+#> 11                0 2697380
 #> 12                0       0
-#> 13                0       0
+#> 13                0 2597391
 #> 14                0       0
 #> 15                0       0
 #> 30                0       0
@@ -387,19 +381,19 @@ subset(reg, status == "served")
 #> 32                0       0
 #> 33                0 1978116
 #> 34                0 1887597
-#> 37                0       0
-#> 38                0       0
+#> 37                0  980487
+#> 38                0 1243105
 #> 39                0 1821684
-#> 40                0       0
-#> 41                0       0
+#> 40                0  860682
+#> 41                0 1392029
 #> 42                0 1829780
-#> 43                0       0
-#> 44                0       0
+#> 43                0  887457
+#> 44                0 1305275
 #> 45                0 1821168
-#> 46                0       0
-#> 47                0       0
+#> 46                0  907180
+#> 47                0 1325824
 #> 48                0 1843456
-#> 49                0       0
+#> 49                0 1754271
 #> 50                0       0
 #> 52                0       0
 #> 53                0       0
@@ -483,8 +477,8 @@ subset(reg, status == "served")
 #> 134               0 1088273
 #> 135               0   77477
 #> 136               0   77136
-#> 139               0       0
-#> 140               0 1483762
+#> 139               0  152576
+#> 140               0 1331186
 #> 141               0  373695
 #> 142               0  377170
 #> 143               0  381277
@@ -507,202 +501,196 @@ subset(reg, status == "served")
 #> 160               0       0
 #> 161               0       0
 #> 162               0       0
-#> 163               0       0
-#> 164               0       0
-#> 165               0       0
-#> 166               0       0
-#> 167               0 7937226
-#> 168               0 5551373
-#> 169               0 7510855
-#> 170               0   91960
+#> 163               0 7937226
+#> 164               0 5551373
+#> 165               0 7510855
+#> 166               0   91960
+#> 167               0       0
+#> 168               0   50069
+#> 169               0       0
+#> 170               0   46536
 #> 171               0       0
-#> 172               0       0
+#> 172               0  200265
 #> 173               0       0
 #> 174               0       0
 #> 175               0       0
 #> 176               0       0
-#> 177               0       0
-#> 178               0       0
+#> 177               1 6766325
 #> 179               0       0
 #> 180               0       0
 #> 181               0       0
+#> 182               0       0
 #> 183               0       0
 #> 184               0       0
 #> 185               0       0
 #> 186               0       0
-#> 187               0       0
-#> 188               0       0
 #> 189               0       0
-#> 192               0       0
-#> 193               0       0
-#>                                                                                                                           source_url
-#> 1                                                                                                                               <NA>
-#> 2                                                                                                                               <NA>
-#> 3                                                                                                                               <NA>
-#> 4                                                                                                                               <NA>
-#> 5                                                                                                                               <NA>
-#> 6                                                                                                                               <NA>
-#> 8                                                                                                                               <NA>
-#> 9                                                                                                                               <NA>
-#> 10                                                                                                                              <NA>
-#> 11                                                                                                                              <NA>
-#> 12                                                                                                                              <NA>
-#> 13                                                                                                                              <NA>
-#> 14                                                                                                                              <NA>
-#> 15                                                                                                                              <NA>
-#> 30                                                                                                                              <NA>
-#> 31                                                                                                                              <NA>
-#> 32                                                                                                                              <NA>
-#> 33                                                   https://www.nj.gov/education/assessment/results/reports/1718/spring/ELA004.xlsx
-#> 34                           https://www.nj.gov/education/assessment/results/reports/1819/spring/ELA04%20NJSLA%20DATA%202018-19.xlsx
-#> 37                                                                                                                              <NA>
-#> 38                                                                                                                              <NA>
-#> 39                                 https://www.nj.gov/education/assessment/results/reports/2122/spring/ELA04_NJSLA_DATA_2021-22.xlsx
-#> 40                                                                                                                              <NA>
-#> 41                                                                                                                              <NA>
-#> 42                                 https://www.nj.gov/education/assessment/results/reports/2223/spring/ELA04_NJSLA_DATA_2022-23.xlsx
-#> 43                                                                                                                              <NA>
-#> 44                                                                                                                              <NA>
-#> 45                                 https://www.nj.gov/education/assessment/results/reports/2324/spring/ELA04_NJSLA_DATA_2023-24.xlsx
-#> 46                                                                                                                              <NA>
-#> 47                                                                                                                              <NA>
-#> 48                           https://www.nj.gov/education/assessment/results/reports/2425/spring/ELA04%20NJSLA%20DATA%202024-25.xlsx
-#> 49                                                                                                                              <NA>
-#> 50                                                                                                                              <NA>
-#> 52                                                                                                                              <NA>
-#> 53                                                                                                                              <NA>
-#> 54                                                                                                                              <NA>
-#> 55                                                                                                                              <NA>
-#> 56                                                                                                                              <NA>
-#> 57                                                                                                                              <NA>
-#> 58                                                                                                                              <NA>
-#> 59                                                                                                                              <NA>
-#> 60                                                                                                                              <NA>
-#> 61                                                                                                                              <NA>
-#> 62                                                                                                                              <NA>
-#> 63                                                                                                                              <NA>
-#> 64                                                                                                                              <NA>
-#> 65                                                                                                                              <NA>
-#> 66                                                                                                                              <NA>
-#> 67                                                                                                                              <NA>
-#> 68                                                                                                                              <NA>
-#> 69                                                                                                                              <NA>
-#> 70                                                                                                                              <NA>
-#> 71                                                                                                                              <NA>
-#> 72                                                                                                                              <NA>
-#> 73                                                                https://www.nj.gov/education/doedata/enr/enr99/enrollment_9899.zip
-#> 74                                                                https://www.nj.gov/education/doedata/enr/enr00/enrollment_9900.zip
-#> 75                                                                https://www.nj.gov/education/doedata/enr/enr01/enrollment_0001.zip
-#> 76                                                                https://www.nj.gov/education/doedata/enr/enr02/enrollment_0102.zip
-#> 77                                                                https://www.nj.gov/education/doedata/enr/enr03/enrollment_0203.zip
-#> 78                                                                https://www.nj.gov/education/doedata/enr/enr04/enrollment_0304.zip
-#> 79                                                                https://www.nj.gov/education/doedata/enr/enr05/enrollment_0405.zip
-#> 80                                                                https://www.nj.gov/education/doedata/enr/enr06/enrollment_0506.zip
-#> 81                                                                https://www.nj.gov/education/doedata/enr/enr07/enrollment_0607.zip
-#> 82                                                                https://www.nj.gov/education/doedata/enr/enr08/enrollment_0708.zip
-#> 83                                                                https://www.nj.gov/education/doedata/enr/enr09/enrollment_0809.zip
-#> 84                                                                https://www.nj.gov/education/doedata/enr/enr10/enrollment_0910.zip
-#> 85                                                                https://www.nj.gov/education/doedata/enr/enr11/enrollment_1011.zip
-#> 86                                                                https://www.nj.gov/education/doedata/enr/enr12/enrollment_1112.zip
-#> 87                                                                https://www.nj.gov/education/doedata/enr/enr13/enrollment_1213.zip
-#> 88                                                                https://www.nj.gov/education/doedata/enr/enr14/enrollment_1314.zip
-#> 89                                                                https://www.nj.gov/education/doedata/enr/enr15/enrollment_1415.zip
-#> 90                                                                https://www.nj.gov/education/doedata/enr/enr16/enrollment_1516.zip
-#> 91                                                                https://www.nj.gov/education/doedata/enr/enr17/enrollment_1617.zip
-#> 92                                                                https://www.nj.gov/education/doedata/enr/enr18/enrollment_1718.zip
-#> 93                                                                https://www.nj.gov/education/doedata/enr/enr19/enrollment_1819.zip
-#> 94                                                                https://www.nj.gov/education/doedata/enr/enr20/enrollment_1920.zip
-#> 95                                                                https://www.nj.gov/education/doedata/enr/enr21/enrollment_2021.zip
-#> 96                                                                https://www.nj.gov/education/doedata/enr/enr22/enrollment_2122.zip
-#> 97                                                                https://www.nj.gov/education/doedata/enr/enr23/enrollment_2223.zip
-#> 98                                                                https://www.nj.gov/education/doedata/enr/enr24/enrollment_2324.zip
-#> 99                                                                https://www.nj.gov/education/doedata/enr/enr25/enrollment_2425.zip
-#> 100                                                               https://www.nj.gov/education/doedata/enr/enr26/Enrollment_2526.zip
-#> 104                                                                             https://www.nj.gov/education/guide/docs/2001_CSG.zip
-#> 105                                                                             https://www.nj.gov/education/guide/docs/2002_CSG.zip
-#> 106                                                                             https://www.nj.gov/education/guide/docs/2003_CSG.zip
-#> 107                                                                             https://www.nj.gov/education/guide/docs/2004_CSG.zip
-#> 108                                                                             https://www.nj.gov/education/guide/docs/2005_CSG.zip
-#> 109                                                                             https://www.nj.gov/education/guide/docs/2006_CSG.zip
-#> 110                                                                             https://www.nj.gov/education/guide/docs/2007_CSG.zip
-#> 111                                                                             https://www.nj.gov/education/guide/docs/2008_CSG.zip
-#> 112                                                                             https://www.nj.gov/education/guide/docs/2009_CSG.zip
-#> 113                                                                             https://www.nj.gov/education/guide/docs/2010_CSG.zip
-#> 114                                                                            https://www.nj.gov/education/guide/docs/2011_TGES.zip
-#> 115                                                                            https://www.nj.gov/education/guide/docs/2012_TGES.zip
-#> 116                                                                            https://www.nj.gov/education/guide/docs/2013_TGES.zip
-#> 117                                                                            https://www.nj.gov/education/guide/docs/2014_TGES.zip
-#> 118                                                                            https://www.nj.gov/education/guide/docs/2015_TGES.zip
-#> 119                                                                            https://www.nj.gov/education/guide/docs/2016_TGES.zip
-#> 120                                                                            https://www.nj.gov/education/guide/docs/2017_TGES.zip
-#> 121                                                                            https://www.nj.gov/education/guide/docs/2018_TGES.zip
-#> 122                                                                       https://www.nj.gov/education/stateaid/zippedfiles/1819.zip
-#> 123                                                                            https://www.nj.gov/education/guide/docs/2019_TGES.zip
-#> 124                                                                       https://www.nj.gov/education/stateaid/zippedfiles/1920.zip
-#> 125                                                                            https://www.nj.gov/education/guide/docs/2020_TGES.zip
-#> 126                                                                       https://www.nj.gov/education/stateaid/zippedfiles/2021.zip
-#> 127                                                                            https://www.nj.gov/education/guide/docs/2021_TGES.zip
-#> 128                                                                       https://www.nj.gov/education/stateaid/zippedfiles/2122.zip
-#> 129                                                                            https://www.nj.gov/education/guide/docs/2022_TGES.zip
-#> 130                                                                       https://www.nj.gov/education/stateaid/zippedfiles/2223.zip
-#> 131                                                                            https://www.nj.gov/education/guide/docs/2023_TGES.zip
-#> 132                                                                       https://www.nj.gov/education/stateaid/zippedfiles/2324.zip
-#> 133                                                                   https://www.nj.gov/education/guide/docs/2024/TGES24_Zipped.zip
-#> 134                                                                       https://www.nj.gov/education/stateaid/zippedfiles/2425.zip
-#> 135                                                        https://www.nj.gov/education/stateaid/2526/FY26_GBM_District_Details.xlsx
-#> 136                                                        https://www.nj.gov/education/stateaid/2627/FY27_GBM_District_Details.xlsx
-#> 139                                                                                                                             <NA>
-#> 140                                                      https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2012_gradrate.xls
-#> 141                                                        https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2013_4Year.xlsx
-#> 142                                                        https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2014_4Year.xlsx
-#> 143                                                        https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2015_4Year.xlsx
-#> 144                                                        https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2016_4Year.xlsx
-#> 145                                                        https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2017_4Year.xlsx
-#> 146                                              https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2018_4YearGraduation.xlsx
-#> 147 https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2019_Cohort2019_4-YearAdjustedCohortGraduationRatesByStudentGroup.xlsx
-#> 148  https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2020_4YearAdjustedCohortGraduationRatesandCountsbyStudentGroup.xlsx
-#> 149  https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2021_4YearAdjustedCohortGraduationRatesandCountsbyStudentGroup.xlsx
-#> 150                                                                                                                             <NA>
-#> 151  https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2022_4YearAdjustedCohortGraduationRatesandCountsbyStudentGroup.xlsx
-#> 152                                                                                                                             <NA>
-#> 153           https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2023_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx
-#> 154                                                                                                                             <NA>
-#> 155           https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2024_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx
-#> 156                                                                                                                             <NA>
-#> 157           https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2025_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx
-#> 158                                                                                                                             <NA>
-#> 159                                                                                                                             <NA>
-#> 160                                                                                                                             <NA>
-#> 161                                                                                                                             <NA>
-#> 162                                                                                                                             <NA>
-#> 163                                                                                                                             <NA>
-#> 164                                                                                                                             <NA>
-#> 165                                                                                                                             <NA>
-#> 166                                                                                                                             <NA>
-#> 167                                                      https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2018.zip
-#> 168                                                      https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2019.zip
-#> 169                                                      https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2020.zip
-#> 170                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2022%20data/Lea_Classification_Pub.xlsx
-#> 171                                                                                                                             <NA>
-#> 172                                                                                                                             <NA>
-#> 173                                                                                                                             <NA>
-#> 174                                                                                                                             <NA>
-#> 175                                                                                                                             <NA>
-#> 176                                                                                                                             <NA>
-#> 177                                                                                                                             <NA>
-#> 178                                                                                                                             <NA>
-#> 179                                                                                                                             <NA>
-#> 180                                                                                                                             <NA>
-#> 181                                                                                                                             <NA>
-#> 183                                                                                                                             <NA>
-#> 184                                                                                                                             <NA>
-#> 185                                                                                                                             <NA>
-#> 186                                                                                                                             <NA>
-#> 187                                                                                                                             <NA>
-#> 188                                                                                                                             <NA>
-#> 189                                                                                                                             <NA>
-#> 192                                                                                                                             <NA>
-#> 193                                                                                                                             <NA>
+#> 190               0       0
+#>                                                                                                                                                            source_url
+#> 1   https://www.nj.gov/education/title1/accountability/docs/18/Final%202016-17%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx
+#> 2                                                                                                                                                                <NA>
+#> 3   https://www.nj.gov/education/title1/accountability/docs/18/Final%202017-18%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx
+#> 4                                                                                                                                                                <NA>
+#> 5           https://www.nj.gov/education/title1/accountability/docs/19/2018-19%20Accountability%20Workbook%20File,%20Comprehensive%20Support%20and%20Improvement.xlsx
+#> 6                                                                                                                                                                <NA>
+#> 8                                                                                                                                                                <NA>
+#> 9                                                     https://www.nj.gov/education/title1/accountability/docs/22/Public_Comprehensive_Workbook_File_January_2023.xlsx
+#> 10                                                                                                                                                               <NA>
+#> 11                     https://www.nj.gov/education/title1/accountability/docs/2024/2022_2023_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx
+#> 12                                                                                                                                                               <NA>
+#> 13                       https://www.nj.gov/education/title1/accountability/docs/2024/2023_24_Accountability_Workbook_File_Comprehensive_Support_and_Improvement.xlsx
+#> 14                                                                                                                                                               <NA>
+#> 15                                                                                                                                                               <NA>
+#> 30                                                                                                                                                               <NA>
+#> 31                                                                                                                                                               <NA>
+#> 32                                                                                                                                                               <NA>
+#> 33                                                                                    https://www.nj.gov/education/assessment/results/reports/1718/spring/ELA004.xlsx
+#> 34                                                            https://www.nj.gov/education/assessment/results/reports/1819/spring/ELA04%20NJSLA%20DATA%202018-19.xlsx
+#> 37                                                                 https://www.nj.gov/education/assessment/results/reports/2122/dlm/ACCESS_ELLS_DataFile_2021-22.xlsx
+#> 38                                                                  https://www.nj.gov/education/assessment/results/reports/2122/spring/ELAGP_NJGPA_DATA_2021-22.xlsx
+#> 39                                                                  https://www.nj.gov/education/assessment/results/reports/2122/spring/ELA04_NJSLA_DATA_2021-22.xlsx
+#> 40                                                              https://www.nj.gov/education/assessment/results/reports/2223/access/ACCESS_ELLS_DataFile_2022-23.xlsx
+#> 41                                                                   https://www.nj.gov/education/assessment/results/reports/2223/njgpa/ELAGP_NJGPA_DATA_2022-23.xlsx
+#> 42                                                                  https://www.nj.gov/education/assessment/results/reports/2223/spring/ELA04_NJSLA_DATA_2022-23.xlsx
+#> 43                                                              https://www.nj.gov/education/assessment/results/reports/2324/access/ACCESS_ELLS_DataFile_2023-24.xlsx
+#> 44                                                                   https://www.nj.gov/education/assessment/results/reports/2324/njgpa/ELAGP_NJGPA_DATA_2023-24.xlsx
+#> 45                                                                  https://www.nj.gov/education/assessment/results/reports/2324/spring/ELA04_NJSLA_DATA_2023-24.xlsx
+#> 46                                                              https://www.nj.gov/education/assessment/results/reports/2425/access/ACCESS_ELLS_DataFile_2024-25.xlsx
+#> 47                                                             https://www.nj.gov/education/assessment/results/reports/2425/njgpa/ELAGP%20NJGPA%20DATA%202024-25.xlsx
+#> 48                                                            https://www.nj.gov/education/assessment/results/reports/2425/spring/ELA04%20NJSLA%20DATA%202024-25.xlsx
+#> 49                                                                   https://www.nj.gov/education/assessment/results/reports/2526/njgpa/ELAGP_NJGPA_DATA_2025_26.xlsx
+#> 50                                                                                                                                                               <NA>
+#> 52                                                                                                                                                               <NA>
+#> 53                                                                                                                                                               <NA>
+#> 54                                                                                                                                                               <NA>
+#> 55                                                                                                                                                               <NA>
+#> 56                                                                                                                                                               <NA>
+#> 57                                                                                                                                                               <NA>
+#> 58                                                                                                                                                               <NA>
+#> 59                                                                                                                                                               <NA>
+#> 60                                                                                                                                                               <NA>
+#> 61                                                                                                                                                               <NA>
+#> 62                                                                                                                                                               <NA>
+#> 63                                                                                                                                                               <NA>
+#> 64                                                                                                                                                               <NA>
+#> 65                                                                                                                                                               <NA>
+#> 66                                                                                                                                                               <NA>
+#> 67                                                                                                                                                               <NA>
+#> 68                                                                                                                                                               <NA>
+#> 69                                                                                                                                                               <NA>
+#> 70                                                                                                                                                               <NA>
+#> 71                                                                                                                                                               <NA>
+#> 72                                                                                                                                                               <NA>
+#> 73                                                                                                 https://www.nj.gov/education/doedata/enr/enr99/enrollment_9899.zip
+#> 74                                                                                                 https://www.nj.gov/education/doedata/enr/enr00/enrollment_9900.zip
+#> 75                                                                                                 https://www.nj.gov/education/doedata/enr/enr01/enrollment_0001.zip
+#> 76                                                                                                 https://www.nj.gov/education/doedata/enr/enr02/enrollment_0102.zip
+#> 77                                                                                                 https://www.nj.gov/education/doedata/enr/enr03/enrollment_0203.zip
+#> 78                                                                                                 https://www.nj.gov/education/doedata/enr/enr04/enrollment_0304.zip
+#> 79                                                                                                 https://www.nj.gov/education/doedata/enr/enr05/enrollment_0405.zip
+#> 80                                                                                                 https://www.nj.gov/education/doedata/enr/enr06/enrollment_0506.zip
+#> 81                                                                                                 https://www.nj.gov/education/doedata/enr/enr07/enrollment_0607.zip
+#> 82                                                                                                 https://www.nj.gov/education/doedata/enr/enr08/enrollment_0708.zip
+#> 83                                                                                                 https://www.nj.gov/education/doedata/enr/enr09/enrollment_0809.zip
+#> 84                                                                                                 https://www.nj.gov/education/doedata/enr/enr10/enrollment_0910.zip
+#> 85                                                                                                 https://www.nj.gov/education/doedata/enr/enr11/enrollment_1011.zip
+#> 86                                                                                                 https://www.nj.gov/education/doedata/enr/enr12/enrollment_1112.zip
+#> 87                                                                                                 https://www.nj.gov/education/doedata/enr/enr13/enrollment_1213.zip
+#> 88                                                                                                 https://www.nj.gov/education/doedata/enr/enr14/enrollment_1314.zip
+#> 89                                                                                                 https://www.nj.gov/education/doedata/enr/enr15/enrollment_1415.zip
+#> 90                                                                                                 https://www.nj.gov/education/doedata/enr/enr16/enrollment_1516.zip
+#> 91                                                                                                 https://www.nj.gov/education/doedata/enr/enr17/enrollment_1617.zip
+#> 92                                                                                                 https://www.nj.gov/education/doedata/enr/enr18/enrollment_1718.zip
+#> 93                                                                                                 https://www.nj.gov/education/doedata/enr/enr19/enrollment_1819.zip
+#> 94                                                                                                 https://www.nj.gov/education/doedata/enr/enr20/enrollment_1920.zip
+#> 95                                                                                                 https://www.nj.gov/education/doedata/enr/enr21/enrollment_2021.zip
+#> 96                                                                                                 https://www.nj.gov/education/doedata/enr/enr22/enrollment_2122.zip
+#> 97                                                                                                 https://www.nj.gov/education/doedata/enr/enr23/enrollment_2223.zip
+#> 98                                                                                                 https://www.nj.gov/education/doedata/enr/enr24/enrollment_2324.zip
+#> 99                                                                                                 https://www.nj.gov/education/doedata/enr/enr25/enrollment_2425.zip
+#> 100                                                                                                https://www.nj.gov/education/doedata/enr/enr26/Enrollment_2526.zip
+#> 104                                                                                                              https://www.nj.gov/education/guide/docs/2001_CSG.zip
+#> 105                                                                                                              https://www.nj.gov/education/guide/docs/2002_CSG.zip
+#> 106                                                                                                              https://www.nj.gov/education/guide/docs/2003_CSG.zip
+#> 107                                                                                                              https://www.nj.gov/education/guide/docs/2004_CSG.zip
+#> 108                                                                                                              https://www.nj.gov/education/guide/docs/2005_CSG.zip
+#> 109                                                                                                              https://www.nj.gov/education/guide/docs/2006_CSG.zip
+#> 110                                                                                                              https://www.nj.gov/education/guide/docs/2007_CSG.zip
+#> 111                                                                                                              https://www.nj.gov/education/guide/docs/2008_CSG.zip
+#> 112                                                                                                              https://www.nj.gov/education/guide/docs/2009_CSG.zip
+#> 113                                                                                                              https://www.nj.gov/education/guide/docs/2010_CSG.zip
+#> 114                                                                                                             https://www.nj.gov/education/guide/docs/2011_TGES.zip
+#> 115                                                                                                             https://www.nj.gov/education/guide/docs/2012_TGES.zip
+#> 116                                                                                                             https://www.nj.gov/education/guide/docs/2013_TGES.zip
+#> 117                                                                                                             https://www.nj.gov/education/guide/docs/2014_TGES.zip
+#> 118                                                                                                             https://www.nj.gov/education/guide/docs/2015_TGES.zip
+#> 119                                                                                                             https://www.nj.gov/education/guide/docs/2016_TGES.zip
+#> 120                                                                                                             https://www.nj.gov/education/guide/docs/2017_TGES.zip
+#> 121                                                                                                             https://www.nj.gov/education/guide/docs/2018_TGES.zip
+#> 122                                                                                                        https://www.nj.gov/education/stateaid/zippedfiles/1819.zip
+#> 123                                                                                                             https://www.nj.gov/education/guide/docs/2019_TGES.zip
+#> 124                                                                                                        https://www.nj.gov/education/stateaid/zippedfiles/1920.zip
+#> 125                                                                                                             https://www.nj.gov/education/guide/docs/2020_TGES.zip
+#> 126                                                                                                        https://www.nj.gov/education/stateaid/zippedfiles/2021.zip
+#> 127                                                                                                             https://www.nj.gov/education/guide/docs/2021_TGES.zip
+#> 128                                                                                                        https://www.nj.gov/education/stateaid/zippedfiles/2122.zip
+#> 129                                                                                                             https://www.nj.gov/education/guide/docs/2022_TGES.zip
+#> 130                                                                                                        https://www.nj.gov/education/stateaid/zippedfiles/2223.zip
+#> 131                                                                                                             https://www.nj.gov/education/guide/docs/2023_TGES.zip
+#> 132                                                                                                        https://www.nj.gov/education/stateaid/zippedfiles/2324.zip
+#> 133                                                                                                    https://www.nj.gov/education/guide/docs/2024/TGES24_Zipped.zip
+#> 134                                                                                                        https://www.nj.gov/education/stateaid/zippedfiles/2425.zip
+#> 135                                                                                         https://www.nj.gov/education/stateaid/2526/FY26_GBM_District_Details.xlsx
+#> 136                                                                                         https://www.nj.gov/education/stateaid/2627/FY27_GBM_District_Details.xlsx
+#> 139                                                                                       https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2012_gradrate.xls
+#> 140                                                                                            https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2012_grd.xls
+#> 141                                                                                         https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2013_4Year.xlsx
+#> 142                                                                                         https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2014_4Year.xlsx
+#> 143                                                                                         https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2015_4Year.xlsx
+#> 144                                                                                         https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2016_4Year.xlsx
+#> 145                                                                                         https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2017_4Year.xlsx
+#> 146                                                                               https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2018_4YearGraduation.xlsx
+#> 147                                  https://www.nj.gov/education/spr/adddata/doc/acgrdocs/ACGR2019_Cohort2019_4-YearAdjustedCohortGraduationRatesByStudentGroup.xlsx
+#> 148                                   https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2020_4YearAdjustedCohortGraduationRatesandCountsbyStudentGroup.xlsx
+#> 149                                   https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2021_4YearAdjustedCohortGraduationRatesandCountsbyStudentGroup.xlsx
+#> 150                                                                                                                                                              <NA>
+#> 151                                   https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2022_4YearAdjustedCohortGraduationRatesandCountsbyStudentGroup.xlsx
+#> 152                                                                                                                                                              <NA>
+#> 153                                            https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2023_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx
+#> 154                                                                                                                                                              <NA>
+#> 155                                            https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2024_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx
+#> 156                                                                                                                                                              <NA>
+#> 157                                            https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2025_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx
+#> 158                                                                                                                                                              <NA>
+#> 159                                                                                                                                                              <NA>
+#> 160                                                                                                                                                              <NA>
+#> 161                                                                                                                                                              <NA>
+#> 162                                                                                                                                                              <NA>
+#> 163                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2018.zip
+#> 164                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2019.zip
+#> 165                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2020.zip
+#> 166                                                        https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2022%20data/Lea_Classification_Pub.xlsx
+#> 167                                                                                                                                                              <NA>
+#> 168               https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2022public618data/District_Enrollment_vs_SpecialED_Rates_Publicdata_3_21Age.xlsx
+#> 169                                                                                                                                                              <NA>
+#> 170                                  https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2023_618data/DistrictWide_ClassificationRate_2324_public.xlsx
+#> 171                                                                                                                                                              <NA>
+#> 172                               https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2025_618data/2025IDEA618PublicReporting_ClassificationRates.xlsx
+#> 173                                                                                                                                                              <NA>
+#> 174                                                                                                                                                              <NA>
+#> 175                                                                                                                                                              <NA>
+#> 176                                                                                                                                                              <NA>
+#> 177                                                                                       https://public.tableau.com/workbooks/SPPAPRLocalProfiles.twb?showVizHome=no
+#> 179                                                                                                                                                              <NA>
+#> 180                                                                                                                                                              <NA>
+#> 181                                                                                                                                                              <NA>
+#> 182                                                                                                                                                              <NA>
+#> 183                                                                                                                                                              <NA>
+#> 184                                                                                                                                                              <NA>
+#> 185                                                                                                                                                              <NA>
+#> 186                                                                                                                                                              <NA>
+#> 189                                                                                                                                                              <NA>
+#> 190                                                                                                                                                              <NA>
 #>                              publisher publisher_type
 #> 1   New Jersey Department of Education      state_doe
 #> 2   New Jersey Department of Education      state_doe
@@ -858,19 +846,16 @@ subset(reg, status == "served")
 #> 175 New Jersey Department of Education      state_doe
 #> 176 New Jersey Department of Education      state_doe
 #> 177 New Jersey Department of Education      state_doe
-#> 178 New Jersey Department of Education      state_doe
 #> 179 New Jersey Department of Education      state_doe
 #> 180 New Jersey Department of Education      state_doe
 #> 181 New Jersey Department of Education      state_doe
+#> 182 New Jersey Department of Education      state_doe
 #> 183 New Jersey Department of Education      state_doe
 #> 184 New Jersey Department of Education      state_doe
 #> 185 New Jersey Department of Education      state_doe
 #> 186 New Jersey Department of Education      state_doe
-#> 187 New Jersey Department of Education      state_doe
-#> 188 New Jersey Department of Education      state_doe
 #> 189 New Jersey Department of Education      state_doe
-#> 192 New Jersey Department of Education      state_doe
-#> 193 New Jersey Department of Education      state_doe
+#> 190 New Jersey Department of Education      state_doe
 #>                                                                         title
 #> 1   ESSA accountability workbook files, Comprehensive Support and Improvement
 #> 2        School Performance Reports downloadable data, school detail database
@@ -1007,38 +992,35 @@ subset(reg, status == "served")
 #> 156      School Performance Reports downloadable data, school detail database
 #> 157                                   Adjusted Cohort Graduation Rate Reports
 #> 158      School Performance Reports downloadable data, school detail database
-#> 159               IDEA Part B public reporting, district classification rates
+#> 159                         IDEA Part B public reporting, yearly archive zips
 #> 160                         IDEA Part B public reporting, yearly archive zips
-#> 161               IDEA Part B public reporting, district classification rates
+#> 161                         IDEA Part B public reporting, yearly archive zips
 #> 162                         IDEA Part B public reporting, yearly archive zips
-#> 163               IDEA Part B public reporting, district classification rates
+#> 163                         IDEA Part B public reporting, yearly archive zips
 #> 164                         IDEA Part B public reporting, yearly archive zips
-#> 165               IDEA Part B public reporting, district classification rates
-#> 166                         IDEA Part B public reporting, yearly archive zips
-#> 167                         IDEA Part B public reporting, yearly archive zips
-#> 168                         IDEA Part B public reporting, yearly archive zips
-#> 169                         IDEA Part B public reporting, yearly archive zips
+#> 165                         IDEA Part B public reporting, yearly archive zips
+#> 166               IDEA Part B public reporting, district classification rates
+#> 167 Response to OPRA request C255254, active IEP counts by district and grade
+#> 168               IDEA Part B public reporting, district classification rates
+#> 169 Response to OPRA request C255254, active IEP counts by district and grade
 #> 170               IDEA Part B public reporting, district classification rates
 #> 171 Response to OPRA request C255254, active IEP counts by district and grade
-#> 172                         IDEA Part B public reporting, yearly archive zips
+#> 172               IDEA Part B public reporting, district classification rates
 #> 173 Response to OPRA request C255254, active IEP counts by district and grade
-#> 174                         IDEA Part B public reporting, yearly archive zips
-#> 175 Response to OPRA request C255254, active IEP counts by district and grade
-#> 176                         IDEA Part B public reporting, yearly archive zips
-#> 177 Response to OPRA request C255254, active IEP counts by district and grade
-#> 178 Response to OPRA request C255254, active IEP counts by district and grade
-#> 179                                   Local Special Education Profiles IND_5C
-#> 180                                   Local Special Education Profiles IND_5C
-#> 181                                   Local Special Education Profiles IND_5C
-#> 183                 School Performance Reports EnrollmentTrendsByStudentGroup
+#> 174 Response to OPRA request C255254, active IEP counts by district and grade
+#> 175                                          Local Special Education Profiles
+#> 176                                          Local Special Education Profiles
+#> 177                                          Local Special Education Profiles
+#> 179            IDEA classification, OPRA IEP grade counts and Fall Enrollment
+#> 180 Response to OPRA request C255254, active IEP counts by district and grade
+#> 181            IDEA classification, OPRA IEP grade counts and Fall Enrollment
+#> 182 Response to OPRA request C255254, active IEP counts by district and grade
+#> 183            IDEA classification, OPRA IEP grade counts and Fall Enrollment
 #> 184 Response to OPRA request C255254, active IEP counts by district and grade
-#> 185                 School Performance Reports EnrollmentTrendsByStudentGroup
+#> 185            IDEA classification, OPRA IEP grade counts and Fall Enrollment
 #> 186 Response to OPRA request C255254, active IEP counts by district and grade
-#> 187                 School Performance Reports EnrollmentTrendsByStudentGroup
-#> 188 Response to OPRA request C255254, active IEP counts by district and grade
-#> 189 Response to OPRA request C255254, active IEP counts by district and grade
-#> 192               School Performance Reports six-year high school persistence
-#> 193               School Performance Reports six-year high school persistence
+#> 189               School Performance Reports six-year high school persistence
+#> 190               School Performance Reports six-year high school persistence
 #>          year_basis
 #> 1   school_year_end
 #> 2   school_year_end
@@ -1194,19 +1176,16 @@ subset(reg, status == "served")
 #> 175 school_year_end
 #> 176 school_year_end
 #> 177 school_year_end
-#> 178 school_year_end
 #> 179 school_year_end
 #> 180 school_year_end
 #> 181 school_year_end
+#> 182 school_year_end
 #> 183 school_year_end
 #> 184 school_year_end
 #> 185 school_year_end
 #> 186 school_year_end
-#> 187 school_year_end
-#> 188 school_year_end
 #> 189 school_year_end
-#> 192 school_year_end
-#> 193 school_year_end
+#> 190 school_year_end
 #>                                                          landing_url reason
 #> 1                https://www.nj.gov/education/title1/accountability/   <NA>
 #> 2                         https://www.nj.gov/education/spr/download/   <NA>
@@ -1343,38 +1322,35 @@ subset(reg, status == "served")
 #> 156                       https://www.nj.gov/education/spr/download/   <NA>
 #> 157                        https://www.nj.gov/education/spr/adddata/   <NA>
 #> 158                       https://www.nj.gov/education/spr/download/   <NA>
-#> 159   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
+#> 159                                                             <NA>   <NA>
 #> 160                                                             <NA>   <NA>
-#> 161   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
+#> 161                                                             <NA>   <NA>
 #> 162                                                             <NA>   <NA>
-#> 163   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
+#> 163                                                             <NA>   <NA>
 #> 164                                                             <NA>   <NA>
-#> 165   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 166                                                             <NA>   <NA>
+#> 165                                                             <NA>   <NA>
+#> 166   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
 #> 167                                                             <NA>   <NA>
-#> 168                                                             <NA>   <NA>
+#> 168   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
 #> 169                                                             <NA>   <NA>
 #> 170   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
 #> 171                                                             <NA>   <NA>
-#> 172                                                             <NA>   <NA>
+#> 172   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
 #> 173                                                             <NA>   <NA>
 #> 174                                                             <NA>   <NA>
-#> 175                                                             <NA>   <NA>
-#> 176                                                             <NA>   <NA>
-#> 177                                                             <NA>   <NA>
-#> 178                                                             <NA>   <NA>
-#> 179 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
-#> 180 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
-#> 181 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
-#> 183                       https://www.nj.gov/education/spr/download/   <NA>
+#> 175 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
+#> 176 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
+#> 177 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
+#> 179   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
+#> 180                                                             <NA>   <NA>
+#> 181   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
+#> 182                                                             <NA>   <NA>
+#> 183   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
 #> 184                                                             <NA>   <NA>
-#> 185                       https://www.nj.gov/education/spr/download/   <NA>
+#> 185   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
 #> 186                                                             <NA>   <NA>
-#> 187                       https://www.nj.gov/education/spr/download/   <NA>
-#> 188                                                             <NA>   <NA>
-#> 189                                                             <NA>   <NA>
-#> 192                       https://www.nj.gov/education/spr/download/   <NA>
-#> 193                       https://www.nj.gov/education/spr/download/   <NA>
+#> 189                       https://www.nj.gov/education/spr/download/   <NA>
+#> 190                       https://www.nj.gov/education/spr/download/   <NA>
 #>     evidence checked_on
 #> 1       <NA>       <NA>
 #> 2       <NA>       <NA>
@@ -1530,22 +1506,19 @@ subset(reg, status == "served")
 #> 175     <NA>       <NA>
 #> 176     <NA>       <NA>
 #> 177     <NA>       <NA>
-#> 178     <NA>       <NA>
 #> 179     <NA>       <NA>
 #> 180     <NA>       <NA>
 #> 181     <NA>       <NA>
+#> 182     <NA>       <NA>
 #> 183     <NA>       <NA>
 #> 184     <NA>       <NA>
 #> 185     <NA>       <NA>
 #> 186     <NA>       <NA>
-#> 187     <NA>       <NA>
-#> 188     <NA>       <NA>
 #> 189     <NA>       <NA>
-#> 192     <NA>       <NA>
-#> 193     <NA>       <NA>
+#> 190     <NA>       <NA>
 get_data_registry(family = "enrollment", end_year = 2024)
-#>    state     family end_year               source_id variant status mode
-#> 98    NJ enrollment     2024 fall_enrollment_reports    <NA> served live
+#>    state     family end_year               source_id variant status    mode
+#> 98    NJ enrollment     2024 fall_enrollment_reports    <NA> served package
 #>      fetcher n_source_files n_derived_files   bytes
 #> 98 fetch_enr              1               0 1061242
 #>                                                            source_url

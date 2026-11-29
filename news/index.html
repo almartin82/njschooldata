@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">njschooldata</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,9 +48,14 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/almartin82/njschooldata/blob/sources-2026-11-28-wp1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/almartin82/njschooldata/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.1" id="njschooldata-0111">njschooldata 0.11.1<a class="anchor" aria-label="anchor" href="#njschooldata-0111"></a></h2>
+<ul><li>Available-year modes now follow the complete source dependencies in the shipped and release manifests. Held years report package mode without contacting NJDOE.</li>
+<li>Hold the complete ACCESS 2022-2025, NJGPA ELA/math 2022-2026 and ESSA chronic-absence 2017-2019/2022-2024 workbooks as verified release assets. All use the existing fetchers and parsers.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="njschooldata-development-version">njschooldata (development version)<a class="anchor" aria-label="anchor" href="#njschooldata-development-version"></a></h2>
 <ul><li>New <code>fetch_spr_enrollment_by_group(end_year, level)</code>: the School Performance Reports enrollment share by student group in one long layout for 2016-17 through 2024-25 (<code>subgroup</code>, numeric <code>pct</code>, verbatim <code>pct_published</code>). NJDOE published this sheet long in 2016-17, wide afterward, as text in 2024-25, and with five school years per sheet in 2024-25; the function keeps the requested year only and moves no value. Ranges, bounds and suppression notes stay as published text with <code>pct = NA</code>.</li>
