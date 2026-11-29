@@ -1,3 +1,8 @@
+# njschooldata 0.11.1
+
+* Available-year modes now follow the complete source dependencies in the shipped
+  and release manifests. Held years report package mode without contacting NJDOE.
+
 # njschooldata (development version)
 
 * New `fetch_spr_enrollment_by_group(end_year, level)`: the School Performance

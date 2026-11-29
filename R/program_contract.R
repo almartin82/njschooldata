@@ -31,7 +31,7 @@
   .attach_program_nces(df)
 }
 
-.sped_published_state <- function(end_year) {
+.sped_state_source <- function(end_year) {
   source <- if (end_year == 2023L) {
     list(directory = "2022public618data/",
          file = "StateClassificationRates_SpecialED_3-21.xlsx",
@@ -41,7 +41,13 @@
          file = "StatewideClassificationRate_2324.xlsx",
          skip = 3L, columns = 1:3)
   }
-  url <- paste0(sped_classification_base_url(), source$directory, source$file)
+  source$url <- paste0(sped_classification_base_url(), source$directory, source$file)
+  source
+}
+
+.sped_published_state <- function(end_year) {
+  source <- .sped_state_source(end_year)
+  url <- source$url
   result <- download_source(url, "xlsx")
   path <- source_result_data(result)
   on.exit(.release_source_result(result), add = TRUE)

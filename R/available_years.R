@@ -37,15 +37,80 @@
   essa_chronic_absence = get_source_years("essa_chronic_absence")
 )
 
+# Catalogue queries inspect manifests, independent of runtime transport options.
+.nj_shipped_artifacts <- function() {
+  path <- system.file("extdata", "source-contract", "contracts",
+    "new_jersey_shipped_sources", "artifact-manifest.json", package = "njschooldata")
+  jsonlite::read_json(path)$artifacts
+}
+
+.nj_held_source_urls <- function() {
+  shipped <- Filter(function(a) identical(a$lineage$kind, "source"), .nj_shipped_artifacts())
+  unique(c(vapply(shipped, function(a) a$source_identity$url, ""),
+           names(.nj_release_documents()$by_url)))
+}
+
+# URLs reached by an ordinary successful call. Enrollment stops at its first
+# held candidate; state aid explicitly chooses a held archive over a live xlsx.
+# Assessment has mandatory selectors, so coverage requires the entire grid.
+.nj_year_source_urls <- function(type, year, held = .nj_held_source_urls()) {
+  aid <- function() {
+    urls <- resolve_source_url("state_aid", year)
+    if (!urls[["direct"]] %in% held && urls[["archive"]] %in% held) {
+      urls[["archive"]]
+    } else urls[["direct"]]
+  }
+  local_urls <- function(ids) vapply(ids, function(id) {
+    hit <- Filter(function(a) identical(a$artifact_id, id), .nj_shipped_artifacts())
+    if (length(hit) == 1L) hit[[1]]$source_identity$url else paste0("missing-artifact:", id)
+  }, "", USE.NAMES = FALSE)
+  sped <- function() c(sped_classification_source(year)$url,
+    if (year %in% 2023:2024) .sped_state_source(year)$url)
+  unique(unname(switch(type,
+    enrollment = resolve_source_url("enrollment", year)[1L],
+    ell = ell_enr_zip_url(year),
+    assessment = {
+      grid <- .parcc_request_grid()
+      grid <- grid[grid$end_year == year, ]
+      vapply(seq_len(nrow(grid)), function(i) {
+        grade <- grid$grade[i]
+        if (grepl("^[0-9]+$", grade)) grade <- as.integer(grade)
+        resolve_source_url("parcc", year, grade = grade, subject = grid$subject[i])
+      }, "")
+    },
+    assessment_njgpa = vapply(c("ela", "math"), function(s) .njgpa_source_url(year, s), ""),
+    assessment_access = resolve_source_url("access", year),
+    graduation = .graduation_source_descriptor(year)$url,
+    graduation_count = resolve_source_url("grad_count", year),
+    graduation_6yr = get_spr_6yr_grad_url(year),
+    absence = get_spr_url(year),
+    essa_chronic_absence = resolve_source_url("essa_chronic_absence", year),
+    finance = c(
+      if (finance_tges_report_year(year) %in% get_source_years("tges", "raw"))
+        tges_url_for_year(finance_tges_report_year(year)),
+      if (year %in% get_source_years("state_aid", "raw")) aid()),
+    state_aid = aid(),
+    sped = sped(),
+    sped_by_grade = .SPED_GRADE_OPRA_URL,
+    sped_share = c(.SPED_GRADE_OPRA_URL, ell_enr_zip_url(year),
+                   if (year %in% get_valid_sped_years()) sped()),
+    stability = c(get_spr_url(year), local_urls("spr-reference-guide")),
+    sped_environment = local_urls(c("environment-profiles", "environment-indicator5-definition")),
+    stop("No source dependencies declared for ", type)
+  )))
+}
+
 .nj_available_years_coverage <- function() {
+  held <- .nj_held_source_urls()
   live <- .nj_live_years()
   rows <- lapply(names(live), function(type) {
     fetcher <- .nj_year_fetchers[[type]]
-    # These fetchers have no package-source mode; their guards and source
-    # registry own coverage.
     years <- sort(unique(as.integer(live[[type]])))
     data.frame(type = type, end_year = years,
-               mode = "live",
+               mode = vapply(years, function(year) {
+                 urls <- .nj_year_source_urls(type, year, held)
+                 if (length(urls) && all(urls %in% held)) "package" else "live"
+               }, ""),
                fetcher = fetcher, stringsAsFactors = FALSE)
   })
   coverage <- do.call(rbind, rows)
@@ -54,8 +119,8 @@
 
 #' Get available end years under default selectors
 #'
-#' Reports years served by a type's fetcher with `source = "live"` or
-#' `source = "package"`, and all other selectors at their defaults. Coverage
+#' Reports years served by a type's fetcher. NJ fetchers automatically use
+#' verified held sources where available and have no `source` argument. Coverage
 #' is computed offline from the declarations the fetchers enforce. Years
 #' requiring non-default selectors or private stores are excluded.
 #'
@@ -63,8 +128,7 @@
 #' ell, graduation_count, graduation_6yr, assessment_access, state_aid
 #' and essa_chronic_absence coverage is declared.
 #' Absence excludes 2020, when chronic absenteeism was not published.
-#' Assessment requires explicit grade/course and subject selectors and remains
-#' undeclared. Other known fetch families
+#' Assessment requires explicit grade/course and subject selectors. Other known fetch families
 #' raise an error containing "coverage not yet declared".
 #'
 #' @param type A single fetch family name, such as `"enrollment"`, or `NULL`
