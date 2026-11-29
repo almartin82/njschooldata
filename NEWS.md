@@ -1,3 +1,9 @@
+# njschooldata 0.11.3
+
+* Hold the original IDEA-618 classification archives for end years 2015-2018
+  in verified release assets. Default calls use the existing ZIP and workbook
+  readers without contacting NJDOE.
+
 # njschooldata 0.11.2
 
 * Offline coverage tests now parse every locally held cell and check the URLs

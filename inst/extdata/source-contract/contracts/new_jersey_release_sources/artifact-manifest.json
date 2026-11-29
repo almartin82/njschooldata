@@ -5759,6 +5759,134 @@
         "tag": "sources-2026-11-28-wp1"
       },
       "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-sped-2015",
+      "byte_length": 2492370,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2014.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T05:05:27.000000Z",
+        "source_type": "zip",
+        "url": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2014.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2015",
+        "family": "sped",
+        "file_id": "njschooldata-sped-2015"
+      },
+      "sha256": "84d8655b9b850e79512843bf4609044fed142c28ca0bbcd6a81b9c2b3d06ad88",
+      "source_identity": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2014.zip",
+      "storage": {
+        "asset_id": 807543795,
+        "asset_name": "njschooldata-sped-2015.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp2/njschooldata-sped-2015.zip",
+        "release_id": 462156100,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp2"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-sped-2016",
+      "byte_length": 3266204,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2015.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T05:05:36.000000Z",
+        "source_type": "zip",
+        "url": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2015.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "sped",
+        "file_id": "njschooldata-sped-2016"
+      },
+      "sha256": "fca4b33bd205ed8be516a2cbb8883cc1a8d53aea9ed49bf4985f3ebf79af2c6e",
+      "source_identity": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2015.zip",
+      "storage": {
+        "asset_id": 807543851,
+        "asset_name": "njschooldata-sped-2016.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp2/njschooldata-sped-2016.zip",
+        "release_id": 462156100,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp2"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-sped-2017",
+      "byte_length": 3131574,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2016.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T05:05:43.000000Z",
+        "source_type": "zip",
+        "url": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2016.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "sped",
+        "file_id": "njschooldata-sped-2017"
+      },
+      "sha256": "c5d19defaac831fb2278dc279c148a6b8f007d174ac3cb31574e310ca2edfc5c",
+      "source_identity": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2016.zip",
+      "storage": {
+        "asset_id": 807543936,
+        "asset_name": "njschooldata-sped-2017.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp2/njschooldata-sped-2017.zip",
+        "release_id": 462156100,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp2"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "njschooldata-sped-2018",
+      "byte_length": 4313159,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2017.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-11-29T05:05:52.000000Z",
+        "source_type": "zip",
+        "url": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2017.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "sped",
+        "file_id": "njschooldata-sped-2018"
+      },
+      "sha256": "4bf56cf2836becef225b3b13724e6c823a54493c5c9b8b21bdb481f19d698169",
+      "source_identity": "https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2017.zip",
+      "storage": {
+        "asset_id": 807544010,
+        "asset_name": "njschooldata-sped-2018.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-11-28-wp2/njschooldata-sped-2018.zip",
+        "release_id": 462156100,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-11-28-wp2"
+      },
+      "tier": "shipped"
     }
   ],
   "contract_id": "new_jersey_release_sources",

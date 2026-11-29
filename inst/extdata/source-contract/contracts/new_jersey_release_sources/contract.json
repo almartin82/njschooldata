@@ -2707,6 +2707,66 @@
         "file_id": "njschooldata-essa_chronic_absence-2024"
       },
       "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-sped-2015"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "sped",
+        "file_id": "njschooldata-sped-2015"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-sped-2016"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "sped",
+        "file_id": "njschooldata-sped-2016"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-sped-2017"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "sped",
+        "file_id": "njschooldata-sped-2017"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "njschooldata-sped-2018"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "sped",
+        "file_id": "njschooldata-sped-2018"
+      },
+      "workspace_bytes": 0
     }
   ],
   "schema_version": "source-validation-contract/v2",
