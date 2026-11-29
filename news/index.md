@@ -1,5 +1,21 @@
 # Changelog
 
+## njschooldata 0.11.3
+
+- Hold the original IDEA-618 classification archives for end years
+  2015-2018 in verified release assets. Default calls use the existing
+  ZIP and workbook readers without contacting NJDOE.
+
+## njschooldata 0.11.2
+
+- Offline coverage tests now parse every locally held cell and check the
+  URLs actually requested against the registry, with explicit counts for
+  cold stores.
+- Stability and special-education environment coverage names the bundled
+  extracts those fetchers read. Held-file integrity failures retain
+  their error class through finance, English Learner composition, and
+  optional DFG acquisition.
+
 ## njschooldata 0.11.1
 
 - Available-year modes now follow the complete source dependencies in

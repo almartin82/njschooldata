@@ -4,6 +4,9 @@ Reports years served by a type's fetcher. NJ fetchers automatically use
 verified held sources where available and have no \`source\` argument.
 Coverage is computed offline from the declarations the fetchers enforce.
 Years requiring non-default selectors or private stores are excluded.
+Registry `package` mode describes the default configuration;
+`options(njschooldata.release_sources = FALSE)` makes release-backed
+cells download live.
 
 ## Usage
 

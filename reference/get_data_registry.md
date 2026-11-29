@@ -332,10 +332,10 @@ subset(reg, status == "served")
 #> 156    <NA> served package            fetch_6yr_grad_rate              0
 #> 157    <NA> served package                fetch_grad_rate              1
 #> 158    <NA> served package            fetch_6yr_grad_rate              0
-#> 159    <NA> served    live                     fetch_sped              0
-#> 160    <NA> served    live                     fetch_sped              0
-#> 161    <NA> served    live                     fetch_sped              0
-#> 162    <NA> served    live                     fetch_sped              0
+#> 159    <NA> served package                     fetch_sped              1
+#> 160    <NA> served package                     fetch_sped              1
+#> 161    <NA> served package                     fetch_sped              1
+#> 162    <NA> served package                     fetch_sped              1
 #> 163    <NA> served package                     fetch_sped              1
 #> 164    <NA> served package                     fetch_sped              1
 #> 165    <NA> served package                     fetch_sped              1
@@ -497,10 +497,10 @@ subset(reg, status == "served")
 #> 156               0       0
 #> 157               0  563176
 #> 158               0       0
-#> 159               0       0
-#> 160               0       0
-#> 161               0       0
-#> 162               0       0
+#> 159               0 2492370
+#> 160               0 3266204
+#> 161               0 3131574
+#> 162               0 4313159
 #> 163               0 7937226
 #> 164               0 5551373
 #> 165               0 7510855
@@ -662,10 +662,10 @@ subset(reg, status == "served")
 #> 156                                                                                                                                                              <NA>
 #> 157                                            https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2025_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx
 #> 158                                                                                                                                                              <NA>
-#> 159                                                                                                                                                              <NA>
-#> 160                                                                                                                                                              <NA>
-#> 161                                                                                                                                                              <NA>
-#> 162                                                                                                                                                              <NA>
+#> 159                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2014.zip
+#> 160                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2015.zip
+#> 161                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2016.zip
+#> 162                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2017.zip
 #> 163                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2018.zip
 #> 164                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2019.zip
 #> 165                                                                                       https://www.nj.gov/education/specialed/monitor/ideapublicdata/docs/2020.zip

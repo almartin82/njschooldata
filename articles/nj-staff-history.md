@@ -224,7 +224,7 @@ sessionInfo()
 #> 
 #> other attached packages:
 #> [1] ggplot2_4.0.4       tidyr_1.3.2         dplyr_1.2.1        
-#> [4] njschooldata_0.11.1
+#> [4] njschooldata_0.11.3
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] sass_0.5.0         generics_0.1.4     stringi_1.8.9      hms_1.1.4         
