@@ -19,16 +19,5 @@ test_that("every advertised ACCESS, NJGPA and ESSA year has held publisher workb
 
 test_that("all held static workbooks parse with no publisher or release transport", {
   local_nj_offline_transport()
-  skip_if_not(identical(Sys.getenv("NJSCHOOLDATA_HELD_COVERAGE_TESTS"), "true"),
-              "Explicit seeded held-source integration run required")
-  withr::local_options(njschooldata.release_sources = TRUE)
-  withr::local_envvar(c(http_proxy = "http://127.0.0.1:9", https_proxy = "http://127.0.0.1:9",
-                        NJSCHOOLDATA_OFFLINE = "true"))
-  for (year in get_source_years("access")) expect_gt(nrow(fetch_access(year)), 0)
-  for (year in get_source_years("njgpa")) {
-    for (subject in c("ela", "math")) expect_gt(nrow(fetch_njgpa(year, subject)), 0)
-  }
-  for (year in get_source_years("essa_chronic_absence")) {
-    expect_gt(nrow(fetch_essa_chronic_absenteeism(year)), 0)
-  }
+  expect_nj_held_cells(c("assessment_access", "assessment_njgpa", "essa_chronic_absence"))
 })

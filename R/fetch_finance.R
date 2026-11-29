@@ -305,16 +305,14 @@ get_finance_revenue_result <- function(end_year) {
 
   sa <- tryCatch(fetch_state_aid(end_year), error = identity)
   if (inherits(sa, "error")) {
+    if (inherits(sa, c("njschooldata_source_error", "historical_error"))) stop(sa)
     if (inherits(sa, "njsd_source_error") &&
         inherits(sa$result, "njsd_source_result")) {
       return(sa$result)
     }
+    if (!inherits(sa, "njsd_parse_error")) stop(sa)
     return(new_source_result(
-      source_status = if (inherits(sa, "njsd_parse_error")) {
-        "parse_error"
-      } else {
-        "source_unavailable"
-      }, source_url = source_url,
+      source_status = "parse_error", source_url = source_url,
       retrieved_at = Sys.time(), error = conditionMessage(sa)
     ))
   }
@@ -446,13 +444,12 @@ get_finance_spending_result <- function(end_year) {
 
   tg <- tryCatch(fetch_tges(report_year), error = identity)
   if (inherits(tg, "error")) {
-    status <- if (inherits(tg, "njsd_parse_error")) {
-      "parse_error"
-    } else {
-      "source_unavailable"
-    }
+    if (inherits(tg, c("njschooldata_source_error", "historical_error"))) stop(tg)
+    if (inherits(tg, "njsd_source_error") &&
+        inherits(tg$result, "njsd_source_result")) return(tg$result)
+    if (!inherits(tg, "njsd_parse_error")) stop(tg)
     return(new_source_result(
-      source_status = status, source_url = source_url,
+      source_status = "parse_error", source_url = source_url,
       retrieved_at = Sys.time(), error = conditionMessage(tg)
     ))
   }

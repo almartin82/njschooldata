@@ -1426,7 +1426,10 @@ tges_find_peers <- function(tges,
       fetch_dfg(revision = dfg_revision) %>%
         dplyr::group_by(.data$district_id) %>%
         dplyr::summarise(dfg = dplyr::first(.data$dfg), .groups = "drop"),
-      error = function(e) NULL
+      error = function(e) {
+        if (inherits(e, c("njschooldata_source_error", "historical_error"))) stop(e)
+        NULL
+      }
     )
   }
   if (!is.null(dfg_lk)) feat <- dplyr::left_join(feat, dfg_lk, by = "district_id")

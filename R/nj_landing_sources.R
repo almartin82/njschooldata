@@ -18,7 +18,7 @@
   if (!nzchar(path) || !file.exists(path) ||
       file.info(path)$size != a$byte_length ||
       !identical(.source_digest(path), a$sha256)) {
-    stop("Bundled artifact length or SHA-256 mismatch: ", id, call. = FALSE)
+    .nj_release_call(function() .historical_error("integrity", paste("Bundled artifact length or SHA-256 mismatch:", id)))
   }
   list(path = path, url = a$source_identity$url)
 }

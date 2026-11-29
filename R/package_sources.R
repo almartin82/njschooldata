@@ -17,7 +17,7 @@
   if (!nzchar(path) || !file.exists(path) ||
       file.info(path)$size != artifact$byte_length ||
       !identical(.source_digest(path), artifact$sha256)) {
-    stop("Package source length or SHA-256 mismatch: ", url, call. = FALSE)
+    .nj_release_call(function() .historical_error("integrity", paste("Package source length or SHA-256 mismatch:", url)))
   }
   .validate_source_file(path, source_type)
   copy <- tempfile("njschooldata-source-", fileext = paste0(".", source_type))

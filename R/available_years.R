@@ -50,6 +50,17 @@
            names(.nj_release_documents()$by_url)))
 }
 
+# Bundled extracts are read by artifact id, rather than downloaded as a parent.
+.nj_year_artifact_ids <- function(type, year) {
+  switch(type,
+    stability = c("spr-reference-guide", paste0("spr-school-", year, "-",
+      if (year == 2024L) "6YrGraduationCohortProfile" else "GraduationCohortProfile"),
+      if (year == 2025L) "spr-school-2025-HSPersistenceTargets"),
+    sped_environment = c("environment-profiles", "environment-indicator5-definition",
+                         "environment-5c-table"),
+    character())
+}
+
 # URLs reached by an ordinary successful call. Enrollment stops at its first
 # held candidate; state aid explicitly chooses a held archive over a live xlsx.
 # Assessment has mandatory selectors, so coverage requires the entire grid.
@@ -94,8 +105,8 @@
     sped_by_grade = .SPED_GRADE_OPRA_URL,
     sped_share = c(.SPED_GRADE_OPRA_URL, ell_enr_zip_url(year),
                    if (year %in% get_valid_sped_years()) sped()),
-    stability = c(get_spr_url(year), local_urls("spr-reference-guide")),
-    sped_environment = local_urls(c("environment-profiles", "environment-indicator5-definition")),
+    stability = local_urls(.nj_year_artifact_ids(type, year)),
+    sped_environment = local_urls(.nj_year_artifact_ids(type, year)),
     stop("No source dependencies declared for ", type)
   )))
 }
@@ -109,7 +120,10 @@
     data.frame(type = type, end_year = years,
                mode = vapply(years, function(year) {
                  urls <- .nj_year_source_urls(type, year, held)
-                 if (length(urls) && all(urls %in% held)) "package" else "live"
+                 ids <- .nj_year_artifact_ids(type, year)
+                 if (length(ids)) {
+                   if (all(ids %in% vapply(.nj_shipped_artifacts(), `[[`, "", "artifact_id"))) "package" else "live"
+                 } else if (length(urls) && all(urls %in% held)) "package" else "live"
                }, ""),
                fetcher = fetcher, stringsAsFactors = FALSE)
   })
@@ -123,6 +137,8 @@
 #' verified held sources where available and have no `source` argument. Coverage
 #' is computed offline from the declarations the fetchers enforce. Years
 #' requiring non-default selectors or private stores are excluded.
+#' Registry `package` mode describes the default configuration;
+#' `options(njschooldata.release_sources = FALSE)` makes release-backed cells download live.
 #'
 #' Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,
 #' ell, graduation_count, graduation_6yr, assessment_access, state_aid

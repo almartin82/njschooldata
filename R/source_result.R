@@ -182,6 +182,7 @@ get_source_results <- function(x) {
 # part's failure and carries on; that labelling is to converge (DECISIONS E1-c).
 source_status_from_condition <- function(error,
                                          unclassified = "source_unavailable") {
+  if (inherits(error, c("njschooldata_source_error", "historical_error"))) stop(error)
   if (inherits(error, "njsd_source_error") &&
       inherits(error$result, "njsd_source_result")) {
     return(error$result$source_status)
@@ -265,6 +266,7 @@ transform_source_result <- function(result, fn) {
 
   transformed <- tryCatch(fn(result$data), error = identity)
   if (inherits(transformed, "error")) {
+    if (inherits(transformed, c("njschooldata_source_error", "historical_error"))) stop(transformed)
     return(new_source_result(
       source_status = "parse_error", source_url = result$source_url,
       retrieved_at = result$retrieved_at, digest = result$digest,

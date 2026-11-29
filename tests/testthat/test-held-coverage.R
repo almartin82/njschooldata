@@ -1,18 +1,6 @@
-test_that("coverage modes require every requested source URL", {
+test_that("runtime release opt-out does not change the installed catalogue", {
   local_nj_offline_transport()
-  held <- .nj_held_source_urls()
   coverage <- .nj_available_years_coverage()
-  for (i in seq_len(nrow(coverage))) {
-    cell <- coverage[i, ]
-    urls <- .nj_year_source_urls(cell$type, cell$end_year, held)
-    expect_gt(length(urls), 0L, label = paste(cell$type, cell$end_year))
-    if (cell$mode == "package") {
-      expect_true(all(urls %in% held), info = paste(cell$type, cell$end_year))
-    } else {
-      expect_true(any(!urls %in% held), info = paste(cell$type, cell$end_year))
-    }
-  }
-  # Runtime transport opt-outs must not change the installed catalogue.
   withr::local_options(njschooldata.release_sources = FALSE)
   expect_identical(.nj_available_years_coverage(), coverage)
 })
@@ -32,27 +20,7 @@ test_that("removing one manifest binding changes a held cell to live", {
 
 test_that("every package cell parses its verified held sources with transport denied", {
   local_nj_offline_transport()
-  skip_if_not(identical(Sys.getenv("NJSCHOOLDATA_HELD_COVERAGE_TESTS"), "true"),
-              "Explicit seeded held-source integration run required")
-  withr::local_options(njschooldata.release_sources = TRUE)
-  withr::local_envvar(c(http_proxy = "http://127.0.0.1:9", https_proxy = "http://127.0.0.1:9",
-                        NJSCHOOLDATA_OFFLINE = "true"))
-  coverage <- .nj_available_years_coverage()
-  coverage <- coverage[coverage$mode == "package", ]
-  for (i in seq_len(nrow(coverage))) {
-    cell <- coverage[i, ]
-    args <- list(cell$end_year)
-    fetcher <- get(cell$fetcher, asNamespace("njschooldata"))
-    if ("use_cache" %in% names(formals(fetcher))) args$use_cache <- FALSE
-    subjects <- if (cell$type == "assessment_njgpa") c("ela", "math") else ""
-    for (subject in subjects) {
-      if (nzchar(subject)) args$subj <- subject
-      out <- do.call(fetcher, args)
-      expect_true(is.data.frame(out), info = paste(cell$type, cell$end_year, subject))
-      message(paste(cell$type, cell$end_year, subject, nrow(out), "rows"))
-      expect_gt(nrow(out), 0L, label = paste(cell$type, cell$end_year, subject))
-    }
-  }
+  expect_nj_held_cells()
 })
 
 test_that("the 2011 graduation publication is credited to its fetcher year", {
@@ -60,4 +28,39 @@ test_that("the 2011 graduation publication is credited to its fetcher year", {
   withr::local_options(njschooldata.release_sources = TRUE)
   source <- .nj_release_lookup(.graduation_source_descriptor(2011L)$url)
   expect_identical(source$selectors$end_year, "2011")
+})
+
+test_that("held-file integrity failures survive finance and ELL composition", {
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  root <- withr::local_tempdir(pattern = "njschooldata-tampered-")
+  withr::local_envvar(STATE_SCHOOLDATA_HISTORICAL_ROOT = root,
+                      NJSCHOOLDATA_OFFLINE = "true")
+  .historical_store(root, create = TRUE)
+  urls <- c(tges_url_for_year(2023L), ell_enr_zip_url(2019L),
+            resolve_source_url("state_aid", 2022L)[["archive"]])
+  for (url in urls) {
+    a <- .nj_release_lookup(url)
+    expect_false(is.null(a), info = url)
+    # Tamper only a private store copy; never alter the shared source store.
+    writeBin(charToRaw("PKtampered"), file.path(root, "blobs", a$sha256))
+  }
+  expect_error(get_finance_spending_result(2022L), class = "historical_integrity_error")
+  expect_error(get_raw_ell_result(2019L), class = "historical_integrity_error")
+  expect_error(get_finance_revenue_result(2022L), class = "historical_integrity_error")
+  err <- tryCatch(get_raw_ell_result(2019L), error = identity)
+  expect_error(source_status_from_condition(err), class = "historical_integrity_error")
+  expect_error(source_result_from_condition(err), class = "historical_integrity_error")
+  expect_error(transform_source_result(new_source_result(data = data.frame(x = 1), source_status = "actual"),
+    function(x) stop(err)), class = "historical_integrity_error")
+})
+
+test_that("unclassified fetcher defects are not upstream failures", {
+  local_nj_offline_transport()
+  defect <- function(...) stop("local parser defect")
+  local_mocked_bindings(fetch_tges = defect, fetch_state_aid = defect,
+                        fetch_enr = defect, .package = "njschooldata")
+  expect_error(get_finance_spending_result(2022L), "local parser defect")
+  expect_error(get_finance_revenue_result(2022L), "local parser defect")
+  expect_error(get_raw_ell_result(2019L), "local parser defect")
 })

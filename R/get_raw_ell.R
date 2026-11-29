@@ -185,10 +185,12 @@ get_raw_ell_result <- function(end_year,
   # carries real ids, names, CDS code, NCES ids, and total enrollment.
   enr <- tryCatch(fetch_enr(end_year), error = identity)
   if (inherits(enr, "error")) {
+    if (inherits(enr, c("njschooldata_source_error", "historical_error"))) stop(enr)
     if (inherits(enr, "njsd_source_error") &&
         inherits(enr$result, "njsd_source_result")) {
       return(enr$result)
     }
+    if (!inherits(enr, "njsd_parse_error")) stop(enr)
     return(new_source_result(
       source_status = "parse_error", error = conditionMessage(enr)
     ))
