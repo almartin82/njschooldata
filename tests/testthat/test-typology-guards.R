@@ -582,6 +582,8 @@ test_that("get_valid_grades returns expected grades", {
   # PARCC post-2019
   parcc_grades <- get_valid_grades("parcc", 2024)
   expect_true(3 %in% parcc_grades)
-  expect_true(10 %in% parcc_grades)
+  # NJDOE lists no grade-10 ELA workbook from 2022 on; 2019 has one.
+  expect_false(10 %in% parcc_grades)
+  expect_true(10 %in% get_valid_grades("parcc", 2019))
   expect_true("ALG1" %in% parcc_grades)
 })

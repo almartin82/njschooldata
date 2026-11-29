@@ -40,10 +40,17 @@ def test_contract_does_not_overclaim_source_derived_fixture_slices():
     installed = _read_json(CONTRACT_ROOT / "artifact-manifest.json")
 
     assert manifest == installed
-    assert len(manifest["artifacts"]) == 9
+    assert len(manifest["artifacts"]) == 20
     for artifact in manifest["artifacts"]:
-        assert artifact["lineage"]["kind"] == "source"
-        assert artifact["source_identity"]["url"].startswith("https://www.nj.gov/")
+        lineage = artifact["lineage"]
+        assert lineage["kind"] in ("source", "derived")
+        if lineage["kind"] == "derived":
+            # An extract must name the file and the script it came from.
+            assert lineage["parent_artifact_id"]
+            assert (PACKAGE_ROOT / lineage["recipe"]).is_file()
+        # NJDOE pages, NJDOE's Tableau dashboards, and NJDOE records responses.
+        assert artifact["source_identity"]["url"].startswith(
+            ("https://www.nj.gov/", "https://public.tableau.com/", "opra://njdoe/"))
         content = (PACKAGE_ROOT / artifact["storage"]["path"]).read_bytes()
         assert len(content) == artifact["byte_length"]
         assert hashlib.sha256(content).hexdigest() == artifact["sha256"]

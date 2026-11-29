@@ -1,3 +1,12 @@
+# njschooldata 0.11.5
+
+* Assessment 2022-2025 is now served from held workbooks. The request grid
+  asked for a grade-10 ELA workbook NJDOE does not list for those years, so
+  `fetch_all_parcc()` failed by default and the years read as live. ELA grades
+  now come from one rule (3-11 through 2018, 3-10 in 2019, 3-9 from 2022),
+  used by the grid, `get_valid_grades()`, parameter validation and
+  `calculate_agg_parcc_prof()`. The four gap rows added in 0.11.4 are removed.
+
 # njschooldata 0.11.4
 
 * Add 181 original PARCC/NJSLA publisher workbooks for 2015-2019 and 2022-2026

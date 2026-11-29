@@ -172,11 +172,7 @@ get_valid_grades <- function(assessment_type, end_year) {
     }
   } else if (assessment_type == "parcc") {
     # NJSLA (2019+) or PARCC (2015-2018)
-    if (end_year >= 2019) {
-      return(c(3:10, "ALG1", "GEO", "ALG2"))
-    } else {
-      return(c(3:11, "ALG1", "GEO", "ALG2"))
-    }
+    return(c(.parcc_ela_grades(end_year), "ALG1", "GEO", "ALG2"))
   } else if (assessment_type == "hspa") {
     return(11)
   } else if (assessment_type == "gepa") {
@@ -288,7 +284,7 @@ validate_parcc_call <- function(end_year, grade_or_subj, subj) {
   # Grade validation depends on subject
   if (is.numeric(grade_or_subj)) {
     if (tolower(subj) == "ela") {
-      valid <- if (end_year >= 2019) 3:10 else 3:11
+      valid <- .parcc_ela_grades(end_year)
     } else {
       valid <- 3:8
     }

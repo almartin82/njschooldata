@@ -166,7 +166,7 @@ alg1_2024 <- fetch_parcc(
 
 | Subject | PARCC (2015-2018) | NJSLA (2019+) |
 |---------|-------------------|---------------|
-| ELA | Grades 3-11 | Grades 3-10 |
+| ELA | Grades 3-11 | Grades 3-10 in 2019, 3-9 from 2022 |
 | Math | Grades 3-8 | Grades 3-8 |
 | Math Courses | ALG1, GEO, ALG2 | ALG1, GEO, ALG2 |
 

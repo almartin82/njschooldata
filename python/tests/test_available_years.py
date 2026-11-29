@@ -50,10 +50,9 @@ def test_real_available_years_contract():
     assert list(finance["end_year"]) == get_available_years("finance")
     assert set(finance["fetcher"]) == {"fetch_finance"}
     assert get_available_years("finance") == list(range(2001, 2027))
-    for type, message in [("assessment", "coverage not yet declared"),
-                          ("unknown", "Declared types:")]:
-        with pytest.raises(Exception, match=message):
-            get_available_years(type)
+    assert get_available_years("assessment") == [*range(2015, 2020), *range(2022, 2027)]
+    with pytest.raises(Exception, match="Declared types:"):
+        get_available_years("unknown")
 
 
 @pytest.mark.parametrize(

@@ -233,16 +233,12 @@ parcc_aggregate_calcs <- function(df) {
 #' @export
 calculate_agg_parcc_prof <- function(end_year, subj, gradespan = "3-11") {
   # grade and subjects to map over
-  if (subj == "ela" & gradespan == "3-11" & end_year >= 2019) {
-    grades <- c(3:10)
-  } else if (subj == "ela" & gradespan == "3-11" & end_year < 2019) {
-    grades <- c(3:11)
+  if (subj == "ela" & gradespan == "3-11") {
+    grades <- .parcc_ela_grades(end_year)
   } else if (subj == "ela" & gradespan == "3-8") {
     grades <- c(3:8)
-  } else if (subj == "ela" & gradespan == "9-11" & end_year >= 2019) {
-    grades <- c(9:10)
-  } else if (subj == "ela" & gradespan == "9-11" & end_year < 2019) {
-    grades <- c(9:11)
+  } else if (subj == "ela" & gradespan == "9-11") {
+    grades <- setdiff(.parcc_ela_grades(end_year), 3:8)
   } else if (subj == "math" & gradespan == "3-11") {
     grades <- c("03", "04", "05", "06", "07", "08", "ALG1", "GEO", "ALG2")
   } else if (subj == "math" & gradespan == "3-8") {

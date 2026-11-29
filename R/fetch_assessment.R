@@ -261,6 +261,18 @@ fetch_njgpa <- function(end_year, subj, tidy = FALSE) {
 }
 
 
+#' ELA grades NJDOE publishes PARCC/NJSLA results for
+#'
+#' PARCC (2015-2018) tested ELA in grades 3-11. NJSLA 2019 tested grades 3-10.
+#' From 2022 the results pages list ELA workbooks for grades 3-9 only.
+#'
+#' @param end_year School year end.
+#' @return Integer vector of grades.
+#' @noRd
+.parcc_ela_grades <- function(end_year) {
+  if (end_year >= 2022) 3:9 else if (end_year >= 2019) 3:10 else 3:11
+}
+
 #' Build the registered PARCC/NJSLA request grid
 #'
 #' @param include_science Include science assessments (2019+)? Default is TRUE.
@@ -270,7 +282,7 @@ fetch_njgpa <- function(end_year, subj, tidy = FALSE) {
   years <- get_source_years("parcc")
   requests <- list()
   for (year in years) {
-    ela_grades <- if (year == 2026L) 3:9 else if (year >= 2019) 3:10 else 3:11
+    ela_grades <- .parcc_ela_grades(year)
     requests[[length(requests) + 1L]] <- expand.grid(
       end_year = year, grade = as.character(ela_grades), subject = "ela",
       stringsAsFactors = FALSE
