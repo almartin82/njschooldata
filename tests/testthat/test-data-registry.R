@@ -109,6 +109,24 @@ test_that("each source reports only its registered fetcher's coverage", {
   expect_identical(reg$mode, c("live", "package"))
 })
 
+test_that("fetcher_years credits a source only in its listed years", {
+  fixture <- registry_routing_fixture()
+  credited <- function(spec, year) {
+    fixture$sources$fetcher_years <- c(spec, "1900")
+    identical(.registry_fetcher_source(
+      fixture$sources, "assessment", year, "fetch_historical"), "historical")
+  }
+  for (year in c(2016L, 2019L, 2021L, 2026L)) expect_true(credited("2016-2019;2021-2026", year))
+  for (year in c(2015L, 2020L, 2027L)) expect_false(credited("2016-2019;2021-2026", year))
+  expect_true(credited("2015;2017", 2017L))
+  expect_false(credited("2015;2017", 2016L))
+  expect_false(credited("2015;2017", 2018L))
+  expect_true(credited("2020", 2020L))
+  expect_false(credited("2020", 2021L))
+  expect_true(credited(NA_character_, 1999L))
+  expect_false(credited("2015,2017", 2015L))
+})
+
 test_that("a named gap coexists with other served sources in the same year", {
   fixture <- registry_routing_fixture()
   reg <- fixture$.registry_compute(fixture$sources, fixture$gap)

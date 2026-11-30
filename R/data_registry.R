@@ -304,10 +304,20 @@ get_data_registry <- function(family = NULL, end_year = NULL) {
   hit <- sources$family == family & !is.na(sources$fetcher) &
     .registry_fetcher_key(sources$fetcher) == .registry_fetcher_key(fetcher)
   # fetcher_years routes a fetcher that reads different sources in different years.
-  span <- strsplit(ifelse(is.na(sources$fetcher_years), "", sources$fetcher_years), "-", fixed = TRUE)
-  first <- suppressWarnings(as.integer(vapply(span, function(x) if (length(x)) x[[1]] else NA_character_, "")))
-  last <- suppressWarnings(as.integer(vapply(span, function(x) if (length(x)) x[[length(x)]] else NA_character_, "")))
-  sources$source_id[hit & (is.na(first) | first <= year) & (is.na(last) | year <= last)]
+  hit <- which(hit)
+  years <- sources$fetcher_years[hit]
+  listed <- unique(years)
+  covers <- vapply(listed, .registry_year_in, NA, year = year)
+  sources$source_id[hit[covers[match(years, listed)]]]
+}
+
+# "2016-2019;2021-2026" leaves out 2020. Blank means every year. A value that
+# does not parse matches no year, so a typo cannot credit a source.
+.registry_year_in <- function(years, year) {
+  if (is.na(years) || !nzchar(years)) return(TRUE)
+  if (!grepl("^[0-9]{4}(-[0-9]{4})?(;[0-9]{4}(-[0-9]{4})?)*$", years)) return(FALSE)
+  spans <- strsplit(strsplit(years, ";", fixed = TRUE)[[1]], "-", fixed = TRUE)
+  any(vapply(spans, function(x) as.integer(x[[1]]) <= year && year <= as.integer(x[[length(x)]]), NA))
 }
 
 .registry_add_directory <- function(out, state) {
