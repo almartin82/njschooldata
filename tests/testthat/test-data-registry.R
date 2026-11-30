@@ -100,6 +100,40 @@ registry_routing_fixture <- function() {
   fixture
 }
 
+test_that("only an undated reference file may leave year_basis blank", {
+  fixture <- registry_routing_fixture()
+  files <- function(year) {
+    function(crosswalk) data.frame(
+      artifact_id = "lookup", lineage = "source", path = "assessment/lookup.xlsx",
+      url = NA_character_, bytes = NA_real_, family = "assessment",
+      end_year = year, match_text = "assessment/lookup.xlsx", stringsAsFactors = FALSE
+    )
+  }
+  lookup <- fixture$sources[1, ]
+  lookup$source_id <- "lookup"
+  lookup$match <- "lookup"
+  lookup$fetcher <- NA_character_
+  lookup$year_basis <- NA_character_
+  broken <- function(row = lookup, gaps = NULL) {
+    any(startsWith(fixture$.registry_violations(rbind(fixture$sources, row), gaps), "rule 5:"))
+  }
+
+  fixture$.registry_artifacts <- files(NA_integer_)
+  expect_false(broken())
+  for (change in list(list("fetcher", "fetch_current"), list("fetcher_years", "2020"),
+                      list("match", "no such file"))) {
+    row <- lookup
+    row[[change[[1]]]] <- change[[2]]
+    expect_true(broken(row))
+  }
+  gap <- fixture$gap
+  gap$source_id <- "lookup"
+  expect_true(broken(gaps = gap))
+
+  fixture$.registry_artifacts <- files(2020L)
+  expect_true(broken())
+})
+
 test_that("each source reports only its registered fetcher's coverage", {
   fixture <- registry_routing_fixture()
   reg <- fixture$.registry_compute(fixture$sources, NULL)

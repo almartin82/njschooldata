@@ -373,7 +373,7 @@ get_data_registry <- function(family = NULL, end_year = NULL) {
   out
 }
 
-# The four rules. Returns one line per violation; the fleet-standard test fails
+# The five rules. Returns one line per violation; the fleet-standard test fails
 # on any line. sources.csv and gaps.csv are arguments so the self-test can show
 # every rule failing without touching the package's real files.
 .registry_violations <- function(sources = .registry_read_csv("sources.csv"),
@@ -402,6 +402,17 @@ get_data_registry <- function(family = NULL, end_year = NULL) {
     has_fetcher <- !is.na(sources$fetcher[[i]])
     if (!has_file && !has_fetcher) {
       v <- c(v, sprintf("rule 2: source %s matches no file and names no fetcher", sources$source_id[[i]]))
+    }
+  }
+
+  # A blank year_basis is only for an undated reference file. Anything that can
+  # put the source on a year needs one: a dated file, a fetcher or a gap.
+  for (i in which(is.na(sources$year_basis))) {
+    mine <- !is.na(sources$match[[i]]) & artifacts$family == sources$family[[i]] &
+      grepl(sources$match[[i]], artifacts$match_text, perl = TRUE)
+    if (!any(mine) || any(!is.na(artifacts$end_year[mine])) || !is.na(sources$fetcher[[i]]) ||
+        !is.na(sources$fetcher_years[[i]]) || sources$source_id[[i]] %in% gaps$source_id) {
+      v <- c(v, sprintf("rule 5: source %s needs a year_basis", sources$source_id[[i]]))
     }
   }
 
