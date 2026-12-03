@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import shutil
 import hashlib
+import base64
 
 import pytest
 
@@ -51,7 +52,21 @@ def test_contract_does_not_overclaim_source_derived_fixture_slices():
         # NJDOE pages, NJDOE's Tableau dashboards, and NJDOE records responses.
         assert artifact["source_identity"]["url"].startswith(
             ("https://www.nj.gov/", "https://public.tableau.com/", "opra://njdoe/"))
-        content = (PACKAGE_ROOT / artifact["storage"]["path"]).read_bytes()
+        if artifact["storage"].get("backend") == "github_pages":
+            # Read under the resolver's lease; keep the exact checks below.
+            expression = (
+                'njschooldata:::.nj_with_retained('
+                + json.dumps(artifact["artifact_id"])
+                + ', function(path) cat(jsonlite::base64_enc('
+                  'readBin(path, "raw", n = file.info(path)$size))))'
+            )
+            resolved = subprocess.run(
+                [shutil.which("Rscript") or "Rscript", "--vanilla", "-e", expression],
+                capture_output=True, text=True, check=True,
+            )
+            content = base64.b64decode(resolved.stdout)
+        else:
+            content = (PACKAGE_ROOT / artifact["storage"]["path"]).read_bytes()
         assert len(content) == artifact["byte_length"]
         assert hashlib.sha256(content).hexdigest() == artifact["sha256"]
         assert Path(artifact["storage"]["path"]).name not in coverage["excluded_fixture_slices"]

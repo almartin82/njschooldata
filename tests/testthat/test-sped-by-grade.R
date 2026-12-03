@@ -1,7 +1,6 @@
 .sped_grade_workbook <- function() {
   readxl::read_excel(
-    system.file("extdata/program-sources/sped_grade-opra-C255254.xlsx",
-                package = "njschooldata"),
+    retained_program_path("sped_grade-opra-C255254.xlsx"),
     na = "", col_types = "text"
   )
 }

@@ -13,9 +13,7 @@ test_that("public enrollment fetch keeps each modern published program cell at i
   withr::local_options(njschooldata.cache_dir = withr::local_tempdir())
 
   for (year in 2023:2026) {
-    archive <- system.file(
-      sprintf("extdata/program-sources/enrollment-%d.zip", year), package = "njschooldata"
-    )
+    archive <- retained_program_path(sprintf("enrollment-%d.zip", year))
     workbook <- unzip(archive, exdir = withr::local_tempdir())
     actual <- fetch_enr(year, tidy = TRUE, use_cache = FALSE)
     expect_identical(attr(actual, "source_url"), source_urls[[year - 2022L]])
@@ -62,7 +60,7 @@ test_that("public enrollment fetch keeps each modern published program cell at i
 
 test_that("a modern masked program count or rate stays missing", {
   local_nj_offline_transport()
-  archive <- system.file("extdata/program-sources/enrollment-2025.zip", package = "njschooldata")
+  archive <- retained_program_path("enrollment-2025.zip")
   read_publisher <- readxl::read_excel
   testthat::local_mocked_bindings(read_excel = function(path, sheet, ...) {
     raw <- read_publisher(path, sheet = sheet, ...)

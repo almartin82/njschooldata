@@ -1,0 +1,102 @@
+{
+  "schema_version": "historical-source-seed/v1",
+  "groups": [
+    {
+      "name": "retained",
+      "capacity_bytes": 3221225472,
+      "requests": [
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "sped-2023"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "sped-2024"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "sped-2025"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "sped_state-2023"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "sped_state-2024"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "enrollment-2023"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "enrollment-2024"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "enrollment-2025"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "enrollment-2026"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "sped_grade-opra-C255254"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "spr-reference-guide"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "environment-profiles"
+          }
+        },
+        {
+          "contract_id": "new_jersey_retained_sources",
+          "function": "nj_retained_source",
+          "selectors": {
+            "file_id": "environment-indicator5-definition"
+          }
+        }
+      ]
+    }
+  ]
+}

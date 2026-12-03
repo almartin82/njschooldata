@@ -10,9 +10,7 @@ test_that("default program calls use complete package releases without network",
     s <- fetch_sped(year)
     d <- s[s$is_district, ]
     source <- sped_classification_source(year)
-    raw <- readxl::read_excel(system.file(
-      paste0("extdata/program-sources/sped-", year, ".xlsx"), package = "njschooldata"
-    ), skip = source$skip, sheet = if (is.na(source$sheet)) 1 else source$sheet,
+    raw <- readxl::read_excel(retained_program_path(paste0("sped-", year, ".xlsx")), skip = source$skip, sheet = if (is.na(source$sheet)) 1 else source$sheet,
     col_types = "text")
     raw <- clean_sped_names(raw)
     raw <- raw[grepl("^[0-9]{4}$", raw$district_id) & raw$county_id != "99", ]
@@ -46,8 +44,7 @@ test_that("default program calls use complete package releases without network",
     expect_equal(sum(e$is_state), 1L)
     expect_false(anyDuplicated(e$cds_code) > 0)
     expect_type(e$suppressed, "logical")
-    archive <- system.file(paste0("extdata/program-sources/enrollment-", year, ".zip"),
-                           package = "njschooldata")
+    archive <- retained_program_path(paste0("enrollment-", year, ".zip"))
     published <- .parse_modern_ell_archive(archive, year)
     ent <- e[!e$is_state, ]
     i <- match(ent$cds_code, published$entities$cds_code)
@@ -62,7 +59,7 @@ test_that("default program calls use complete package releases without network",
 })
 
 test_that("EL never reconstructs a missing or suppressed statewide total", {
-  archive <- system.file("extdata/program-sources/enrollment-2025.zip", package = "njschooldata")
+  archive <- retained_program_path("enrollment-2025.zip")
   work <- tempfile("njschooldata-ell-total-")
   dir.create(work)
   on.exit(unlink(work, recursive = TRUE))

@@ -27,6 +27,34 @@ superproject `../CLAUDE.md`, which is also read as `../AGENTS.md`. They are not 
 - **Directory data is live.** Never cached, never bundled, never served from a retained file.
 <!-- data-storage-rules:end -->
 
+## Retained program sources
+
+Thirteen unchanged original publications formerly under
+`inst/extdata/program-sources/` are served from this package's Pages store:
+enrollment ZIPs for 2023-2026; district SPED classification workbooks for
+2023-2025; statewide classification workbooks for 2023-2024; the reconciled
+OPRA C255254 workbook; the SPR reference guide; the NJDOE Tableau profiles
+archive; and the Indicator 5 definition PDF. Their URLs are
+`https://almartin82.github.io/njschooldata/historical-assets/<sha256>/<filename>`.
+The first read downloads only its required files; subsequent reads verify and
+reuse the shared historical store. A missing registration, unavailable source,
+or length/hash mismatch stops without a DOE fallback.
+
+`data-raw/retained-sources.csv` records the original paths, source identities,
+lengths and hashes. `data-raw/build_manifest.py GH_PAGES_COMMIT` writes the
+`new_jersey_retained_sources` v2 delivery contract and updates storage in the
+existing `new_jersey_shipped_sources` v1 records, preserving their provenance
+and selectors. Reuse the canonical `R/resolve_historical_asset.R` unchanged.
+`STATE_SCHOOLDATA_HISTORICAL_ROOT` selects an explicit store; a package cache
+override otherwise selects an isolated historical subdirectory.
+
+The six SPR projections, Tableau IND_5C projection and PDF transcriptions
+remain bundled as derived files, alongside crosswalks, metadata and small
+test fixtures. Existing release-backed history keeps its release bindings.
+CI seeds every moved original with `tools/ci/seed_historical_assets.R` and
+`tools/ci/historical-seed.json` before offline R/Python tests. The directory
+contract runs with an empty store and needs no historical seed.
+
 ## CRITICAL DATA SOURCE RULES
 
 **Federal IDENTIFIERS are allowed and ENCOURAGED.** The federal-source ban applies to *values*, NOT to *join keys*. NCES identifiers (`LEAID` / `NCESSCH`) and the CCD `state_leaid` / `seasch` crosswalk used purely to attach them are explicitly welcome, and are bundled as a static, versioned, identifiers-only asset under `inst/extdata/crosswalk/`. Federal ids **supplement** the native state identifiers and never replace them: every state-assigned district/school id must be preserved. Do NOT delete `inst/extdata/crosswalk/`, `data-raw/build_nces_crosswalk.R`, or any `attach_*nces*()` function — the July-19 draft to ban federal ids outright was rejected (2026-07-24). Every id must still trace to a real CCD row reached via a real state id: match exactly, leave unmatched rows `NA`, never fabricate or fuzzy-guess an id.
@@ -735,8 +763,8 @@ classified BEFORE numeric coercion, so a suppressed cell is never a fabricated
   Pre-2015 requires an OPRA request. `disability_category` is standardized
   snake_case with the `"Statewide Total"` rollup mapped to `all_disabilities`.
 - **`fetch_sped_by_grade(end_year)`** - active IEP counts by district/charter and
-  grade, end_years 2022-2026, from the bundled response to OPRA request C255254
-  (`inst/extdata/program-sources/`). `grade_level`: `PK`, `K`, `01`-`12`,
+  grade, end_years 2022-2026, from the response to OPRA request C255254
+  (verified Pages source store). `grade_level`: `PK`, `K`, `01`-`12`,
   `NO_GRADE`. Counts under 5 are `NA` with `suppressed = TRUE`; blank grades have
   no row; no statewide row. The November 17, 2026 reconciled response
   supersedes the July 8 response for every covered year. Counts for the earlier

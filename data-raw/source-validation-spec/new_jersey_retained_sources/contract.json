@@ -1,0 +1,212 @@
+{
+  "schema_version": "source-validation-contract/v2",
+  "contract_id": "new_jersey_retained_sources",
+  "category": "retained_historical_sources",
+  "execution": {
+    "max_in_flight_per_host": 1,
+    "minimum_delay_seconds": 2,
+    "mode": "manual_dispatch",
+    "request_budget": 6
+  },
+  "selectors": [
+    {
+      "name": "file_id",
+      "required": true,
+      "multi_value": false
+    },
+    {
+      "name": "family",
+      "required": false,
+      "multi_value": false
+    },
+    {
+      "name": "key",
+      "required": false,
+      "multi_value": false
+    }
+  ],
+  "runtime_requests": [
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "sped-2023"
+      },
+      "alternatives": [
+        [
+          "sped-2023"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "sped-2024"
+      },
+      "alternatives": [
+        [
+          "sped-2024"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "sped-2025"
+      },
+      "alternatives": [
+        [
+          "sped-2025"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "sped_state-2023"
+      },
+      "alternatives": [
+        [
+          "sped_state-2023"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "sped_state-2024"
+      },
+      "alternatives": [
+        [
+          "sped_state-2024"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "enrollment-2023"
+      },
+      "alternatives": [
+        [
+          "enrollment-2023"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "enrollment-2024"
+      },
+      "alternatives": [
+        [
+          "enrollment-2024"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "enrollment-2025"
+      },
+      "alternatives": [
+        [
+          "enrollment-2025"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "enrollment-2026"
+      },
+      "alternatives": [
+        [
+          "enrollment-2026"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "sped_grade-opra-C255254"
+      },
+      "alternatives": [
+        [
+          "sped_grade-opra-C255254"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "spr-reference-guide"
+      },
+      "alternatives": [
+        [
+          "spr-reference-guide"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "environment-profiles"
+      },
+      "alternatives": [
+        [
+          "environment-profiles"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    },
+    {
+      "function": "nj_retained_source",
+      "selectors": {
+        "file_id": "environment-indicator5-definition"
+      },
+      "alternatives": [
+        [
+          "environment-indicator5-definition"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-retained-source-v1",
+      "schema_version": "source-file-v1"
+    }
+  ]
+}

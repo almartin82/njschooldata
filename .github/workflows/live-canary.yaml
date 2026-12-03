@@ -9,6 +9,7 @@ jobs:
     timeout-minutes: 10
     env:
       NJSCHOOLDATA_LIVE_TESTS: "true"
+      HISTORICAL_ACCEPTANCE_GROUP: retained
       NJSCHOOLDATA_LIVE_REQUEST_TIMEOUT_SECONDS: "30"
       NJSCHOOLDATA_LIVE_REQUEST_RETRIES: "0"
     steps:
@@ -20,6 +21,34 @@ jobs:
         with:
           extra-packages: local::.
           dependencies: 'c("hard", "soft")'
+      - name: Seed verified historical GitHub inputs
+        run: |
+          # A runner may keep the content-addressed source store between jobs by
+          # setting SCHOOLDATA_CI_SOURCE_STORE in its own service env (Muse). Every
+          # blob is still sha256-verified when read; unset, it is per-job as before.
+          export STATE_SCHOOLDATA_HISTORICAL_ROOT="${SCHOOLDATA_CI_SOURCE_STORE:-$RUNNER_TEMP}/historical-$HISTORICAL_ACCEPTANCE_GROUP"
+          echo "STATE_SCHOOLDATA_HISTORICAL_ROOT=$STATE_SCHOOLDATA_HISTORICAL_ROOT" >> "$GITHUB_ENV"
+          R CMD build --no-build-vignettes .
+          mkdir -p "$RUNNER_TEMP/historical-library"
+          R CMD INSTALL --library="$RUNNER_TEMP/historical-library" njschooldata_*.tar.gz
+          export R_LIBS_USER="$RUNNER_TEMP/historical-library:${R_LIBS_USER:-}"
+          echo "R_LIBS_USER=$R_LIBS_USER" >> "$GITHUB_ENV"
+          # Skip the download when this runner's persistent store already holds
+          # this exact seed (marker keyed on the seed plan + every manifest).
+          # The package still sha256-verifies each file when it reads it.
+          # A job the cap or a box recycle stopped can leave its dead owner's LOCK in
+          # the persistent store; recover() refuses a live, unknown or foreign owner.
+          if [ -n "${SCHOOLDATA_CI_SOURCE_STORE:-}" ] && [ -d "$STATE_SCHOOLDATA_HISTORICAL_ROOT/LOCK" ]; then
+            Rscript -e 'str(njschooldata:::historical_cache_recover())'
+          fi
+          seed_key=$(cat tools/ci/historical-seed.json inst/extdata/source-contract/contracts/*/artifact-manifest.json | sha256sum | cut -c1-32)
+          if [ -n "${SCHOOLDATA_CI_SOURCE_STORE:-}" ] && [ -f "$STATE_SCHOOLDATA_HISTORICAL_ROOT/.seeded-$seed_key" ]; then
+            echo "historical store already seeded ($seed_key); no download"
+          else
+            Rscript tools/ci/seed_historical_assets.R njschooldata tools/ci/historical-seed.json "$HISTORICAL_ACCEPTANCE_GROUP" "$GITHUB_WORKSPACE"
+            touch "$STATE_SCHOOLDATA_HISTORICAL_ROOT/.seeded-$seed_key"
+          fi
+
       - name: Run classified R source canaries
         run: Rscript tools/run-live-canaries.R
       - name: Upload classified canary report
@@ -35,6 +64,7 @@ jobs:
     timeout-minutes: 10
     env:
       NJSCHOOLDATA_LIVE_TESTS: "true"
+      HISTORICAL_ACCEPTANCE_GROUP: retained
       NJSCHOOLDATA_LIVE_REQUEST_TIMEOUT_SECONDS: "30"
       NJSCHOOLDATA_LIVE_REQUEST_RETRIES: "0"
     steps:
@@ -46,6 +76,34 @@ jobs:
         with:
           extra-packages: local::.
           dependencies: 'c("hard", "soft")'
+      - name: Seed verified historical GitHub inputs
+        run: |
+          # A runner may keep the content-addressed source store between jobs by
+          # setting SCHOOLDATA_CI_SOURCE_STORE in its own service env (Muse). Every
+          # blob is still sha256-verified when read; unset, it is per-job as before.
+          export STATE_SCHOOLDATA_HISTORICAL_ROOT="${SCHOOLDATA_CI_SOURCE_STORE:-$RUNNER_TEMP}/historical-$HISTORICAL_ACCEPTANCE_GROUP"
+          echo "STATE_SCHOOLDATA_HISTORICAL_ROOT=$STATE_SCHOOLDATA_HISTORICAL_ROOT" >> "$GITHUB_ENV"
+          R CMD build --no-build-vignettes .
+          mkdir -p "$RUNNER_TEMP/historical-library"
+          R CMD INSTALL --library="$RUNNER_TEMP/historical-library" njschooldata_*.tar.gz
+          export R_LIBS_USER="$RUNNER_TEMP/historical-library:${R_LIBS_USER:-}"
+          echo "R_LIBS_USER=$R_LIBS_USER" >> "$GITHUB_ENV"
+          # Skip the download when this runner's persistent store already holds
+          # this exact seed (marker keyed on the seed plan + every manifest).
+          # The package still sha256-verifies each file when it reads it.
+          # A job the cap or a box recycle stopped can leave its dead owner's LOCK in
+          # the persistent store; recover() refuses a live, unknown or foreign owner.
+          if [ -n "${SCHOOLDATA_CI_SOURCE_STORE:-}" ] && [ -d "$STATE_SCHOOLDATA_HISTORICAL_ROOT/LOCK" ]; then
+            Rscript -e 'str(njschooldata:::historical_cache_recover())'
+          fi
+          seed_key=$(cat tools/ci/historical-seed.json inst/extdata/source-contract/contracts/*/artifact-manifest.json | sha256sum | cut -c1-32)
+          if [ -n "${SCHOOLDATA_CI_SOURCE_STORE:-}" ] && [ -f "$STATE_SCHOOLDATA_HISTORICAL_ROOT/.seeded-$seed_key" ]; then
+            echo "historical store already seeded ($seed_key); no download"
+          else
+            Rscript tools/ci/seed_historical_assets.R njschooldata tools/ci/historical-seed.json "$HISTORICAL_ACCEPTANCE_GROUP" "$GITHUB_WORKSPACE"
+            touch "$STATE_SCHOOLDATA_HISTORICAL_ROOT/.seeded-$seed_key"
+          fi
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

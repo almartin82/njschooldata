@@ -15,9 +15,7 @@ nj_fast_artifact <- function(artifact_id) {
   if (length(matches) != 1L) return(NULL)
 
   artifact <- matches[[1L]]
-  path <- system.file(
-    sub("^inst/", "", artifact$storage$path), package = "njschooldata"
-  )
+  path <- retained_program_path(basename(artifact$storage$path), .local_envir = parent.frame())
   testthat::expect_true(nzchar(path), info = artifact_id)
   testthat::expect_true(file.exists(path), info = artifact_id)
   testthat::expect_identical(

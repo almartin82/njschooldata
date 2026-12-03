@@ -141,8 +141,7 @@ test_that("modern enrollment preserves the six published program counts", {
   wide_names <- setdiff(count_names, "military")
   tidy_names <- c("free_lunch", "reduced_lunch", "lep", "migrant")
   for (year in 2025:2026) {
-    archive <- system.file(paste0("extdata/program-sources/enrollment-", year, ".zip"),
-                           package = "njschooldata")
+    archive <- retained_program_path(paste0("enrollment-", year, ".zip"))
     work <- withr::local_tempdir()
     workbook <- utils::unzip(archive, exdir = work)
     raw <- .parse_enr_archive(archive, year)
@@ -178,7 +177,7 @@ test_that("modern enrollment preserves the six published program counts", {
 })
 
 test_that("a masked count stays missing while a rate-only worksheet derives counts", {
-  archive <- system.file("extdata/program-sources/enrollment-2025.zip", package = "njschooldata")
+  archive <- retained_program_path("enrollment-2025.zip")
   read_publisher <- readxl::read_excel
   local_mocked_bindings(read_excel = function(path, sheet, ...) {
     workbook_sheet <- read_publisher(path, sheet = sheet, ...)

@@ -14,6 +14,17 @@
   if (length(hit) != 1L) stop("Missing or ambiguous bundled artifact: ", id,
                              call. = FALSE)
   a <- hit[[1L]]
+  if (identical(a$storage$backend, "github_pages")) {
+    # These originals are integrity dependencies only. Parsed projections below
+    # remain installed; no caller parses the returned original path.
+    return(.nj_with_retained(id, function(path) {
+      if (file.info(path)$size != a$byte_length ||
+          !identical(.source_digest(path), a$sha256)) {
+        .historical_error("integrity", paste("Bundled artifact length or SHA-256 mismatch:", id))
+      }
+      list(path = path, url = a$source_identity$url)
+    }))
+  }
   path <- system.file(sub("^inst/", "", a$storage$path), package = "njschooldata")
   if (!nzchar(path) || !file.exists(path) ||
       file.info(path)$size != a$byte_length ||

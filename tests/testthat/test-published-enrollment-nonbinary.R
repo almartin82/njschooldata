@@ -4,9 +4,7 @@ test_that("enrollment keeps the published statewide Non-Binary count and rate", 
   withr::local_options(njschooldata.cache_dir = withr::local_tempdir())
 
   for (year in 2023:2026) {
-    archive <- system.file(
-      sprintf("extdata/program-sources/enrollment-%d.zip", year), package = "njschooldata"
-    )
+    archive <- retained_program_path(sprintf("enrollment-%d.zip", year))
     workbook <- unzip(archive, exdir = withr::local_tempdir())
     raw <- readxl::read_excel(workbook, sheet = "State", skip = 2)
     raw <- raw[!is.na(raw$Total), ]
@@ -52,7 +50,7 @@ test_that("enrollment keeps the published statewide Non-Binary count and rate", 
 
 test_that("a masked statewide Non-Binary count stays missing and its published rate is independent", {
   local_nj_offline_transport()
-  archive <- system.file("extdata/program-sources/enrollment-2025.zip", package = "njschooldata")
+  archive <- retained_program_path("enrollment-2025.zip")
   read_publisher <- readxl::read_excel
   testthat::local_mocked_bindings(read_excel = function(path, sheet, ...) {
     data <- read_publisher(path, sheet = sheet, ...)
@@ -79,7 +77,7 @@ test_that("a masked statewide Non-Binary count stays missing and its published r
 
 test_that("the 2024 not-reported rule is narrow: a real nonzero 2024 cell stays published", {
   local_nj_offline_transport()
-  archive <- system.file("extdata/program-sources/enrollment-2024.zip", package = "njschooldata")
+  archive <- retained_program_path("enrollment-2024.zip")
   read_publisher <- readxl::read_excel
   testthat::local_mocked_bindings(read_excel = function(path, sheet, ...) {
     data <- read_publisher(path, sheet = sheet, ...)
