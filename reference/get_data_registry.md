@@ -146,7 +146,7 @@ subset(reg, status == "served")
 #> 133    NJ          finance     2024 taxpayers_guide_to_educational_spending
 #> 134    NJ          finance     2025              state_aid_district_details
 #> 135    NJ          finance     2026              state_aid_district_details
-#> 136    NJ          finance     2027              state_aid_district_details
+#> 136    NJ          finance     2027                  nj287_state_aid_parent
 #> 139    NJ       graduation     2011 adjusted_cohort_graduation_rate_reports
 #> 140    NJ       graduation     2012 adjusted_cohort_graduation_rate_reports
 #> 141    NJ       graduation     2013 adjusted_cohort_graduation_rate_reports
@@ -971,7 +971,7 @@ subset(reg, status == "served")
 #> 133                                  Taxpayers' Guide to Educational Spending
 #> 134                            State aid summaries, district details workbook
 #> 135                            State aid summaries, district details workbook
-#> 136                            State aid summaries, district details workbook
+#> 136                           FY2027 Governor Budget Message District Details
 #> 139                                   Adjusted Cohort Graduation Rate Reports
 #> 140                                   Adjusted Cohort Graduation Rate Reports
 #> 141                                   Adjusted Cohort Graduation Rate Reports
@@ -1186,336 +1186,336 @@ subset(reg, status == "served")
 #> 186 school_year_end
 #> 189 school_year_end
 #> 190 school_year_end
-#>                                                          landing_url reason
-#> 1                https://www.nj.gov/education/title1/accountability/   <NA>
-#> 2                         https://www.nj.gov/education/spr/download/   <NA>
-#> 3                https://www.nj.gov/education/title1/accountability/   <NA>
-#> 4                         https://www.nj.gov/education/spr/download/   <NA>
-#> 5                https://www.nj.gov/education/title1/accountability/   <NA>
-#> 6                         https://www.nj.gov/education/spr/download/   <NA>
-#> 8                         https://www.nj.gov/education/spr/download/   <NA>
-#> 9                https://www.nj.gov/education/title1/accountability/   <NA>
-#> 10                        https://www.nj.gov/education/spr/download/   <NA>
-#> 11               https://www.nj.gov/education/title1/accountability/   <NA>
-#> 12                        https://www.nj.gov/education/spr/download/   <NA>
-#> 13               https://www.nj.gov/education/title1/accountability/   <NA>
-#> 14                        https://www.nj.gov/education/spr/download/   <NA>
-#> 15                        https://www.nj.gov/education/spr/download/   <NA>
-#> 30                                                              <NA>   <NA>
-#> 31                                                              <NA>   <NA>
-#> 32                                                              <NA>   <NA>
-#> 33                                                              <NA>   <NA>
-#> 34                                                              <NA>   <NA>
-#> 37          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 38          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 39                                                              <NA>   <NA>
-#> 40          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 41          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 42                                                              <NA>   <NA>
-#> 43          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 44          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 45                                                              <NA>   <NA>
-#> 46          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 47          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 48                                                              <NA>   <NA>
-#> 49          https://www.nj.gov/education/assessment/results/reports/   <NA>
-#> 50                                                              <NA>   <NA>
-#> 52                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 53                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 54                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 55                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 56                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 57                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 58                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 59                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 60                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 61                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 62                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 63                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 64                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 65                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 66                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 67                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 68                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 69                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 70                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 71                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 72                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 73                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 74                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 75                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 76                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 77                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 78                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 79                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 80                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 81                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 82                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 83                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 84                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 85                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 86                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 87                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 88                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 89                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 90                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 91                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 92                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 93                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 94                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 95                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 96                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 97                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 98                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 99                         https://www.nj.gov/education/doedata/enr/   <NA>
-#> 100                        https://www.nj.gov/education/doedata/enr/   <NA>
-#> 104                              https://www.nj.gov/education/guide/   <NA>
-#> 105                              https://www.nj.gov/education/guide/   <NA>
-#> 106                              https://www.nj.gov/education/guide/   <NA>
-#> 107                              https://www.nj.gov/education/guide/   <NA>
-#> 108                              https://www.nj.gov/education/guide/   <NA>
-#> 109                              https://www.nj.gov/education/guide/   <NA>
-#> 110                              https://www.nj.gov/education/guide/   <NA>
-#> 111                              https://www.nj.gov/education/guide/   <NA>
-#> 112                              https://www.nj.gov/education/guide/   <NA>
-#> 113                              https://www.nj.gov/education/guide/   <NA>
-#> 114                              https://www.nj.gov/education/guide/   <NA>
-#> 115                              https://www.nj.gov/education/guide/   <NA>
-#> 116                              https://www.nj.gov/education/guide/   <NA>
-#> 117                              https://www.nj.gov/education/guide/   <NA>
-#> 118                              https://www.nj.gov/education/guide/   <NA>
-#> 119                              https://www.nj.gov/education/guide/   <NA>
-#> 120                              https://www.nj.gov/education/guide/   <NA>
-#> 121                              https://www.nj.gov/education/guide/   <NA>
-#> 122                           https://www.nj.gov/education/stateaid/   <NA>
-#> 123                              https://www.nj.gov/education/guide/   <NA>
-#> 124                           https://www.nj.gov/education/stateaid/   <NA>
-#> 125                              https://www.nj.gov/education/guide/   <NA>
-#> 126                           https://www.nj.gov/education/stateaid/   <NA>
-#> 127                              https://www.nj.gov/education/guide/   <NA>
-#> 128                           https://www.nj.gov/education/stateaid/   <NA>
-#> 129                              https://www.nj.gov/education/guide/   <NA>
-#> 130                           https://www.nj.gov/education/stateaid/   <NA>
-#> 131                              https://www.nj.gov/education/guide/   <NA>
-#> 132                           https://www.nj.gov/education/stateaid/   <NA>
-#> 133                              https://www.nj.gov/education/guide/   <NA>
-#> 134                           https://www.nj.gov/education/stateaid/   <NA>
-#> 135                           https://www.nj.gov/education/stateaid/   <NA>
-#> 136                           https://www.nj.gov/education/stateaid/   <NA>
-#> 139                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 140                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 141                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 142                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 143                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 144                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 145                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 146                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 147                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 148                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 149                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 150                       https://www.nj.gov/education/spr/download/   <NA>
-#> 151                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 152                       https://www.nj.gov/education/spr/download/   <NA>
-#> 153                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 154                       https://www.nj.gov/education/spr/download/   <NA>
-#> 155                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 156                       https://www.nj.gov/education/spr/download/   <NA>
-#> 157                        https://www.nj.gov/education/spr/adddata/   <NA>
-#> 158                       https://www.nj.gov/education/spr/download/   <NA>
-#> 159                                                             <NA>   <NA>
-#> 160                                                             <NA>   <NA>
-#> 161                                                             <NA>   <NA>
-#> 162                                                             <NA>   <NA>
-#> 163                                                             <NA>   <NA>
-#> 164                                                             <NA>   <NA>
-#> 165                                                             <NA>   <NA>
-#> 166   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 167                                                             <NA>   <NA>
-#> 168   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 169                                                             <NA>   <NA>
-#> 170   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 171                                                             <NA>   <NA>
-#> 172   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 173                                                             <NA>   <NA>
-#> 174                                                             <NA>   <NA>
-#> 175 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
-#> 176 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
-#> 177 https://www.nj.gov/education/specialed/monitor/dataandresources/   <NA>
-#> 179   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 180                                                             <NA>   <NA>
-#> 181   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 182                                                             <NA>   <NA>
-#> 183   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 184                                                             <NA>   <NA>
-#> 185   https://www.nj.gov/education/specialed/monitor/ideapublicdata/   <NA>
-#> 186                                                             <NA>   <NA>
-#> 189                       https://www.nj.gov/education/spr/download/   <NA>
-#> 190                       https://www.nj.gov/education/spr/download/   <NA>
-#>     evidence checked_on
-#> 1       <NA>       <NA>
-#> 2       <NA>       <NA>
-#> 3       <NA>       <NA>
-#> 4       <NA>       <NA>
-#> 5       <NA>       <NA>
-#> 6       <NA>       <NA>
-#> 8       <NA>       <NA>
-#> 9       <NA>       <NA>
-#> 10      <NA>       <NA>
-#> 11      <NA>       <NA>
-#> 12      <NA>       <NA>
-#> 13      <NA>       <NA>
-#> 14      <NA>       <NA>
-#> 15      <NA>       <NA>
-#> 30      <NA>       <NA>
-#> 31      <NA>       <NA>
-#> 32      <NA>       <NA>
-#> 33      <NA>       <NA>
-#> 34      <NA>       <NA>
-#> 37      <NA>       <NA>
-#> 38      <NA>       <NA>
-#> 39      <NA>       <NA>
-#> 40      <NA>       <NA>
-#> 41      <NA>       <NA>
-#> 42      <NA>       <NA>
-#> 43      <NA>       <NA>
-#> 44      <NA>       <NA>
-#> 45      <NA>       <NA>
-#> 46      <NA>       <NA>
-#> 47      <NA>       <NA>
-#> 48      <NA>       <NA>
-#> 49      <NA>       <NA>
-#> 50      <NA>       <NA>
-#> 52      <NA>       <NA>
-#> 53      <NA>       <NA>
-#> 54      <NA>       <NA>
-#> 55      <NA>       <NA>
-#> 56      <NA>       <NA>
-#> 57      <NA>       <NA>
-#> 58      <NA>       <NA>
-#> 59      <NA>       <NA>
-#> 60      <NA>       <NA>
-#> 61      <NA>       <NA>
-#> 62      <NA>       <NA>
-#> 63      <NA>       <NA>
-#> 64      <NA>       <NA>
-#> 65      <NA>       <NA>
-#> 66      <NA>       <NA>
-#> 67      <NA>       <NA>
-#> 68      <NA>       <NA>
-#> 69      <NA>       <NA>
-#> 70      <NA>       <NA>
-#> 71      <NA>       <NA>
-#> 72      <NA>       <NA>
-#> 73      <NA>       <NA>
-#> 74      <NA>       <NA>
-#> 75      <NA>       <NA>
-#> 76      <NA>       <NA>
-#> 77      <NA>       <NA>
-#> 78      <NA>       <NA>
-#> 79      <NA>       <NA>
-#> 80      <NA>       <NA>
-#> 81      <NA>       <NA>
-#> 82      <NA>       <NA>
-#> 83      <NA>       <NA>
-#> 84      <NA>       <NA>
-#> 85      <NA>       <NA>
-#> 86      <NA>       <NA>
-#> 87      <NA>       <NA>
-#> 88      <NA>       <NA>
-#> 89      <NA>       <NA>
-#> 90      <NA>       <NA>
-#> 91      <NA>       <NA>
-#> 92      <NA>       <NA>
-#> 93      <NA>       <NA>
-#> 94      <NA>       <NA>
-#> 95      <NA>       <NA>
-#> 96      <NA>       <NA>
-#> 97      <NA>       <NA>
-#> 98      <NA>       <NA>
-#> 99      <NA>       <NA>
-#> 100     <NA>       <NA>
-#> 104     <NA>       <NA>
-#> 105     <NA>       <NA>
-#> 106     <NA>       <NA>
-#> 107     <NA>       <NA>
-#> 108     <NA>       <NA>
-#> 109     <NA>       <NA>
-#> 110     <NA>       <NA>
-#> 111     <NA>       <NA>
-#> 112     <NA>       <NA>
-#> 113     <NA>       <NA>
-#> 114     <NA>       <NA>
-#> 115     <NA>       <NA>
-#> 116     <NA>       <NA>
-#> 117     <NA>       <NA>
-#> 118     <NA>       <NA>
-#> 119     <NA>       <NA>
-#> 120     <NA>       <NA>
-#> 121     <NA>       <NA>
-#> 122     <NA>       <NA>
-#> 123     <NA>       <NA>
-#> 124     <NA>       <NA>
-#> 125     <NA>       <NA>
-#> 126     <NA>       <NA>
-#> 127     <NA>       <NA>
-#> 128     <NA>       <NA>
-#> 129     <NA>       <NA>
-#> 130     <NA>       <NA>
-#> 131     <NA>       <NA>
-#> 132     <NA>       <NA>
-#> 133     <NA>       <NA>
-#> 134     <NA>       <NA>
-#> 135     <NA>       <NA>
-#> 136     <NA>       <NA>
-#> 139     <NA>       <NA>
-#> 140     <NA>       <NA>
-#> 141     <NA>       <NA>
-#> 142     <NA>       <NA>
-#> 143     <NA>       <NA>
-#> 144     <NA>       <NA>
-#> 145     <NA>       <NA>
-#> 146     <NA>       <NA>
-#> 147     <NA>       <NA>
-#> 148     <NA>       <NA>
-#> 149     <NA>       <NA>
-#> 150     <NA>       <NA>
-#> 151     <NA>       <NA>
-#> 152     <NA>       <NA>
-#> 153     <NA>       <NA>
-#> 154     <NA>       <NA>
-#> 155     <NA>       <NA>
-#> 156     <NA>       <NA>
-#> 157     <NA>       <NA>
-#> 158     <NA>       <NA>
-#> 159     <NA>       <NA>
-#> 160     <NA>       <NA>
-#> 161     <NA>       <NA>
-#> 162     <NA>       <NA>
-#> 163     <NA>       <NA>
-#> 164     <NA>       <NA>
-#> 165     <NA>       <NA>
-#> 166     <NA>       <NA>
-#> 167     <NA>       <NA>
-#> 168     <NA>       <NA>
-#> 169     <NA>       <NA>
-#> 170     <NA>       <NA>
-#> 171     <NA>       <NA>
-#> 172     <NA>       <NA>
-#> 173     <NA>       <NA>
-#> 174     <NA>       <NA>
-#> 175     <NA>       <NA>
-#> 176     <NA>       <NA>
-#> 177     <NA>       <NA>
-#> 179     <NA>       <NA>
-#> 180     <NA>       <NA>
-#> 181     <NA>       <NA>
-#> 182     <NA>       <NA>
-#> 183     <NA>       <NA>
-#> 184     <NA>       <NA>
-#> 185     <NA>       <NA>
-#> 186     <NA>       <NA>
-#> 189     <NA>       <NA>
-#> 190     <NA>       <NA>
+#>                                                                   landing_url
+#> 1                         https://www.nj.gov/education/title1/accountability/
+#> 2                                  https://www.nj.gov/education/spr/download/
+#> 3                         https://www.nj.gov/education/title1/accountability/
+#> 4                                  https://www.nj.gov/education/spr/download/
+#> 5                         https://www.nj.gov/education/title1/accountability/
+#> 6                                  https://www.nj.gov/education/spr/download/
+#> 8                                  https://www.nj.gov/education/spr/download/
+#> 9                         https://www.nj.gov/education/title1/accountability/
+#> 10                                 https://www.nj.gov/education/spr/download/
+#> 11                        https://www.nj.gov/education/title1/accountability/
+#> 12                                 https://www.nj.gov/education/spr/download/
+#> 13                        https://www.nj.gov/education/title1/accountability/
+#> 14                                 https://www.nj.gov/education/spr/download/
+#> 15                                 https://www.nj.gov/education/spr/download/
+#> 30                                                                       <NA>
+#> 31                                                                       <NA>
+#> 32                                                                       <NA>
+#> 33                                                                       <NA>
+#> 34                                                                       <NA>
+#> 37                   https://www.nj.gov/education/assessment/results/reports/
+#> 38                   https://www.nj.gov/education/assessment/results/reports/
+#> 39                                                                       <NA>
+#> 40                   https://www.nj.gov/education/assessment/results/reports/
+#> 41                   https://www.nj.gov/education/assessment/results/reports/
+#> 42                                                                       <NA>
+#> 43                   https://www.nj.gov/education/assessment/results/reports/
+#> 44                   https://www.nj.gov/education/assessment/results/reports/
+#> 45                                                                       <NA>
+#> 46                   https://www.nj.gov/education/assessment/results/reports/
+#> 47                   https://www.nj.gov/education/assessment/results/reports/
+#> 48                                                                       <NA>
+#> 49                   https://www.nj.gov/education/assessment/results/reports/
+#> 50                                                                       <NA>
+#> 52                                  https://www.nj.gov/education/doedata/enr/
+#> 53                                  https://www.nj.gov/education/doedata/enr/
+#> 54                                  https://www.nj.gov/education/doedata/enr/
+#> 55                                  https://www.nj.gov/education/doedata/enr/
+#> 56                                  https://www.nj.gov/education/doedata/enr/
+#> 57                                  https://www.nj.gov/education/doedata/enr/
+#> 58                                  https://www.nj.gov/education/doedata/enr/
+#> 59                                  https://www.nj.gov/education/doedata/enr/
+#> 60                                  https://www.nj.gov/education/doedata/enr/
+#> 61                                  https://www.nj.gov/education/doedata/enr/
+#> 62                                  https://www.nj.gov/education/doedata/enr/
+#> 63                                  https://www.nj.gov/education/doedata/enr/
+#> 64                                  https://www.nj.gov/education/doedata/enr/
+#> 65                                  https://www.nj.gov/education/doedata/enr/
+#> 66                                  https://www.nj.gov/education/doedata/enr/
+#> 67                                  https://www.nj.gov/education/doedata/enr/
+#> 68                                  https://www.nj.gov/education/doedata/enr/
+#> 69                                  https://www.nj.gov/education/doedata/enr/
+#> 70                                  https://www.nj.gov/education/doedata/enr/
+#> 71                                  https://www.nj.gov/education/doedata/enr/
+#> 72                                  https://www.nj.gov/education/doedata/enr/
+#> 73                                  https://www.nj.gov/education/doedata/enr/
+#> 74                                  https://www.nj.gov/education/doedata/enr/
+#> 75                                  https://www.nj.gov/education/doedata/enr/
+#> 76                                  https://www.nj.gov/education/doedata/enr/
+#> 77                                  https://www.nj.gov/education/doedata/enr/
+#> 78                                  https://www.nj.gov/education/doedata/enr/
+#> 79                                  https://www.nj.gov/education/doedata/enr/
+#> 80                                  https://www.nj.gov/education/doedata/enr/
+#> 81                                  https://www.nj.gov/education/doedata/enr/
+#> 82                                  https://www.nj.gov/education/doedata/enr/
+#> 83                                  https://www.nj.gov/education/doedata/enr/
+#> 84                                  https://www.nj.gov/education/doedata/enr/
+#> 85                                  https://www.nj.gov/education/doedata/enr/
+#> 86                                  https://www.nj.gov/education/doedata/enr/
+#> 87                                  https://www.nj.gov/education/doedata/enr/
+#> 88                                  https://www.nj.gov/education/doedata/enr/
+#> 89                                  https://www.nj.gov/education/doedata/enr/
+#> 90                                  https://www.nj.gov/education/doedata/enr/
+#> 91                                  https://www.nj.gov/education/doedata/enr/
+#> 92                                  https://www.nj.gov/education/doedata/enr/
+#> 93                                  https://www.nj.gov/education/doedata/enr/
+#> 94                                  https://www.nj.gov/education/doedata/enr/
+#> 95                                  https://www.nj.gov/education/doedata/enr/
+#> 96                                  https://www.nj.gov/education/doedata/enr/
+#> 97                                  https://www.nj.gov/education/doedata/enr/
+#> 98                                  https://www.nj.gov/education/doedata/enr/
+#> 99                                  https://www.nj.gov/education/doedata/enr/
+#> 100                                 https://www.nj.gov/education/doedata/enr/
+#> 104                                       https://www.nj.gov/education/guide/
+#> 105                                       https://www.nj.gov/education/guide/
+#> 106                                       https://www.nj.gov/education/guide/
+#> 107                                       https://www.nj.gov/education/guide/
+#> 108                                       https://www.nj.gov/education/guide/
+#> 109                                       https://www.nj.gov/education/guide/
+#> 110                                       https://www.nj.gov/education/guide/
+#> 111                                       https://www.nj.gov/education/guide/
+#> 112                                       https://www.nj.gov/education/guide/
+#> 113                                       https://www.nj.gov/education/guide/
+#> 114                                       https://www.nj.gov/education/guide/
+#> 115                                       https://www.nj.gov/education/guide/
+#> 116                                       https://www.nj.gov/education/guide/
+#> 117                                       https://www.nj.gov/education/guide/
+#> 118                                       https://www.nj.gov/education/guide/
+#> 119                                       https://www.nj.gov/education/guide/
+#> 120                                       https://www.nj.gov/education/guide/
+#> 121                                       https://www.nj.gov/education/guide/
+#> 122                                    https://www.nj.gov/education/stateaid/
+#> 123                                       https://www.nj.gov/education/guide/
+#> 124                                    https://www.nj.gov/education/stateaid/
+#> 125                                       https://www.nj.gov/education/guide/
+#> 126                                    https://www.nj.gov/education/stateaid/
+#> 127                                       https://www.nj.gov/education/guide/
+#> 128                                    https://www.nj.gov/education/stateaid/
+#> 129                                       https://www.nj.gov/education/guide/
+#> 130                                    https://www.nj.gov/education/stateaid/
+#> 131                                       https://www.nj.gov/education/guide/
+#> 132                                    https://www.nj.gov/education/stateaid/
+#> 133                                       https://www.nj.gov/education/guide/
+#> 134                                    https://www.nj.gov/education/stateaid/
+#> 135                                    https://www.nj.gov/education/stateaid/
+#> 136 https://www.nj.gov/education/stateaid/2627/FY27_GBM_District_Details.xlsx
+#> 139                                 https://www.nj.gov/education/spr/adddata/
+#> 140                                 https://www.nj.gov/education/spr/adddata/
+#> 141                                 https://www.nj.gov/education/spr/adddata/
+#> 142                                 https://www.nj.gov/education/spr/adddata/
+#> 143                                 https://www.nj.gov/education/spr/adddata/
+#> 144                                 https://www.nj.gov/education/spr/adddata/
+#> 145                                 https://www.nj.gov/education/spr/adddata/
+#> 146                                 https://www.nj.gov/education/spr/adddata/
+#> 147                                 https://www.nj.gov/education/spr/adddata/
+#> 148                                 https://www.nj.gov/education/spr/adddata/
+#> 149                                 https://www.nj.gov/education/spr/adddata/
+#> 150                                https://www.nj.gov/education/spr/download/
+#> 151                                 https://www.nj.gov/education/spr/adddata/
+#> 152                                https://www.nj.gov/education/spr/download/
+#> 153                                 https://www.nj.gov/education/spr/adddata/
+#> 154                                https://www.nj.gov/education/spr/download/
+#> 155                                 https://www.nj.gov/education/spr/adddata/
+#> 156                                https://www.nj.gov/education/spr/download/
+#> 157                                 https://www.nj.gov/education/spr/adddata/
+#> 158                                https://www.nj.gov/education/spr/download/
+#> 159                                                                      <NA>
+#> 160                                                                      <NA>
+#> 161                                                                      <NA>
+#> 162                                                                      <NA>
+#> 163                                                                      <NA>
+#> 164                                                                      <NA>
+#> 165                                                                      <NA>
+#> 166            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 167                                                                      <NA>
+#> 168            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 169                                                                      <NA>
+#> 170            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 171                                                                      <NA>
+#> 172            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 173                                                                      <NA>
+#> 174                                                                      <NA>
+#> 175          https://www.nj.gov/education/specialed/monitor/dataandresources/
+#> 176          https://www.nj.gov/education/specialed/monitor/dataandresources/
+#> 177          https://www.nj.gov/education/specialed/monitor/dataandresources/
+#> 179            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 180                                                                      <NA>
+#> 181            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 182                                                                      <NA>
+#> 183            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 184                                                                      <NA>
+#> 185            https://www.nj.gov/education/specialed/monitor/ideapublicdata/
+#> 186                                                                      <NA>
+#> 189                                https://www.nj.gov/education/spr/download/
+#> 190                                https://www.nj.gov/education/spr/download/
+#>     reason evidence checked_on
+#> 1     <NA>     <NA>       <NA>
+#> 2     <NA>     <NA>       <NA>
+#> 3     <NA>     <NA>       <NA>
+#> 4     <NA>     <NA>       <NA>
+#> 5     <NA>     <NA>       <NA>
+#> 6     <NA>     <NA>       <NA>
+#> 8     <NA>     <NA>       <NA>
+#> 9     <NA>     <NA>       <NA>
+#> 10    <NA>     <NA>       <NA>
+#> 11    <NA>     <NA>       <NA>
+#> 12    <NA>     <NA>       <NA>
+#> 13    <NA>     <NA>       <NA>
+#> 14    <NA>     <NA>       <NA>
+#> 15    <NA>     <NA>       <NA>
+#> 30    <NA>     <NA>       <NA>
+#> 31    <NA>     <NA>       <NA>
+#> 32    <NA>     <NA>       <NA>
+#> 33    <NA>     <NA>       <NA>
+#> 34    <NA>     <NA>       <NA>
+#> 37    <NA>     <NA>       <NA>
+#> 38    <NA>     <NA>       <NA>
+#> 39    <NA>     <NA>       <NA>
+#> 40    <NA>     <NA>       <NA>
+#> 41    <NA>     <NA>       <NA>
+#> 42    <NA>     <NA>       <NA>
+#> 43    <NA>     <NA>       <NA>
+#> 44    <NA>     <NA>       <NA>
+#> 45    <NA>     <NA>       <NA>
+#> 46    <NA>     <NA>       <NA>
+#> 47    <NA>     <NA>       <NA>
+#> 48    <NA>     <NA>       <NA>
+#> 49    <NA>     <NA>       <NA>
+#> 50    <NA>     <NA>       <NA>
+#> 52    <NA>     <NA>       <NA>
+#> 53    <NA>     <NA>       <NA>
+#> 54    <NA>     <NA>       <NA>
+#> 55    <NA>     <NA>       <NA>
+#> 56    <NA>     <NA>       <NA>
+#> 57    <NA>     <NA>       <NA>
+#> 58    <NA>     <NA>       <NA>
+#> 59    <NA>     <NA>       <NA>
+#> 60    <NA>     <NA>       <NA>
+#> 61    <NA>     <NA>       <NA>
+#> 62    <NA>     <NA>       <NA>
+#> 63    <NA>     <NA>       <NA>
+#> 64    <NA>     <NA>       <NA>
+#> 65    <NA>     <NA>       <NA>
+#> 66    <NA>     <NA>       <NA>
+#> 67    <NA>     <NA>       <NA>
+#> 68    <NA>     <NA>       <NA>
+#> 69    <NA>     <NA>       <NA>
+#> 70    <NA>     <NA>       <NA>
+#> 71    <NA>     <NA>       <NA>
+#> 72    <NA>     <NA>       <NA>
+#> 73    <NA>     <NA>       <NA>
+#> 74    <NA>     <NA>       <NA>
+#> 75    <NA>     <NA>       <NA>
+#> 76    <NA>     <NA>       <NA>
+#> 77    <NA>     <NA>       <NA>
+#> 78    <NA>     <NA>       <NA>
+#> 79    <NA>     <NA>       <NA>
+#> 80    <NA>     <NA>       <NA>
+#> 81    <NA>     <NA>       <NA>
+#> 82    <NA>     <NA>       <NA>
+#> 83    <NA>     <NA>       <NA>
+#> 84    <NA>     <NA>       <NA>
+#> 85    <NA>     <NA>       <NA>
+#> 86    <NA>     <NA>       <NA>
+#> 87    <NA>     <NA>       <NA>
+#> 88    <NA>     <NA>       <NA>
+#> 89    <NA>     <NA>       <NA>
+#> 90    <NA>     <NA>       <NA>
+#> 91    <NA>     <NA>       <NA>
+#> 92    <NA>     <NA>       <NA>
+#> 93    <NA>     <NA>       <NA>
+#> 94    <NA>     <NA>       <NA>
+#> 95    <NA>     <NA>       <NA>
+#> 96    <NA>     <NA>       <NA>
+#> 97    <NA>     <NA>       <NA>
+#> 98    <NA>     <NA>       <NA>
+#> 99    <NA>     <NA>       <NA>
+#> 100   <NA>     <NA>       <NA>
+#> 104   <NA>     <NA>       <NA>
+#> 105   <NA>     <NA>       <NA>
+#> 106   <NA>     <NA>       <NA>
+#> 107   <NA>     <NA>       <NA>
+#> 108   <NA>     <NA>       <NA>
+#> 109   <NA>     <NA>       <NA>
+#> 110   <NA>     <NA>       <NA>
+#> 111   <NA>     <NA>       <NA>
+#> 112   <NA>     <NA>       <NA>
+#> 113   <NA>     <NA>       <NA>
+#> 114   <NA>     <NA>       <NA>
+#> 115   <NA>     <NA>       <NA>
+#> 116   <NA>     <NA>       <NA>
+#> 117   <NA>     <NA>       <NA>
+#> 118   <NA>     <NA>       <NA>
+#> 119   <NA>     <NA>       <NA>
+#> 120   <NA>     <NA>       <NA>
+#> 121   <NA>     <NA>       <NA>
+#> 122   <NA>     <NA>       <NA>
+#> 123   <NA>     <NA>       <NA>
+#> 124   <NA>     <NA>       <NA>
+#> 125   <NA>     <NA>       <NA>
+#> 126   <NA>     <NA>       <NA>
+#> 127   <NA>     <NA>       <NA>
+#> 128   <NA>     <NA>       <NA>
+#> 129   <NA>     <NA>       <NA>
+#> 130   <NA>     <NA>       <NA>
+#> 131   <NA>     <NA>       <NA>
+#> 132   <NA>     <NA>       <NA>
+#> 133   <NA>     <NA>       <NA>
+#> 134   <NA>     <NA>       <NA>
+#> 135   <NA>     <NA>       <NA>
+#> 136   <NA>     <NA>       <NA>
+#> 139   <NA>     <NA>       <NA>
+#> 140   <NA>     <NA>       <NA>
+#> 141   <NA>     <NA>       <NA>
+#> 142   <NA>     <NA>       <NA>
+#> 143   <NA>     <NA>       <NA>
+#> 144   <NA>     <NA>       <NA>
+#> 145   <NA>     <NA>       <NA>
+#> 146   <NA>     <NA>       <NA>
+#> 147   <NA>     <NA>       <NA>
+#> 148   <NA>     <NA>       <NA>
+#> 149   <NA>     <NA>       <NA>
+#> 150   <NA>     <NA>       <NA>
+#> 151   <NA>     <NA>       <NA>
+#> 152   <NA>     <NA>       <NA>
+#> 153   <NA>     <NA>       <NA>
+#> 154   <NA>     <NA>       <NA>
+#> 155   <NA>     <NA>       <NA>
+#> 156   <NA>     <NA>       <NA>
+#> 157   <NA>     <NA>       <NA>
+#> 158   <NA>     <NA>       <NA>
+#> 159   <NA>     <NA>       <NA>
+#> 160   <NA>     <NA>       <NA>
+#> 161   <NA>     <NA>       <NA>
+#> 162   <NA>     <NA>       <NA>
+#> 163   <NA>     <NA>       <NA>
+#> 164   <NA>     <NA>       <NA>
+#> 165   <NA>     <NA>       <NA>
+#> 166   <NA>     <NA>       <NA>
+#> 167   <NA>     <NA>       <NA>
+#> 168   <NA>     <NA>       <NA>
+#> 169   <NA>     <NA>       <NA>
+#> 170   <NA>     <NA>       <NA>
+#> 171   <NA>     <NA>       <NA>
+#> 172   <NA>     <NA>       <NA>
+#> 173   <NA>     <NA>       <NA>
+#> 174   <NA>     <NA>       <NA>
+#> 175   <NA>     <NA>       <NA>
+#> 176   <NA>     <NA>       <NA>
+#> 177   <NA>     <NA>       <NA>
+#> 179   <NA>     <NA>       <NA>
+#> 180   <NA>     <NA>       <NA>
+#> 181   <NA>     <NA>       <NA>
+#> 182   <NA>     <NA>       <NA>
+#> 183   <NA>     <NA>       <NA>
+#> 184   <NA>     <NA>       <NA>
+#> 185   <NA>     <NA>       <NA>
+#> 186   <NA>     <NA>       <NA>
+#> 189   <NA>     <NA>       <NA>
+#> 190   <NA>     <NA>       <NA>
 get_data_registry(family = "enrollment", end_year = 2024)
 #>    state     family end_year               source_id variant status    mode
 #> 98    NJ enrollment     2024 fall_enrollment_reports    <NA> served package
