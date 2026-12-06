@@ -756,7 +756,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] scales_1.4.0        dplyr_1.2.1         ggplot2_4.0.4      
+#> [1] scales_1.4.0        dplyr_1.2.1         ggplot2_4.0.5      
 #> [4] njschooldata_0.11.5
 #> 
 #> loaded via a namespace (and not attached):
@@ -770,8 +770,8 @@ sessionInfo()
 #> [29] R6_2.6.1           lifecycle_1.0.5    lubridate_1.9.5    snakecase_0.11.1  
 #> [33] stringr_1.6.0      fs_2.1.0           ragg_1.5.2         janitor_2.2.1     
 #> [37] pkgconfig_2.0.3    desc_1.4.3         pkgdown_2.2.1      pillar_1.11.1     
-#> [41] bslib_0.12.0       gtable_0.3.6       glue_1.8.1         systemfonts_1.3.4 
+#> [41] bslib_0.12.0       gtable_0.3.6       glue_1.8.1         systemfonts_1.3.5 
 #> [45] xfun_0.63          tibble_3.3.1       tidyselect_1.2.1   knitr_1.52        
 #> [49] farver_2.1.2       htmltools_0.5.9    labeling_0.4.3     rmarkdown_2.32    
-#> [53] readr_2.2.0        compiler_4.6.2     S7_1.0.0           readxl_1.6.0
+#> [53] readr_2.2.0        compiler_4.6.2     S7_1.0.1           readxl_1.6.0
 ```

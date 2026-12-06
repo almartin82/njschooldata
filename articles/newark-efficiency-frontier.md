@@ -488,13 +488,13 @@ sessionInfo()
 #> 
 #> other attached packages:
 #> [1] scales_1.4.0        tidyr_1.3.2         dplyr_1.2.1        
-#> [4] ggplot2_4.0.4       njschooldata_0.11.5
+#> [4] ggplot2_4.0.5       njschooldata_0.11.5
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] gtable_0.3.6       xfun_0.63          bslib_0.12.0       ggrepel_0.9.8     
 #>  [5] lattice_0.23-1     tzdb_0.5.0         vctrs_0.7.3        tools_4.6.2       
 #>  [9] generics_0.1.4     curl_8.2.0         parallel_4.6.2     tibble_3.3.1      
-#> [13] pkgconfig_2.0.3    Matrix_1.7-6       RColorBrewer_1.1-3 S7_1.0.0          
+#> [13] pkgconfig_2.0.3    Matrix_1.7-6       RColorBrewer_1.1-3 S7_1.0.1          
 #> [17] desc_1.4.3         readxl_1.6.0       lifecycle_1.0.5    compiler_4.6.2    
 #> [21] farver_2.1.2       stringr_1.6.0      textshaping_1.1.0  janitor_2.2.1     
 #> [25] codetools_0.2-20   snakecase_0.11.1   htmltools_0.5.9    sass_0.5.0        
@@ -507,6 +507,6 @@ sessionInfo()
 #> [53] httr_1.4.9         bit_4.6.0          otel_0.3.0         cellranger_1.1.0  
 #> [57] ragg_1.5.2         hms_1.1.4          evaluate_1.0.5     knitr_1.52        
 #> [61] mgcv_1.9-4         rlang_1.3.0        Rcpp_1.1.2         glue_1.8.1        
-#> [65] vroom_1.7.1        jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.4 
+#> [65] vroom_1.7.1        jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.5 
 #> [69] fs_2.1.0
 ```
