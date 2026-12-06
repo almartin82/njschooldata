@@ -502,3 +502,25 @@ test_that("the token never appears in an error, and is refused for any other hos
   expect_s3_class(caught, "historical_policy_error")
   expect_false(grepl("SECRET", paste(conditionMessage(caught), paste(deparse(unclass(caught)), collapse = ""))))
 })
+
+test_that("the symlink check reads the link once, so a file appearing mid-check is not a symlink", {
+  # Another process creates LOCK/owner.rds between two reads: the first read
+  # sees no file (NA), the second sees a regular file (""). That is not a link.
+  reads <- c(NA_character_, "")
+  calls <- 0L
+  racing <- function(path) { calls <<- calls + 1L; reads[[min(calls, length(reads))]] }
+  expect_false(.historical_symlink("LOCK/owner.rds", .readlink = racing))
+
+  dir <- withr::local_tempdir()
+  file <- file.path(dir, "owner.rds")
+  writeLines("x", file)
+  link <- file.path(dir, "link")
+  dangling <- file.path(dir, "dangling")
+  file.symlink(file, link)
+  file.symlink(file.path(dir, "gone"), dangling)
+  expect_false(.historical_symlink(file))
+  expect_false(.historical_symlink(dir))
+  expect_false(.historical_symlink(file.path(dir, "missing")))
+  expect_true(.historical_symlink(link))
+  expect_true(.historical_symlink(dangling))
+})

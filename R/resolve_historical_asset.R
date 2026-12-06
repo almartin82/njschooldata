@@ -203,7 +203,13 @@ historical_identity <- function(selection) {
   if (.historical_symlink(path.expand(root))) .historical_error("store", "Source-store root cannot be a symbolic link")
   normalizePath(path.expand(root), winslash = "/", mustWork = FALSE)
 }
-.historical_symlink <- function(path) nzchar(Sys.readlink(path)) && !is.na(Sys.readlink(path))
+# One readlink per check. Sys.readlink() gives NA for a path that does not exist
+# (macOS) and nzchar(NA) is TRUE, so reading twice let a file created between
+# the two reads (another process writing LOCK/owner.rds) look like a symlink.
+.historical_symlink <- function(path, .readlink = Sys.readlink) {
+  target <- .readlink(path)
+  !is.na(target) && nzchar(target)
+}
 .historical_store <- function(root, create = FALSE) {
   marker <- file.path(root, "STORE-V1")
   if (.historical_symlink(root)) .historical_error("store", "Source-store root cannot be a symbolic link")
