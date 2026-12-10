@@ -95,6 +95,158 @@
           "selectors": {
             "file_id": "environment-indicator5-definition"
           }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2018-all",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2019-ela",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2019-math",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2022-ela",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2022-math",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2022-science",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2023-ela",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2023-math",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2023-science",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2024-ela",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2024-math",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2024-science",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2025-ela",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2025-math",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2025-science",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2026-ela",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2026-math",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2026-science",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "dlm-2019-science",
+            "family": "assessment"
+          }
         }
       ]
     }

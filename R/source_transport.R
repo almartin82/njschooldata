@@ -135,7 +135,7 @@
 .validate_source_file <- function(path, source_type, content_type = NULL) {
   source_type <- match.arg(
     tolower(source_type),
-    c("xlsx", "xls", "zip", "csv", "text", "json", "html")
+    c("xlsx", "xls", "pdf", "zip", "csv", "text", "json", "html")
   )
   size <- file.info(path)$size
   if (is.na(size) || size <= 0) {
@@ -161,6 +161,7 @@
       "application/zip", "application/octet-stream", ""
     ),
     xls = c("application/vnd.ms-excel", "application/octet-stream", ""),
+    pdf = c("application/pdf", "application/octet-stream", ""),
     zip = c("application/zip", "application/x-zip-compressed",
             "application/octet-stream", ""),
     csv = c("text/csv", "application/csv", "text/plain",
@@ -179,6 +180,10 @@
 
   if (source_type %in% c("zip", "xlsx")) {
     .validate_archive(path, source_type)
+  } else if (source_type == "pdf") {
+    if (!.raw_starts_with(prefix, as.integer(charToRaw("%PDF-")))) {
+      stop("PDF source has an invalid PDF signature.", call. = FALSE)
+    }
   } else if (source_type == "xls") {
     if (!.raw_starts_with(prefix, c(0xd0, 0xcf, 0x11, 0xe0))) {
       stop("XLS source has an invalid workbook signature.", call. = FALSE)
@@ -238,7 +243,7 @@ download_source <- function(url, source_type,
                             sleep_fn = Sys.sleep) {
   source_type <- match.arg(
     tolower(source_type),
-    c("xlsx", "xls", "zip", "csv", "text", "json", "html")
+    c("xlsx", "xls", "pdf", "zip", "csv", "text", "json", "html")
   )
   retries <- max(0L, as.integer(retries))
 

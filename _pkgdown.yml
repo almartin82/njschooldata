@@ -26,6 +26,7 @@ reference:
       - fetch_enr_cached
       - fetch_enr_years
       - get_available_years
+      - get_assessment_selectors
       - get_data_registry
       - tidy_enr
       - enr_grade_aggs
@@ -35,6 +36,7 @@ reference:
   - title: Assessment Data (NJSLA/PARCC)
     desc: Functions for NJSLA (2019+) and PARCC (2015-2018) assessment results
     contents:
+      - fetch_dlm
       - fetch_parcc
       - fetch_all_parcc
       - fetch_all_parcc_with_progress

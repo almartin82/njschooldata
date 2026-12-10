@@ -1,6 +1,6 @@
 .nj_year_fetchers <- c(
   enrollment = "fetch_enr", absence = "fetch_absence",
-  assessment_legacy = "fetch_old_nj_assess", assessment = "fetch_parcc", assessment_njgpa = "fetch_njgpa", graduation = "fetch_grad_rate",
+  assessment_dlm = "fetch_dlm", assessment_legacy = "fetch_old_nj_assess", assessment = "fetch_parcc", assessment_njgpa = "fetch_njgpa", graduation = "fetch_grad_rate",
   finance = "fetch_finance", sped = "fetch_sped",
   sped_share = "fetch_sped_share", ell = "fetch_ell",
   stability = "fetch_stability", sped_environment = "fetch_sped_environment",
@@ -17,6 +17,7 @@
 # Only verified families enter the coverage table in this wave.
 .nj_live_years <- function() list(
   enrollment = get_source_years("enrollment"),
+  assessment_dlm = sort(unique(.dlm_sources()$end_year)),
   assessment_legacy = get_source_years("njask"),
   assessment = get_source_years("parcc"),
   assessment_njgpa = get_source_years("njgpa"),
@@ -91,6 +92,7 @@
       }, "")
     },
     assessment_njgpa = vapply(c("ela", "math"), function(s) .njgpa_source_url(year, s), ""),
+    assessment_dlm = .dlm_sources()$url[.dlm_sources()$end_year == year],
     assessment_access = resolve_source_url("access", year),
     assessment_legacy = vapply(if (year < 2006) c(3L, 4L, 8L, 11L) else c(3:8, 11L),
       function(grade) .legacy_assessment_source_url(year, grade), ""),
@@ -199,7 +201,16 @@ get_assessment_selectors <- function() {
     subject = c("ela", "math"), type = "assessment_njgpa", stringsAsFactors = FALSE)
   access <- data.frame(end_year = get_source_years("access"), grade = "all",
     subject = "english_language_proficiency", type = "assessment_access")
-  out <- dplyr::bind_rows(modern, legacy, gpa, access)
+  dlm <- do.call(rbind, lapply(seq_len(nrow(.dlm_sources())), function(i) {
+    source <- .dlm_sources()[i, ]
+    expand.grid(end_year = source$end_year,
+      grade = as.character(if (source$subject == "science") {
+        if (source$end_year == 2019) c("5", "8", "High School") else c(5, 8, 11)
+      } else c(3:8, 11)),
+      subject = if (source$subject == "all") c("ela", "math") else source$subject,
+      type = "assessment_dlm", stringsAsFactors = FALSE)
+  }))
+  out <- dplyr::bind_rows(modern, legacy, gpa, access, dlm)
   out$fetcher <- unname(.nj_year_fetchers[out$type])
   out <- out[order(out$type, out$end_year, out$subject, out$grade),
     c("type", "fetcher", "end_year", "grade", "subject")]

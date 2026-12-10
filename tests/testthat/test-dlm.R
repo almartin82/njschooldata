@@ -1,0 +1,56 @@
+test_that("DLM has its own years and subject selectors", {
+  local_nj_offline_transport()
+  expect_identical(get_available_years("assessment_dlm"), c(2018:2019, 2022:2026))
+  expect_error(fetch_dlm(2020), "No published")
+  # The broken workbook has a separately published state-summary PDF.
+  expect_true(any(.dlm_sources()$end_year == 2019 & .dlm_sources()$subject == "science"))
+  expect_error(fetch_dlm(2018, "science"), "No published")
+  expect_setequal(subset(get_assessment_selectors(), type == "assessment_dlm" & end_year == 2025)$subject,
+    c("ela", "math", "science"))
+})
+
+test_that("held DLM publisher cells preserve masks levels and source rows", {
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  x <- fetch_dlm(2018, "ela", 3)
+  total <- subset(x, subgroup == "All Students")
+  expect_equal(total$valid_scores, 1678)
+  expect_equal(total$pct_l1, 52.7)
+  expect_equal(total$pct_l4, 5.1)
+  expect_true(all(x$is_state))
+  expect_true(all(is.na(x$district_id)))
+  expect_identical(unique(x$source_file), "summary.xlsx")
+  expect_equal(total$source_row, 5L)
+  y <- fetch_dlm(2025, "ela", 11)
+  total <- subset(y, is_state & subgroup == "All Students")
+  expect_equal(total$valid_scores, 1536)
+  masked <- y$valid_scores_token == "*"
+  expect_true(any(masked))
+  expect_true(all(is.na(y$valid_scores[masked])))
+  expect_true(all(y$valid_scores_status[masked] == "suppressed_or_non_numeric"))
+  expect_true(all(y$assess_name == "DLM"))
+  expect_false("proficient_above" %in% names(y))
+  math <- fetch_dlm(2019, "math", 11)
+  expect_equal(subset(math, is_state & subgroup == "All Students")$pct_l4, 0.4)
+  expect_equal(sum(fetch_dlm(2022)$publisher_repeated), 6L)
+  expect_true(all(y$source_row > 4L))
+  expect_error(fetch_dlm(2025, "science", 3), "No published DLM sheet")
+})
+
+test_that("2019 DLM science keeps the PDF's pooled high school label", {
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  x <- fetch_dlm(2019, "science")
+  expect_equal(nrow(x), 38L)
+  expect_setequal(x$grade, c("5", "8", "High School"))
+  expect_equal(subset(x, grade == "5" & subgroup == "All Students")$valid_scores, 1679)
+  expect_true(all(x$publication_scope == "state_summary"))
+  expect_true(all(is.na(x$school_id)))
+})
+
+test_that("PDF transport rejects a non-PDF response", {
+  local_nj_offline_transport()
+  path <- withr::local_tempfile()
+  writeLines("This is an error response", path)
+  expect_error(.validate_source_file(path, "pdf"), "invalid PDF signature")
+})

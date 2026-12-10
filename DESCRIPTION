@@ -24,6 +24,7 @@ Imports:
     janitor,
     jsonlite,
     magrittr,
+    pdftools,
     purrr,
     rappdirs,
     readr,

@@ -11679,6 +11679,576 @@
         "tag": "sources-2026-11-28-wp3"
       },
       "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2018-all",
+      "byte_length": 127460,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "summary.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:06.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1718/dlm/summary.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "assessment",
+        "file_id": "dlm-2018-all"
+      },
+      "sha256": "0cd299d6367e9fbda919fced89128103a5de681ee56229bcb117a60c3ab5b205",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1718/dlm/summary.xlsx",
+      "storage": {
+        "asset_name": "dlm-2018-all.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/0cd299d6367e9fbda919fced89128103a5de681ee56229bcb117a60c3ab5b205/dlm-2018-all.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2019-ela",
+      "byte_length": 2663620,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM ELA Data File 2018-19.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:07.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/dlm/DLM%20ELA%20Data%20File%202018-19.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "dlm-2019-ela"
+      },
+      "sha256": "9be98ea57b6889b7768c78301c9b0a81a85552f50279ef18886cb7dfd6b3b93b",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/dlm/DLM%20ELA%20Data%20File%202018-19.xlsx",
+      "storage": {
+        "asset_name": "dlm-2019-ela.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/9be98ea57b6889b7768c78301c9b0a81a85552f50279ef18886cb7dfd6b3b93b/dlm-2019-ela.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2019-math",
+      "byte_length": 2664808,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM Math Data File 2018-19.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:07.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/dlm/DLM%20Math%20Data%20File%202018-19.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "dlm-2019-math"
+      },
+      "sha256": "746bcee4058a7230a97626659e19864d44ca46b589abc60107ab816d59c6a08c",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/dlm/DLM%20Math%20Data%20File%202018-19.xlsx",
+      "storage": {
+        "asset_name": "dlm-2019-math.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/746bcee4058a7230a97626659e19864d44ca46b589abc60107ab816d59c6a08c/dlm-2019-math.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2022-ela",
+      "byte_length": 4355975,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_ELA_DataFile_2021-22.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:06.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/DLM_ELA_DataFile_2021-22.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "assessment",
+        "file_id": "dlm-2022-ela"
+      },
+      "sha256": "42012d8b2b0f1de53ee7e3ab49fd6e8eb85f282e72ec4e6b3aff32b95cf0cd43",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/DLM_ELA_DataFile_2021-22.xlsx",
+      "storage": {
+        "asset_name": "dlm-2022-ela.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/42012d8b2b0f1de53ee7e3ab49fd6e8eb85f282e72ec4e6b3aff32b95cf0cd43/dlm-2022-ela.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2022-math",
+      "byte_length": 3650350,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Mathematics_DataFile_2021-22.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:07.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/DLM_Mathematics_DataFile_2021-22.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "assessment",
+        "file_id": "dlm-2022-math"
+      },
+      "sha256": "b2abfe7fbce112b5787df16668835842ade9f90b0dd260a9164f7410aa0d449d",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/DLM_Mathematics_DataFile_2021-22.xlsx",
+      "storage": {
+        "asset_name": "dlm-2022-math.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/b2abfe7fbce112b5787df16668835842ade9f90b0dd260a9164f7410aa0d449d/dlm-2022-math.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2022-science",
+      "byte_length": 2313499,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Science_DataFile_2021-22.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:07.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/DLM_Science_DataFile_2021-22.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "assessment",
+        "file_id": "dlm-2022-science"
+      },
+      "sha256": "e4b645612747df8b90c20461439bb7da92888452ee1f3f41519f3409a2030eb4",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/dlm/DLM_Science_DataFile_2021-22.xlsx",
+      "storage": {
+        "asset_name": "dlm-2022-science.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/e4b645612747df8b90c20461439bb7da92888452ee1f3f41519f3409a2030eb4/dlm-2022-science.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2023-ela",
+      "byte_length": 4442843,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_ELA_Data_2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:09.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2223/dlm/DLM_ELA_Data_2022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "dlm-2023-ela"
+      },
+      "sha256": "ed9d10ebfb18d5e3b9c94ecfa455c1fdc743ad9a507b4a2b250be6f16f3b11f8",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2223/dlm/DLM_ELA_Data_2022-23.xlsx",
+      "storage": {
+        "asset_name": "dlm-2023-ela.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/ed9d10ebfb18d5e3b9c94ecfa455c1fdc743ad9a507b4a2b250be6f16f3b11f8/dlm-2023-ela.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2023-math",
+      "byte_length": 5416959,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Mathematics_Data_2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:11.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2223/dlm/DLM_Mathematics_Data_2022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "dlm-2023-math"
+      },
+      "sha256": "87f4fd756d7d3cc77ad64588fc26126ed9bfbf11f2d9280ba56f99ec639e3b99",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2223/dlm/DLM_Mathematics_Data_2022-23.xlsx",
+      "storage": {
+        "asset_name": "dlm-2023-math.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/87f4fd756d7d3cc77ad64588fc26126ed9bfbf11f2d9280ba56f99ec639e3b99/dlm-2023-math.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2023-science",
+      "byte_length": 2961586,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Science_Data_2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:08.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2223/dlm/DLM_Science_Data_2022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "dlm-2023-science"
+      },
+      "sha256": "a505d27d161f322b19743ac1bb77f33af259667a43128ea76ac151fa9123fb46",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2223/dlm/DLM_Science_Data_2022-23.xlsx",
+      "storage": {
+        "asset_name": "dlm-2023-science.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/a505d27d161f322b19743ac1bb77f33af259667a43128ea76ac151fa9123fb46/dlm-2023-science.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2024-ela",
+      "byte_length": 2673418,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_ELA_Data_2023-24.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:09.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2324/dlm/DLM_ELA_Data_2023-24.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "assessment",
+        "file_id": "dlm-2024-ela"
+      },
+      "sha256": "98b3ae9ed90621827e353ecb224124859102b3f3edef52f026b6eef4645bae40",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2324/dlm/DLM_ELA_Data_2023-24.xlsx",
+      "storage": {
+        "asset_name": "dlm-2024-ela.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/98b3ae9ed90621827e353ecb224124859102b3f3edef52f026b6eef4645bae40/dlm-2024-ela.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2024-math",
+      "byte_length": 2832257,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Mathematics_Data_2023-24.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:09.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2324/dlm/DLM_Mathematics_Data_2023-24.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "assessment",
+        "file_id": "dlm-2024-math"
+      },
+      "sha256": "cbde20d2d145f4d91f8c4ac0200b459043dc22d215d92981b4ad74c94981b22e",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2324/dlm/DLM_Mathematics_Data_2023-24.xlsx",
+      "storage": {
+        "asset_name": "dlm-2024-math.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/cbde20d2d145f4d91f8c4ac0200b459043dc22d215d92981b4ad74c94981b22e/dlm-2024-math.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2024-science",
+      "byte_length": 1227903,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Science_Data_2023-24.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:08.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2324/dlm/DLM_Science_Data_2023-24.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "assessment",
+        "file_id": "dlm-2024-science"
+      },
+      "sha256": "2bb8828b166e21004294dbb141bb16462d63e750d03b9278585a78274da8087b",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2324/dlm/DLM_Science_Data_2023-24.xlsx",
+      "storage": {
+        "asset_name": "dlm-2024-science.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/2bb8828b166e21004294dbb141bb16462d63e750d03b9278585a78274da8087b/dlm-2024-science.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2025-ela",
+      "byte_length": 2091903,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_ELA_Data_2024-25.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:09.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2425/dlm/DLM_ELA_Data_2024-25.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2025",
+        "family": "assessment",
+        "file_id": "dlm-2025-ela"
+      },
+      "sha256": "a551072e0b79cc8be5a9ae94ed006ced69ce10130997a319896876da5dd6f1ce",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2425/dlm/DLM_ELA_Data_2024-25.xlsx",
+      "storage": {
+        "asset_name": "dlm-2025-ela.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/a551072e0b79cc8be5a9ae94ed006ced69ce10130997a319896876da5dd6f1ce/dlm-2025-ela.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2025-math",
+      "byte_length": 2224997,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Mathematics_Data_2024-25.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:11.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2425/dlm/DLM_Mathematics_Data_2024-25.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2025",
+        "family": "assessment",
+        "file_id": "dlm-2025-math"
+      },
+      "sha256": "59b5d76c04039c6c33a005e50413e22c2f1b2bac5a9f6799f602dae5f2676096",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2425/dlm/DLM_Mathematics_Data_2024-25.xlsx",
+      "storage": {
+        "asset_name": "dlm-2025-math.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/59b5d76c04039c6c33a005e50413e22c2f1b2bac5a9f6799f602dae5f2676096/dlm-2025-math.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2025-science",
+      "byte_length": 1005115,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Science_Data_2024-25.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:10.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2425/dlm/DLM_Science_Data_2024-25.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2025",
+        "family": "assessment",
+        "file_id": "dlm-2025-science"
+      },
+      "sha256": "7f9260660679dd2dfaa8fc864332e12443e41f87f4dd444a983e4395abdaae9f",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2425/dlm/DLM_Science_Data_2024-25.xlsx",
+      "storage": {
+        "asset_name": "dlm-2025-science.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/7f9260660679dd2dfaa8fc864332e12443e41f87f4dd444a983e4395abdaae9f/dlm-2025-science.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2026-ela",
+      "byte_length": 2058640,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_ELA_Data_2025_26.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:10.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2526/dlm/DLM_ELA_Data_2025_26.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2026",
+        "family": "assessment",
+        "file_id": "dlm-2026-ela"
+      },
+      "sha256": "121a38ea37d27a48c5489b2fe997410c3aa68191e9a8021c26cd9f8570299606",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2526/dlm/DLM_ELA_Data_2025_26.xlsx",
+      "storage": {
+        "asset_name": "dlm-2026-ela.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/121a38ea37d27a48c5489b2fe997410c3aa68191e9a8021c26cd9f8570299606/dlm-2026-ela.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2026-math",
+      "byte_length": 2189854,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Mathematics_Data_2025_26.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:10.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2526/dlm/DLM_Mathematics_Data_2025_26.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2026",
+        "family": "assessment",
+        "file_id": "dlm-2026-math"
+      },
+      "sha256": "bef094b6b5b3a8dfc558d58a967ab5a3980734cf4fe42456175d1d942ef8e084",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2526/dlm/DLM_Mathematics_Data_2025_26.xlsx",
+      "storage": {
+        "asset_name": "dlm-2026-math.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/bef094b6b5b3a8dfc558d58a967ab5a3980734cf4fe42456175d1d942ef8e084/dlm-2026-math.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2026-science",
+      "byte_length": 972367,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM_Science_Data_2025_26.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:37:10.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2526/dlm/DLM_Science_Data_2025_26.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2026",
+        "family": "assessment",
+        "file_id": "dlm-2026-science"
+      },
+      "sha256": "291e082393404d37a7aa7e60082747eb439322b7e14c2b78fd496dd59dc67e6a",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2526/dlm/DLM_Science_Data_2025_26.xlsx",
+      "storage": {
+        "asset_name": "dlm-2026-science.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/291e082393404d37a7aa7e60082747eb439322b7e14c2b78fd496dd59dc67e6a/dlm-2026-science.xlsx",
+        "published_commit": "91569c5904fb8b8018eaf2df0d287404d41711ff",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "dlm-2019-science",
+      "byte_length": 895499,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "DLM 2019 Science State Summary Report.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:58.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/dlm/DLM%202019%20Science%20State%20Summary%20Report.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "dlm-2019-science"
+      },
+      "sha256": "3160c17b37acd841029298cc0ef679eb28bae55a87c14a7d00e89a1297588f3b",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/dlm/DLM%202019%20Science%20State%20Summary%20Report.pdf",
+      "storage": {
+        "asset_name": "dlm-2019-science.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/3160c17b37acd841029298cc0ef679eb28bae55a87c14a7d00e89a1297588f3b/dlm-2019-science.pdf",
+        "published_commit": "2aba9e1bea7c495b8057da666a6d1fc477fbca20",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
     }
   ],
   "contract_id": "new_jersey_release_sources",
