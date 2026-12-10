@@ -180,6 +180,7 @@ test_that("installed public enrollment paths retain PK values and exact keys", {
   expect_identical(linked$district_id, wide$district_id)
   expect_identical(linked$school_id, wide$school_id)
   expected <- suppressWarnings(id_enr_aggs(tidy_enr(linked)))
+  expected$source_file <- basename(utils::unzip(fixture, list = TRUE)$Name[[1L]])
   # Source/provenance attributes differ by fresh acquisition; compare values.
   expect_equal(as.data.frame(uncached), as.data.frame(expected), ignore_attr = TRUE)
   for (id in unique(expected$cds_code)) {
