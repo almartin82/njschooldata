@@ -20,8 +20,8 @@ Reports years served by a type's fetcher. NJ fetchers automatically use
 verified held sources where available and have no `source` argument. Coverage
 is computed offline from the declarations the fetchers enforce. Years
 requiring non-default selectors or private stores are excluded.
-Registry \code{package} mode describes the default configuration;
-\code{options(njschooldata.release_sources = FALSE)} makes release-backed cells download live.
+Registry `package` mode describes the default configuration;
+`options(njschooldata.release_sources = FALSE)` makes release-backed cells download live.
 }
 \details{
 Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,

@@ -1,6 +1,6 @@
 .nj_year_fetchers <- c(
   enrollment = "fetch_enr", absence = "fetch_absence",
-  assessment = "fetch_parcc", assessment_njgpa = "fetch_njgpa", graduation = "fetch_grad_rate",
+  assessment_legacy = "fetch_old_nj_assess", assessment = "fetch_parcc", assessment_njgpa = "fetch_njgpa", graduation = "fetch_grad_rate",
   finance = "fetch_finance", sped = "fetch_sped",
   sped_share = "fetch_sped_share", ell = "fetch_ell",
   stability = "fetch_stability", sped_environment = "fetch_sped_environment",
@@ -17,6 +17,7 @@
 # Only verified families enter the coverage table in this wave.
 .nj_live_years <- function() list(
   enrollment = get_source_years("enrollment"),
+  assessment_legacy = get_source_years("njask"),
   assessment = get_source_years("parcc"),
   assessment_njgpa = get_source_years("njgpa"),
   graduation = .nj_grad_live_years,
@@ -91,6 +92,8 @@
     },
     assessment_njgpa = vapply(c("ela", "math"), function(s) .njgpa_source_url(year, s), ""),
     assessment_access = resolve_source_url("access", year),
+    assessment_legacy = vapply(if (year < 2006) c(3L, 4L, 8L, 11L) else c(3:8, 11L),
+      function(grade) .legacy_assessment_source_url(year, grade), ""),
     graduation = .graduation_source_descriptor(year)$url,
     graduation_count = resolve_source_url("grad_count", year),
     graduation_6yr = get_spr_6yr_grad_url(year),
@@ -171,4 +174,35 @@ get_available_years <- function(type = NULL) {
     stop(type, ": coverage not yet declared", call. = FALSE)
   }
   coverage$end_year[coverage$type == type]
+}
+
+#' Discover assessment request selectors
+#'
+#' Lists the explicit selectors accepted by the existing assessment fetchers.
+#' Legacy files contain all printed subjects together, indicated by `all`.
+#' PARCC/NJSLA science and ACCESS English language proficiency remain distinct
+#' tests. This catalogue does not download data or combine assessment results.
+#' @return A data frame with type, fetcher, end_year, grade and subject.
+#' @export
+#' @examples
+#' get_assessment_selectors()
+#' subset(get_assessment_selectors(), end_year == 2025)
+#' subset(get_assessment_selectors(), type == "assessment_legacy")
+get_assessment_selectors <- function() {
+  modern <- .parcc_request_grid()
+  modern$type <- "assessment"
+  legacy <- do.call(rbind, lapply(get_source_years("njask"), function(y) {
+    data.frame(end_year = y, grade = as.character(if (y < 2006) c(3, 4, 8, 11) else c(3:8, 11)),
+      subject = "all", type = "assessment_legacy")
+  }))
+  gpa <- expand.grid(end_year = get_source_years("njgpa"), grade = "GP",
+    subject = c("ela", "math"), type = "assessment_njgpa", stringsAsFactors = FALSE)
+  access <- data.frame(end_year = get_source_years("access"), grade = "all",
+    subject = "english_language_proficiency", type = "assessment_access")
+  out <- dplyr::bind_rows(modern, legacy, gpa, access)
+  out$fetcher <- unname(.nj_year_fetchers[out$type])
+  out <- out[order(out$type, out$end_year, out$subject, out$grade),
+    c("type", "fetcher", "end_year", "grade", "subject")]
+  rownames(out) <- NULL
+  out
 }

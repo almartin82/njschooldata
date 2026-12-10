@@ -701,3 +701,18 @@ common_fwf_req <- function(url, layout) {
   df
 }
   
+
+# Exact source dependency for the legacy wrapper's year/grade selectors.
+.legacy_assessment_source_url <- function(end_year, grade) {
+  if (grade == 11) {
+    subdir <- "hspa"
+    file <- if (end_year == 2004) "hspa04state_summary.txt" else if (end_year == 2005) "2005hspa_state_summary.txt" else "state_summary.txt"
+  } else if (grade == 8 && end_year <= 2007) {
+    subdir <- "gepa"
+    file <- if (end_year == 2004) "gepa04state_summary.txt" else if (end_year == 2005) "2005njgepa_state_summary.txt" else "state_summary.txt"
+  } else {
+    subdir <- paste0("njask", grade)
+    file <- if (end_year == 2004) paste0("njask", grade, "04state_summary.txt") else if (end_year == 2005 && grade == 3) "njask005_state_summary3.txt" else if (end_year == 2005 && grade == 4) "njask2005_state_summary4.txt" else if (end_year %in% c(2006, 2007) && grade >= 5) paste0("G", grade, "state_summary.txt") else "state_summary.txt"
+  }
+  nj_legacy_assess_url(end_year, subdir, file)
+}
