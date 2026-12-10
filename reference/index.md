@@ -862,6 +862,8 @@ Additional exported functions
   : Aggregate multiple grad count rows and produce summary statistics
 - [`geocoded`](https://almartin82.github.io/njschooldata/reference/geocoded.md)
   : Geocoded School Addresses
+- [`get_assessment_selectors()`](https://almartin82.github.io/njschooldata/reference/get_assessment_selectors.md)
+  : Discover assessment request selectors
 - [`get_available_ell_years()`](https://almartin82.github.io/njschooldata/reference/get_available_ell_years.md)
   : Get English Learner population years
 - [`get_available_facilities()`](https://almartin82.github.io/njschooldata/reference/get_available_facilities.md)

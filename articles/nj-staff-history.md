@@ -236,7 +236,7 @@ sessionInfo()
 #> [25] yaml_2.3.12        otel_0.3.0         parallel_4.6.2     downloader_0.4.1  
 #> [29] tools_4.6.2        tzdb_0.5.0         vctrs_0.7.3        R6_2.6.1          
 #> [33] lifecycle_1.0.5    lubridate_1.9.5    snakecase_0.11.1   stringr_1.6.0     
-#> [37] bit_4.6.0          fs_2.1.0           vroom_1.7.1        ragg_1.5.2        
+#> [37] bit_4.6.0          fs_2.1.0           vroom_1.7.1        ragg_1.6.0        
 #> [41] janitor_2.2.1      pkgconfig_2.0.3    desc_1.4.3         pkgdown_2.2.1     
 #> [45] pillar_1.11.1      bslib_0.12.0       gtable_0.3.6       glue_1.8.1        
 #> [49] systemfonts_1.3.5  xfun_0.63          tibble_3.3.1       tidyselect_1.2.1  

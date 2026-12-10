@@ -458,7 +458,7 @@ sessionInfo()
 #> [21] rlang_1.3.0        withr_3.0.3        cachem_1.1.0       yaml_2.3.12       
 #> [25] otel_0.3.0         tools_4.6.2        tzdb_0.5.0         vctrs_0.7.3       
 #> [29] R6_2.6.1           lifecycle_1.0.5    lubridate_1.9.5    snakecase_0.11.1  
-#> [33] stringr_1.6.0      fs_2.1.0           ragg_1.5.2         janitor_2.2.1     
+#> [33] stringr_1.6.0      fs_2.1.0           ragg_1.6.0         janitor_2.2.1     
 #> [37] pkgconfig_2.0.3    desc_1.4.3         pkgdown_2.2.1      pillar_1.11.1     
 #> [41] bslib_0.12.0       gtable_0.3.6       glue_1.8.1         systemfonts_1.3.5 
 #> [45] xfun_0.63          tibble_3.3.1       tidyselect_1.2.1   knitr_1.52        

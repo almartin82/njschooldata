@@ -505,7 +505,7 @@ sessionInfo()
 #> [45] magrittr_2.0.5     utf8_1.2.6         readr_2.2.0        withr_3.0.3       
 #> [49] bit64_4.8.6        lubridate_1.9.5    timechange_0.4.0   rmarkdown_2.32    
 #> [53] httr_1.4.9         bit_4.6.0          otel_0.3.0         cellranger_1.1.0  
-#> [57] ragg_1.5.2         hms_1.1.4          evaluate_1.0.5     knitr_1.52        
+#> [57] ragg_1.6.0         hms_1.1.4          evaluate_1.0.5     knitr_1.52        
 #> [61] mgcv_1.9-4         rlang_1.3.0        Rcpp_1.1.2         glue_1.8.1        
 #> [65] vroom_1.7.1        jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.5 
 #> [69] fs_2.1.0
