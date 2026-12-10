@@ -18,7 +18,9 @@ subgroup (all the enrollment file subgroups), program/grade and measure (row_tot
 See \code{\link{njsd_cache_info}} for cache details.}
 }
 \value{
-Data frame with processed enrollment data. Program counts come
+Data frame with processed enrollment data. `source_file` names the
+publisher workbook or CSV inside the source ZIP on every wide or tidy row.
+Program counts come
 directly from the workbook where the count column exists. A masked count
 stays missing. For district and school worksheets with only a percentage,
 the count is computed as `pct / 100 * row_total` from the same entity/year's

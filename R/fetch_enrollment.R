@@ -285,6 +285,8 @@ enr_pct_published_value <- function(x) {
   }
 
   raw_path <- normalizePath(raw_path, mustWork = TRUE)
+  # The archive member is the publisher workbook/CSV actually read by the parser.
+  data$source_file <- basename(utils::unzip(raw_path, list = TRUE)$Name[[1L]])
   attr(data, "raw_path") <- raw_path
   attr(data, "raw_sha256") <- raw_sha256
   attr(data, "source_url") <- as.character(source_url)[1]
@@ -532,7 +534,9 @@ get_raw_enr <- function(end_year) {
 #' subgroup (all the enrollment file subgroups), program/grade and measure (row_total, free lunch, etc).
 #' @param use_cache If TRUE, uses the session cache to avoid re-downloading data.
 #' See \code{\link{njsd_cache_info}} for cache details.
-#' @return Data frame with processed enrollment data. Program counts come
+#' @return Data frame with processed enrollment data. `source_file` names the
+#' publisher workbook or CSV inside the source ZIP on every wide or tidy row.
+#' Program counts come
 #' directly from the workbook where the count column exists. A masked count
 #' stays missing. For district and school worksheets with only a percentage,
 #' the count is computed as `pct / 100 * row_total` from the same entity/year's

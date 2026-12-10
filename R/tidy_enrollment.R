@@ -34,7 +34,7 @@ tidy_enr <- function(df) {
 
   # invariant cols
   invariants <- c(
-    "end_year", "cds_code",
+    "end_year", "cds_code", "source_file",
     "county_id", "county_name",
     "district_id", "district_name",
     "school_id", "school_name",
@@ -262,7 +262,7 @@ enr_grade_aggs <- function(df) {
       county_id, county_name,
       district_id, district_name,
       school_id, school_name,
-      dplyr::across(dplyr::any_of(c("nces_dist", "nces_sch"))),
+      dplyr::across(dplyr::any_of(c("nces_dist", "nces_sch", "source_file"))),
       subgroup,
       is_state, is_county, is_district,
       is_charter_sector, is_allpublic, is_school, is_subprogram
@@ -285,7 +285,7 @@ enr_grade_aggs <- function(df) {
       county_id, county_name,
       district_id, district_name,
       school_id, school_name,
-      dplyr::any_of(c("nces_dist", "nces_sch")),
+      dplyr::any_of(c("nces_dist", "nces_sch", "source_file")),
       program_code, program_name, grade_level,
       subgroup,
       n_students,
