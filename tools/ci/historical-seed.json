@@ -247,6 +247,382 @@
             "file_id": "dlm-2019-science",
             "family": "assessment"
           }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "apa-2015",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "apa-2016",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "apa-2017",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "apa-2015-layout",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2016-grade09",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2016-grade10",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2016-grade11",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2016-algebrai",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2016-geometry",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2016-algebraii",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2017-grade09",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2017-grade10",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2017-grade11",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2017-algebrai",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2017-geometry",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2017-algebraii",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2018-grade09",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2018-grade10",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2018-grade11",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2018-algebrai",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2018-geometry",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2018-algebraii",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2019-ela09",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2019-ela10",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2019-ela11",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2019-alg01",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2019-geo",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "fall-parcc-2019-alg02",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2022",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-ela04",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-ela05",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-ela06",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-ela07",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-ela08",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-ela09",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-ela10",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-mat04",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-mat05",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-mat06",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-mat07",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-mat08",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-alg01",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-geo01",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-alg02",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-sc06",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-sc09",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "start-strong-2023-sc12",
+            "family": "assessment"
+          }
         }
       ]
     }

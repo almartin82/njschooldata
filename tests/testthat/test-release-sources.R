@@ -14,13 +14,18 @@ small_url <- paste0(
   "2023_618data/placement_StateWide_3-5_Age_2324.xlsx"
 )
 
-test_that("the release contract validates and pins every file to one immutable release", {
+test_that("the held catalogue pins original releases and assessment Pages files", {
   docs <- njschooldata:::.nj_release_documents()
   arts <- docs$manifest$artifacts
-  expect_length(arts, 365L)
   storage <- lapply(arts, `[[`, "storage")
-  expect_true(all(vapply(storage, `[[`, "", "backend") == "release_asset"))
-  expect_setequal(vapply(storage, `[[`, "", "tag"), c("sources-2026-11-08", "sources-2026-11-10", "sources-2026-11-28-wp1", "sources-2026-11-28-wp2", "sources-2026-11-28-wp3"))
+  releases <- Filter(function(s) s$backend == "release_asset", storage)
+  expect_length(releases, 365L)
+  expect_true(all(vapply(storage, `[[`, "", "backend") %in% c("release_asset", "github_pages")))
+  pages <- Filter(function(a) a$storage$backend == "github_pages", arts)
+  expected <- c(.dlm_sources()$url, .assessment_extra_sources()$url,
+    "https://www.nj.gov/education/assessment/results/reports/1415/apa/layout.xlsx")
+  expect_setequal(vapply(pages, `[[`, "", "source_identity"), expected)
+  expect_setequal(vapply(releases, `[[`, "", "tag"), c("sources-2026-11-08", "sources-2026-11-10", "sources-2026-11-28-wp1", "sources-2026-11-28-wp2", "sources-2026-11-28-wp3"))
   expect_false(anyDuplicated(vapply(arts, `[[`, "", "sha256")) > 0)
   expect_false(anyDuplicated(vapply(storage, `[[`, "", "asset_name")) > 0)
   urls <- vapply(arts, `[[`, "", "source_identity")

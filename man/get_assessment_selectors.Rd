@@ -7,7 +7,8 @@
 get_assessment_selectors()
 }
 \value{
-A data frame with type, fetcher, end_year, grade and subject.
+A data frame with type, fetcher, end_year, grade, subject and test_code.
+  Use `test_code` for fall PARCC and Start Strong; APA returns all printed grades.
 }
 \description{
 Lists the explicit selectors accepted by the existing assessment fetchers.

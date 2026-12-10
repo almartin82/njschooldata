@@ -162,9 +162,17 @@
                                     offline = .nj_release_offline(),
                                     .transport = NULL) {
   documents <- .nj_release_documents()
+  selectors <- list(family = artifact$selectors$family, file_id = artifact$artifact_id)
+  # The complete catalogue was validated when documents were loaded. As in
+  # the CI seeder, avoid repeating its pairwise request-overlap scan per file;
+  # keep the full manifest and validate the selected request normally.
+  contract <- documents$contract
+  matches <- Filter(function(r) identical(r[["function"]], "nj_release_source") &&
+    setequal(names(r$selectors), names(selectors)) &&
+    .historical_contains(r$selectors, selectors), contract$runtime_requests)
+  if (length(matches)) contract$runtime_requests <- matches
   selection <- historical_select(
-    documents$contract, documents$manifest, "nj_release_source",
-    list(family = artifact$selectors$family, file_id = artifact$artifact_id),
+    contract, documents$manifest, "nj_release_source", selectors,
     .nj_release_repository
   )
   live_timeout <- .nj_release_live_timeout()

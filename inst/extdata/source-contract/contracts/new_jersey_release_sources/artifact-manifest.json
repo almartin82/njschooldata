@@ -12249,6 +12249,1416 @@
         "repository": "almartin82/njschooldata"
       },
       "tier": "shipped"
+    },
+    {
+      "artifact_id": "apa-2015",
+      "byte_length": 417792,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.xls",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:50.000000Z",
+        "source_type": "xls",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1415/apa/state_summary.xls"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2015",
+        "family": "assessment",
+        "file_id": "apa-2015"
+      },
+      "sha256": "1ac299c2d6d15d18a10169282b96fcc50c2f66f0080fc6cd7c37bbb513512770",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1415/apa/state_summary.xls",
+      "storage": {
+        "asset_name": "apa-2015.xls",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/1ac299c2d6d15d18a10169282b96fcc50c2f66f0080fc6cd7c37bbb513512770/apa-2015.xls",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "apa-2016",
+      "byte_length": 350911,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "apa.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:50.000000Z",
+        "source_type": "zip",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1516/apa/apa.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "assessment",
+        "file_id": "apa-2016"
+      },
+      "sha256": "abc2f5c454024a2538ede815f207f59310c6edcd7ce6a5abbc283d2690b3d39e",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1516/apa/apa.zip",
+      "storage": {
+        "asset_name": "apa-2016.zip",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/abc2f5c454024a2538ede815f207f59310c6edcd7ce6a5abbc283d2690b3d39e/apa-2016.zip",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "apa-2017",
+      "byte_length": 271175,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "apa.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:50.000000Z",
+        "source_type": "zip",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1617/apa/apa.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "assessment",
+        "file_id": "apa-2017"
+      },
+      "sha256": "e00b2ae34112cda0d21c8e8a10321ace395e6b5d0c67cf4dcd419164ee436742",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1617/apa/apa.zip",
+      "storage": {
+        "asset_name": "apa-2017.zip",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/e00b2ae34112cda0d21c8e8a10321ace395e6b5d0c67cf4dcd419164ee436742/apa-2017.zip",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "apa-2015-layout",
+      "byte_length": 44042,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "layout.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:50.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1415/apa/layout.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2015",
+        "family": "assessment",
+        "file_id": "apa-2015-layout"
+      },
+      "sha256": "b352e1cffb251363df3046cdf46101cfc80abae31bd8862598e4d42522636af1",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1415/apa/layout.xlsx",
+      "storage": {
+        "asset_name": "apa-2015-layout.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/b352e1cffb251363df3046cdf46101cfc80abae31bd8862598e4d42522636af1/apa-2015-layout.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2016-grade09",
+      "byte_length": 195727,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade09.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Grade09.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "assessment",
+        "file_id": "fall-parcc-2016-grade09"
+      },
+      "sha256": "aa0efaefc8faccda30c096f289063f35fcfef2c3dd89f5349bb72ec18cbe5b30",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Grade09.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2016-grade09.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/aa0efaefc8faccda30c096f289063f35fcfef2c3dd89f5349bb72ec18cbe5b30/fall-parcc-2016-grade09.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2016-grade10",
+      "byte_length": 200932,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade10.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Grade10.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "assessment",
+        "file_id": "fall-parcc-2016-grade10"
+      },
+      "sha256": "0d277b3c8c41fa85a9f66d70d87b55982c0c74b1245d8fb160150fd08f2f10d1",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Grade10.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2016-grade10.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/0d277b3c8c41fa85a9f66d70d87b55982c0c74b1245d8fb160150fd08f2f10d1/fall-parcc-2016-grade10.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2016-grade11",
+      "byte_length": 199787,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade11.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Grade11.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "assessment",
+        "file_id": "fall-parcc-2016-grade11"
+      },
+      "sha256": "d88fb7a74dac5d6c7117045578643c5a8cb237e66c3dbedc2f017550018b0e24",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Grade11.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2016-grade11.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/d88fb7a74dac5d6c7117045578643c5a8cb237e66c3dbedc2f017550018b0e24/fall-parcc-2016-grade11.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2016-algebrai",
+      "byte_length": 215236,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "AlgebraI.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1516/fall/AlgebraI.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "assessment",
+        "file_id": "fall-parcc-2016-algebrai"
+      },
+      "sha256": "96cea8edaf46181c89827d3c6112977b6e9b89b8b9421533bc5bc2e1e90a2df9",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1516/fall/AlgebraI.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2016-algebrai.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/96cea8edaf46181c89827d3c6112977b6e9b89b8b9421533bc5bc2e1e90a2df9/fall-parcc-2016-algebrai.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2016-geometry",
+      "byte_length": 212133,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Geometry.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Geometry.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "assessment",
+        "file_id": "fall-parcc-2016-geometry"
+      },
+      "sha256": "5c47d92b1fb3c6d2ce354fd8e1ac1a932dec91adcc49f25ba0ce34df42cc1f01",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1516/fall/Geometry.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2016-geometry.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/5c47d92b1fb3c6d2ce354fd8e1ac1a932dec91adcc49f25ba0ce34df42cc1f01/fall-parcc-2016-geometry.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2016-algebraii",
+      "byte_length": 208151,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "AlgebraII.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1516/fall/AlgebraII.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2016",
+        "family": "assessment",
+        "file_id": "fall-parcc-2016-algebraii"
+      },
+      "sha256": "83a9c84eef296befb3ea18ee48504353c95df49190a517bfe61e1097e0fdba0c",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1516/fall/AlgebraII.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2016-algebraii.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/83a9c84eef296befb3ea18ee48504353c95df49190a517bfe61e1097e0fdba0c/fall-parcc-2016-algebraii.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2017-grade09",
+      "byte_length": 191802,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade09.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Grade09.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "assessment",
+        "file_id": "fall-parcc-2017-grade09"
+      },
+      "sha256": "7167abd9062a59df7d76eb70dbeec1f720ef912a7debfa0bad064c45b1084f35",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Grade09.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2017-grade09.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/7167abd9062a59df7d76eb70dbeec1f720ef912a7debfa0bad064c45b1084f35/fall-parcc-2017-grade09.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2017-grade10",
+      "byte_length": 191759,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade10.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Grade10.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "assessment",
+        "file_id": "fall-parcc-2017-grade10"
+      },
+      "sha256": "3c4cab41506eb1a07975599d9db090b89773620cb60e84c3fc2f71f7c1a93ee0",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Grade10.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2017-grade10.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/3c4cab41506eb1a07975599d9db090b89773620cb60e84c3fc2f71f7c1a93ee0/fall-parcc-2017-grade10.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2017-grade11",
+      "byte_length": 191723,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade11.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Grade11.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "assessment",
+        "file_id": "fall-parcc-2017-grade11"
+      },
+      "sha256": "a4e3fb0dd2bfe86c3b9edcd99e66842fd96d88c9362fc1ab70de6bfdfec49096",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Grade11.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2017-grade11.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/a4e3fb0dd2bfe86c3b9edcd99e66842fd96d88c9362fc1ab70de6bfdfec49096/fall-parcc-2017-grade11.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2017-algebrai",
+      "byte_length": 207020,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "AlgebraI.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:53.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1617/fall/AlgebraI.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "assessment",
+        "file_id": "fall-parcc-2017-algebrai"
+      },
+      "sha256": "f99df7f9368b2cdf33d849404a79365e2eb49bb68b83fb2a1755e94a7b4b3bab",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1617/fall/AlgebraI.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2017-algebrai.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/f99df7f9368b2cdf33d849404a79365e2eb49bb68b83fb2a1755e94a7b4b3bab/fall-parcc-2017-algebrai.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2017-geometry",
+      "byte_length": 207076,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Geometry.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Geometry.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "assessment",
+        "file_id": "fall-parcc-2017-geometry"
+      },
+      "sha256": "514de213511723138a423c8e3e42e2ea1210ceddc98e5a8ba3120e4ccbba804f",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1617/fall/Geometry.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2017-geometry.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/514de213511723138a423c8e3e42e2ea1210ceddc98e5a8ba3120e4ccbba804f/fall-parcc-2017-geometry.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2017-algebraii",
+      "byte_length": 204089,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "AlgebraII.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1617/fall/AlgebraII.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2017",
+        "family": "assessment",
+        "file_id": "fall-parcc-2017-algebraii"
+      },
+      "sha256": "28752067b9c475956135ef29c81a436537509ba96c0519e553ad06528137b943",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1617/fall/AlgebraII.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2017-algebraii.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/28752067b9c475956135ef29c81a436537509ba96c0519e553ad06528137b943/fall-parcc-2017-algebraii.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2018-grade09",
+      "byte_length": 43370,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade09.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:51.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Grade09.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "assessment",
+        "file_id": "fall-parcc-2018-grade09"
+      },
+      "sha256": "2fdb034409ca9a66a9e6ca9cbdb53ec18edd406548f516c44f3bef40d488efec",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Grade09.xlsx",
+      "storage": {
+        "asset_name": "fall-parcc-2018-grade09.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/2fdb034409ca9a66a9e6ca9cbdb53ec18edd406548f516c44f3bef40d488efec/fall-parcc-2018-grade09.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2018-grade10",
+      "byte_length": 43399,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade10.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:51.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Grade10.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "assessment",
+        "file_id": "fall-parcc-2018-grade10"
+      },
+      "sha256": "e334ffeb273fc64e2012d5793f829dbd054805bcc411e050da6154e3a7dcec48",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Grade10.xlsx",
+      "storage": {
+        "asset_name": "fall-parcc-2018-grade10.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/e334ffeb273fc64e2012d5793f829dbd054805bcc411e050da6154e3a7dcec48/fall-parcc-2018-grade10.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2018-grade11",
+      "byte_length": 43463,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Grade11.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:51.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Grade11.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "assessment",
+        "file_id": "fall-parcc-2018-grade11"
+      },
+      "sha256": "730907a438d73336967923257bd527407c35ae3ebc1827ea04dcdfabca38669d",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Grade11.xlsx",
+      "storage": {
+        "asset_name": "fall-parcc-2018-grade11.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/730907a438d73336967923257bd527407c35ae3ebc1827ea04dcdfabca38669d/fall-parcc-2018-grade11.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2018-algebrai",
+      "byte_length": 44565,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "AlgebraI.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:51.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1718/fall/AlgebraI.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "assessment",
+        "file_id": "fall-parcc-2018-algebrai"
+      },
+      "sha256": "30635f4e8dece486d0d13f2e8e7080bb016ae95b4b33b3498c1691b9f74f094b",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1718/fall/AlgebraI.xlsx",
+      "storage": {
+        "asset_name": "fall-parcc-2018-algebrai.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/30635f4e8dece486d0d13f2e8e7080bb016ae95b4b33b3498c1691b9f74f094b/fall-parcc-2018-algebrai.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2018-geometry",
+      "byte_length": 42125,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "Geometry.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:51.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Geometry.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "assessment",
+        "file_id": "fall-parcc-2018-geometry"
+      },
+      "sha256": "72cfb65323bd1f152f248b7bcfafb910a1040111dc910698e8fc85359398456c",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1718/fall/Geometry.xlsx",
+      "storage": {
+        "asset_name": "fall-parcc-2018-geometry.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/72cfb65323bd1f152f248b7bcfafb910a1040111dc910698e8fc85359398456c/fall-parcc-2018-geometry.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2018-algebraii",
+      "byte_length": 44728,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "AlgebraII.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:51.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1718/fall/AlgebraII.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2018",
+        "family": "assessment",
+        "file_id": "fall-parcc-2018-algebraii"
+      },
+      "sha256": "bef8ca96bc32a66e26694bb441a360550a96755a54097281b77841931e18cae5",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1718/fall/AlgebraII.xlsx",
+      "storage": {
+        "asset_name": "fall-parcc-2018-algebraii.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/bef8ca96bc32a66e26694bb441a360550a96755a54097281b77841931e18cae5/fall-parcc-2018-algebraii.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2019-ela09",
+      "byte_length": 204122,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA09.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ELA09.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "fall-parcc-2019-ela09"
+      },
+      "sha256": "c0b57c05c4831f139c1ded60c59a5baecb60d5ce008898fc12086f16b460a784",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ELA09.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2019-ela09.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/c0b57c05c4831f139c1ded60c59a5baecb60d5ce008898fc12086f16b460a784/fall-parcc-2019-ela09.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2019-ela10",
+      "byte_length": 196729,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA10.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ELA10.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "fall-parcc-2019-ela10"
+      },
+      "sha256": "5953585e04fad3db9f7dfe467e6ee6bf308b9a5bd8ee57c2017122511ff5ac1d",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ELA10.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2019-ela10.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/5953585e04fad3db9f7dfe467e6ee6bf308b9a5bd8ee57c2017122511ff5ac1d/fall-parcc-2019-ela10.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2019-ela11",
+      "byte_length": 250081,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA11.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ELA11.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "fall-parcc-2019-ela11"
+      },
+      "sha256": "7e17e4610c131b0e79f397c9bcbab353a484f89cb4c9a87cc72032dd12bef09f",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ELA11.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2019-ela11.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/7e17e4610c131b0e79f397c9bcbab353a484f89cb4c9a87cc72032dd12bef09f/fall-parcc-2019-ela11.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2019-alg01",
+      "byte_length": 207673,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ALG01.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ALG01.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "fall-parcc-2019-alg01"
+      },
+      "sha256": "21fefc5014fac5133eab1427b8c0422cef57a7b4c9e6ef60fa6277fe18425567",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ALG01.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2019-alg01.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/21fefc5014fac5133eab1427b8c0422cef57a7b4c9e6ef60fa6277fe18425567/fall-parcc-2019-alg01.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2019-geo",
+      "byte_length": 201448,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "GEO.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/fall/GEO.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "fall-parcc-2019-geo"
+      },
+      "sha256": "2c3bb34f57059bfbdcc14921892c7192f6f9d0c67987ab13f3cfa7659427f2b9",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/fall/GEO.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2019-geo.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/2c3bb34f57059bfbdcc14921892c7192f6f9d0c67987ab13f3cfa7659427f2b9/fall-parcc-2019-geo.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "fall-parcc-2019-alg02",
+      "byte_length": 209223,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ALG02.pdf",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "pdf",
+        "url": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ALG02.pdf"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2019",
+        "family": "assessment",
+        "file_id": "fall-parcc-2019-alg02"
+      },
+      "sha256": "3b93eade96f2c4f8c7a355064c64f4975f5518271d42547f21adb219efcafe6c",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/1819/fall/ALG02.pdf",
+      "storage": {
+        "asset_name": "fall-parcc-2019-alg02.pdf",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/3b93eade96f2c4f8c7a355064c64f4975f5518271d42547f21adb219efcafe6c/fall-parcc-2019-alg02.pdf",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2022",
+      "byte_length": 16271876,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "StartStrong_Assessments_2021.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:44:52.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2021/docs/StartStrong_Assessments_2021.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2022",
+        "family": "assessment",
+        "file_id": "start-strong-2022"
+      },
+      "sha256": "110da651735859ea9ff66386b139d63b15d0fd8ab8b247f055e57107e251f08b",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2021/docs/StartStrong_Assessments_2021.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2022.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/110da651735859ea9ff66386b139d63b15d0fd8ab8b247f055e57107e251f08b/start-strong-2022.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-ela04",
+      "byte_length": 1479067,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA04 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:54.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA04%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-ela04"
+      },
+      "sha256": "e5f278405c47aea2807db139d112b770c459d45487be26003b97d49dec215165",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA04%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-ela04.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/e5f278405c47aea2807db139d112b770c459d45487be26003b97d49dec215165/start-strong-2023-ela04.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-ela05",
+      "byte_length": 1405134,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA05 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:56.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA05%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-ela05"
+      },
+      "sha256": "bcb1b557c4bae88c38dd4d653bc2b97b100a31eb7d07087e20593b9275bfcb72",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA05%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-ela05.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/bcb1b557c4bae88c38dd4d653bc2b97b100a31eb7d07087e20593b9275bfcb72/start-strong-2023-ela05.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-ela06",
+      "byte_length": 1121483,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA06 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:55.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA06%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-ela06"
+      },
+      "sha256": "f60569e3fad80e568b03d2e96a4140b534196c4b0a5f7fbd34ba0963bec4e988",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA06%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-ela06.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/f60569e3fad80e568b03d2e96a4140b534196c4b0a5f7fbd34ba0963bec4e988/start-strong-2023-ela06.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-ela07",
+      "byte_length": 1016656,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA07 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:55.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA07%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-ela07"
+      },
+      "sha256": "39f6c0af364aeb6dbdef885aa16e30007f05ef010bffdbb472f8dd82597f0087",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA07%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-ela07.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/39f6c0af364aeb6dbdef885aa16e30007f05ef010bffdbb472f8dd82597f0087/start-strong-2023-ela07.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-ela08",
+      "byte_length": 1015117,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA08 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:55.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA08%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-ela08"
+      },
+      "sha256": "1f398df3f836dafd370923e7d7079b66da4df61c19e38d5f154df6009e58fe11",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA08%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-ela08.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/1f398df3f836dafd370923e7d7079b66da4df61c19e38d5f154df6009e58fe11/start-strong-2023-ela08.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-ela09",
+      "byte_length": 655095,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA09 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:55.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA09%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-ela09"
+      },
+      "sha256": "526c7d0a5eeb69b078b8c707b5941bde9ac690b610b9a42a6858f86e504886ce",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA09%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-ela09.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/526c7d0a5eeb69b078b8c707b5941bde9ac690b610b9a42a6858f86e504886ce/start-strong-2023-ela09.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-ela10",
+      "byte_length": 647643,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ELA10 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:55.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA10%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-ela10"
+      },
+      "sha256": "f65b1d39d40536b5334ea0719ab177757c782a9b5e64058530cb2402444762e6",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ELA10%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-ela10.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/f65b1d39d40536b5334ea0719ab177757c782a9b5e64058530cb2402444762e6/start-strong-2023-ela10.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-mat04",
+      "byte_length": 1522229,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MAT04 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:56.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT04%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-mat04"
+      },
+      "sha256": "3279e67ac8c52c871871931d667174e97b55425479d1bd48779c70ad7dcbcd62",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT04%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-mat04.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/3279e67ac8c52c871871931d667174e97b55425479d1bd48779c70ad7dcbcd62/start-strong-2023-mat04.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-mat05",
+      "byte_length": 1403215,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MAT05 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:56.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT05%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-mat05"
+      },
+      "sha256": "b5ec54e6797f9cc353a768420ccaa3c99c0086a50bfb8aa6aab49a822fa48e8b",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT05%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-mat05.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/b5ec54e6797f9cc353a768420ccaa3c99c0086a50bfb8aa6aab49a822fa48e8b/start-strong-2023-mat05.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-mat06",
+      "byte_length": 1119172,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MAT06 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:56.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT06%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-mat06"
+      },
+      "sha256": "8bc9c4771d6bae670cb35888cef012764938e0ac145d05b46d763df3ea525fef",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT06%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-mat06.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/8bc9c4771d6bae670cb35888cef012764938e0ac145d05b46d763df3ea525fef/start-strong-2023-mat06.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-mat07",
+      "byte_length": 1013820,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MAT07 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:57.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT07%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-mat07"
+      },
+      "sha256": "3967bac65e158cdc11cfea0d8c3abe9812442b97bc001b735896f8f0300c00fa",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT07%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-mat07.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/3967bac65e158cdc11cfea0d8c3abe9812442b97bc001b735896f8f0300c00fa/start-strong-2023-mat07.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-mat08",
+      "byte_length": 954312,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "MAT08 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:57.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT08%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-mat08"
+      },
+      "sha256": "6904428ff1f73fd205e3feae3a774d07bfbcdd5dfe9e057900928b65852a2f9d",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/MAT08%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-mat08.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/6904428ff1f73fd205e3feae3a774d07bfbcdd5dfe9e057900928b65852a2f9d/start-strong-2023-mat08.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-alg01",
+      "byte_length": 1194414,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ALG01 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:57.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ALG01%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-alg01"
+      },
+      "sha256": "c9de6a406a117d239d22a56876bfbcdc13d7db25e454c316aee67704e4a48fbe",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ALG01%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-alg01.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/c9de6a406a117d239d22a56876bfbcdc13d7db25e454c316aee67704e4a48fbe/start-strong-2023-alg01.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-geo01",
+      "byte_length": 887118,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "GEO01 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:57.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/GEO01%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-geo01"
+      },
+      "sha256": "e11d06c4d1a63dca4757d52d0e3b62e40d80b7d82adc28bad798e6821a0fa4bd",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/GEO01%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-geo01.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/e11d06c4d1a63dca4757d52d0e3b62e40d80b7d82adc28bad798e6821a0fa4bd/start-strong-2023-geo01.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-alg02",
+      "byte_length": 785166,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ALG02 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:57.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ALG02%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-alg02"
+      },
+      "sha256": "9097646d9306e8687af4ed79d63166d55bfc9e50315c87f48dfb47f9282dd75d",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/ALG02%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-alg02.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/9097646d9306e8687af4ed79d63166d55bfc9e50315c87f48dfb47f9282dd75d/start-strong-2023-alg02.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-sc06",
+      "byte_length": 1116361,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "SC06 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:58.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/SC06%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-sc06"
+      },
+      "sha256": "9fd878c854b3f6a53bff578f5356885991dfadfec7882cc5325ad3dd2a165305",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/SC06%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-sc06.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/9fd878c854b3f6a53bff578f5356885991dfadfec7882cc5325ad3dd2a165305/start-strong-2023-sc06.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-sc09",
+      "byte_length": 652971,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "SC09 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:45:57.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/SC09%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-sc09"
+      },
+      "sha256": "9cc7bd73c22ba5bb683aad11c288d920eab039887cdd4bbfdd39b97cee58b15e",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/SC09%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-sc09.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/9cc7bd73c22ba5bb683aad11c288d920eab039887cdd4bbfdd39b97cee58b15e/start-strong-2023-sc09.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "start-strong-2023-sc12",
+      "byte_length": 623187,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "SC12 SS DATA 2022-23.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-10T16:46:00.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2122/fall/SC12%20SS%20DATA%202022-23.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2023",
+        "family": "assessment",
+        "file_id": "start-strong-2023-sc12"
+      },
+      "sha256": "0e709f669a4c5c585102769dca14f95a70a56a3ec06169b38f644eca7db53255",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2122/fall/SC12%20SS%20DATA%202022-23.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2023-sc12.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/0e709f669a4c5c585102769dca14f95a70a56a3ec06169b38f644eca7db53255/start-strong-2023-sc12.xlsx",
+        "published_commit": "e86cd6da73996b8ffcdb2d31c89711165bc6b708",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
     }
   ],
   "contract_id": "new_jersey_release_sources",

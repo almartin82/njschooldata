@@ -2,7 +2,7 @@
 % Please edit documentation in R/available_years.R
 \name{get_available_years}
 \alias{get_available_years}
-\title{Get available end years under default selectors}
+\title{Get available end years by fetch family}
 \usage{
 get_available_years(type = NULL)
 }
@@ -19,7 +19,8 @@ With `type`, a sorted, unique integer vector of school year ends.
 Reports years served by a type's fetcher. NJ fetchers automatically use
 verified held sources where available and have no `source` argument. Coverage
 is computed offline from the declarations the fetchers enforce. Years
-requiring non-default selectors or private stores are excluded.
+requiring private stores are excluded. Use `get_assessment_selectors()` for
+assessment grade/course, subject and test-code selectors.
 Registry `package` mode describes the default configuration;
 `options(njschooldata.release_sources = FALSE)` makes release-backed cells download live.
 }
@@ -28,7 +29,10 @@ Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,
 ell, graduation_count, graduation_6yr, assessment_access, state_aid
 and essa_chronic_absence coverage is declared.
 Absence excludes 2020, when chronic absenteeism was not published.
-Assessment requires explicit grade/course and subject selectors. Other known fetch families
+Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
+assessment_legacy, assessment_access, assessment_dlm, assessment_apa,
+assessment_parcc_fall and assessment_start_strong. PARCC/NJSLA and legacy
+assessments require explicit grade/course selectors. Other known fetch families
 raise an error containing "coverage not yet declared".
 }
 \examples{

@@ -1,6 +1,7 @@
 .nj_year_fetchers <- c(
   enrollment = "fetch_enr", absence = "fetch_absence",
-  assessment_dlm = "fetch_dlm", assessment_legacy = "fetch_old_nj_assess", assessment = "fetch_parcc", assessment_njgpa = "fetch_njgpa", graduation = "fetch_grad_rate",
+  assessment_apa = "fetch_apa", assessment_parcc_fall = "fetch_parcc_fall",
+  assessment_start_strong = "fetch_start_strong", assessment_dlm = "fetch_dlm", assessment_legacy = "fetch_old_nj_assess", assessment = "fetch_parcc", assessment_njgpa = "fetch_njgpa", graduation = "fetch_grad_rate",
   finance = "fetch_finance", sped = "fetch_sped",
   sped_share = "fetch_sped_share", ell = "fetch_ell",
   stability = "fetch_stability", sped_environment = "fetch_sped_environment",
@@ -17,6 +18,9 @@
 # Only verified families enter the coverage table in this wave.
 .nj_live_years <- function() list(
   enrollment = get_source_years("enrollment"),
+  assessment_apa = .assessment_extra_years("assessment_apa"),
+  assessment_parcc_fall = .assessment_extra_years("assessment_parcc_fall"),
+  assessment_start_strong = .assessment_extra_years("assessment_start_strong"),
   assessment_dlm = sort(unique(.dlm_sources()$end_year)),
   assessment_legacy = get_source_years("njask"),
   assessment = get_source_years("parcc"),
@@ -92,6 +96,9 @@
       }, "")
     },
     assessment_njgpa = vapply(c("ela", "math"), function(s) .njgpa_source_url(year, s), ""),
+    assessment_apa = .assessment_extra_urls(type, year),
+    assessment_parcc_fall = .assessment_extra_urls(type, year),
+    assessment_start_strong = .assessment_extra_urls(type, year),
     assessment_dlm = .dlm_sources()$url[.dlm_sources()$end_year == year],
     assessment_access = resolve_source_url("access", year),
     assessment_legacy = vapply(if (year < 2006) c(3L, 4L, 8L, 11L) else c(3:8, 11L),
@@ -136,12 +143,13 @@
   coverage[order(coverage$type, coverage$end_year), , drop = FALSE]
 }
 
-#' Get available end years under default selectors
+#' Get available end years by fetch family
 #'
 #' Reports years served by a type's fetcher. NJ fetchers automatically use
 #' verified held sources where available and have no `source` argument. Coverage
 #' is computed offline from the declarations the fetchers enforce. Years
-#' requiring non-default selectors or private stores are excluded.
+#' requiring private stores are excluded. Use `get_assessment_selectors()` for
+#' assessment grade/course, subject and test-code selectors.
 #' Registry `package` mode describes the default configuration;
 #' `options(njschooldata.release_sources = FALSE)` makes release-backed cells download live.
 #'
@@ -149,7 +157,10 @@
 #' ell, graduation_count, graduation_6yr, assessment_access, state_aid
 #' and essa_chronic_absence coverage is declared.
 #' Absence excludes 2020, when chronic absenteeism was not published.
-#' Assessment requires explicit grade/course and subject selectors. Other known fetch families
+#' Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
+#' assessment_legacy, assessment_access, assessment_dlm, assessment_apa,
+#' assessment_parcc_fall and assessment_start_strong. PARCC/NJSLA and legacy
+#' assessments require explicit grade/course selectors. Other known fetch families
 #' raise an error containing "coverage not yet declared".
 #'
 #' @param type A single fetch family name, such as `"enrollment"`, or `NULL`
@@ -184,7 +195,8 @@ get_available_years <- function(type = NULL) {
 #' Legacy files contain all printed subjects together, indicated by `all`.
 #' PARCC/NJSLA science and ACCESS English language proficiency remain distinct
 #' tests. This catalogue does not download data or combine assessment results.
-#' @return A data frame with type, fetcher, end_year, grade and subject.
+#' @return A data frame with type, fetcher, end_year, grade, subject and test_code.
+#'   Use `test_code` for fall PARCC and Start Strong; APA returns all printed grades.
 #' @export
 #' @examples
 #' get_assessment_selectors()
@@ -210,10 +222,13 @@ get_assessment_selectors <- function() {
       subject = if (source$subject == "all") c("ela", "math") else source$subject,
       type = "assessment_dlm", stringsAsFactors = FALSE)
   }))
-  out <- dplyr::bind_rows(modern, legacy, gpa, access, dlm)
+  extra <- utils::read.csv(system.file("extdata", "other-assessment-selectors.csv", package = "njschooldata"),
+    stringsAsFactors = FALSE)
+  extra$grade <- NA_character_
+  out <- dplyr::bind_rows(modern, legacy, gpa, access, dlm, extra)
   out$fetcher <- unname(.nj_year_fetchers[out$type])
   out <- out[order(out$type, out$end_year, out$subject, out$grade),
-    c("type", "fetcher", "end_year", "grade", "subject")]
+    c("type", "fetcher", "end_year", "grade", "subject", "test_code")]
   rownames(out) <- NULL
   out
 }

@@ -36,6 +36,9 @@ reference:
   - title: Assessment Data (NJSLA/PARCC)
     desc: Functions for NJSLA (2019+) and PARCC (2015-2018) assessment results
     contents:
+      - fetch_apa
+      - fetch_parcc_fall
+      - fetch_start_strong
       - fetch_dlm
       - fetch_parcc
       - fetch_all_parcc
