@@ -4,7 +4,7 @@
 \alias{get_raw_gepa}
 \title{read a fixed width, raw GEPA data file from the NJ state website}
 \usage{
-get_raw_gepa(end_year, layout = layout_gepa)
+get_raw_gepa(end_year, layout = .legacy_assessment_layout("layout_gepa"))
 }
 \arguments{
 \item{end_year}{a school year.  end_year is the end of the academic year - eg 2006-07

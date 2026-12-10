@@ -4,7 +4,11 @@
 \alias{get_raw_njask}
 \title{read a fixed width, raw NJASK data file from the NJ state website}
 \usage{
-get_raw_njask(end_year, grade, layout = layout_njask)
+get_raw_njask(
+  end_year,
+  grade,
+  layout = .legacy_assessment_layout("layout_njask")
+)
 }
 \arguments{
 \item{end_year}{a school year.  end_year is the end of the academic year - eg 2013-14
