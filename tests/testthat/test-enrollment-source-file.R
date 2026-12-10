@@ -1,4 +1,5 @@
 test_that("enrollment names its publisher workbook in wide and tidy rows", {
+  local_nj_offline_transport()
   path <- system.file("extdata", "test-fixtures", "source-adapters", "enrollment-2020.zip", package = "njschooldata")
   bytes <- readBin(path, "raw", n = file.info(path)$size)
   testthat::local_mocked_bindings(.default_source_request = function(url, dest, timeout) {
