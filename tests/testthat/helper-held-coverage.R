@@ -69,6 +69,10 @@ expect_nj_held_cells <- function(types = NULL) {
         if (grepl("^[0-9]+$", grade)) grade <- as.integer(grade)
         c(args, list(grade_or_subj = grade, subj = grid$subject[j]))
       })
+    } else if (cell$type == "assessment_legacy") {
+      grades <- subset(get_assessment_selectors(), type == "assessment_legacy" &
+        end_year == cell$end_year)$grade
+      lapply(grades, function(grade) c(args, list(grade = as.integer(grade))))
     } else if (cell$type == "assessment_dlm") {
       subjects <- unique(subset(get_assessment_selectors(), type == "assessment_dlm" & end_year == cell$end_year)$subject)
       lapply(subjects, function(subject) c(args, list(subj = subject)))

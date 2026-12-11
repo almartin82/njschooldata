@@ -6472,6 +6472,1071 @@
         "file_id": "start-strong-2023-sc12"
       },
       "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2004-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2004-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2004-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2004-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2004-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2004-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2004-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2004-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2005-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2005-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2005-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2005-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2005-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2005-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2005-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2005-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2006-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2006-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2006-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2006-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2006-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2006-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2006-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2006-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2006-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2006-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2006-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2006-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2006-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2006-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2007-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2007-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2007-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2007-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2007-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2007-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2007-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2007-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2007-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2007-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2007-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2007-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2007-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2007-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2008-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2008-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2008-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2008-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2008-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2008-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2008-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2008-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2008-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2008-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2008-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2008-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2008-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2008-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2009-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2009-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2009-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2009-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2009-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2009-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2009-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2009-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2009-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2009-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2009-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2009-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2009-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2009-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2010-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2010-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2010-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2010-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2010-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2010-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2010-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2010-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2010-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2010-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2010-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2010-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2010-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2010-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2011-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2011-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2011-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2011-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2011-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2011-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2011-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2011-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2011-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2011-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2011-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2011-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2011-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2011-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2012-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2012-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2012-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2012-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2012-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2012-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2012-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2012-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2012-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2012-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2012-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2012-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2012-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2012-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2013-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2013-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2013-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2013-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2013-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2013-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2013-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2013-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2013-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2013-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2013-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2013-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2013-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2013-8"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2014-11"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2014-11"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2014-3"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2014-3"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2014-4"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2014-4"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2014-5"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2014-5"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2014-6"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2014-6"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2014-7"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2014-7"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "legacy-2014-8"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "legacy-2014-8"
+      },
+      "workspace_bytes": 0
     }
   ],
   "schema_version": "source-validation-contract/v2",

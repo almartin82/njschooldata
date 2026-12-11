@@ -19,17 +19,18 @@ test_that("the held catalogue pins original releases and assessment Pages files"
   arts <- docs$manifest$artifacts
   storage <- lapply(arts, `[[`, "storage")
   releases <- Filter(function(s) s$backend == "release_asset", storage)
-  expect_length(releases, 365L)
+  expect_length(releases, 436L)
   expect_true(all(vapply(storage, `[[`, "", "backend") %in% c("release_asset", "github_pages")))
   pages <- Filter(function(a) a$storage$backend == "github_pages", arts)
   expected <- c(.dlm_sources()$url, .assessment_extra_sources()$url,
     "https://www.nj.gov/education/assessment/results/reports/1415/apa/layout.xlsx")
   expect_setequal(vapply(pages, `[[`, "", "source_identity"), expected)
-  expect_setequal(vapply(releases, `[[`, "", "tag"), c("sources-2026-11-08", "sources-2026-11-10", "sources-2026-11-28-wp1", "sources-2026-11-28-wp2", "sources-2026-11-28-wp3"))
+  expect_setequal(vapply(releases, `[[`, "", "tag"), c("sources-2026-11-08", "sources-2026-11-10", "sources-2026-11-28-wp1", "sources-2026-11-28-wp2", "sources-2026-11-28-wp3", "sources-2026-12-11-legacy-v1"))
   expect_false(anyDuplicated(vapply(arts, `[[`, "", "sha256")) > 0)
   expect_false(anyDuplicated(vapply(storage, `[[`, "", "asset_name")) > 0)
   urls <- vapply(arts, `[[`, "", "source_identity")
   expect_true(all(startsWith(urls, "https://www.nj.gov/education/") |
+                  startsWith(urls, "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/") |
                   grepl("^https://www[.]njsda[.]gov/(Projects/CapitalProgram|ProjectSchoolDetails/)", urls)))
 })
 

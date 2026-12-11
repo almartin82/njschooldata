@@ -13659,6 +13659,2278 @@
         "repository": "almartin82/njschooldata"
       },
       "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2004-11",
+      "byte_length": 1564547,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "hspa04state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:24.000000Z",
+        "source_type": "txt",
+        "url": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/hspa/hspa04state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2004",
+        "family": "assessment",
+        "file_id": "legacy-2004-11"
+      },
+      "sha256": "8f55582927a6b0689e64e5e42a00a41cb6cafa68b04255b865ba20e967833126",
+      "source_identity": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/hspa/hspa04state_summary.txt",
+      "storage": {
+        "asset_id": 865276495,
+        "asset_name": "legacy-2004-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2004-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2004-3",
+      "byte_length": 3702708,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "njask304state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:32.000000Z",
+        "source_type": "txt",
+        "url": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/njask3/njask304state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2004",
+        "family": "assessment",
+        "file_id": "legacy-2004-3"
+      },
+      "sha256": "54730c4b9f2ee4f0ca5c48618c8f57100ad81744202e70ebf3724c219e957f9c",
+      "source_identity": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/njask3/njask304state_summary.txt",
+      "storage": {
+        "asset_id": 865276496,
+        "asset_name": "legacy-2004-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2004-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2004-4",
+      "byte_length": 3649704,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "njask404state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:39.000000Z",
+        "source_type": "txt",
+        "url": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/njask4/njask404state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2004",
+        "family": "assessment",
+        "file_id": "legacy-2004-4"
+      },
+      "sha256": "3fba5836e0f250e08fa79c42435456f3affc75a6603cb83978efa04f3de73e4d",
+      "source_identity": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/njask4/njask404state_summary.txt",
+      "storage": {
+        "asset_id": 865276494,
+        "asset_name": "legacy-2004-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2004-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2004-8",
+      "byte_length": 2295674,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "gepa04state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:47.000000Z",
+        "source_type": "txt",
+        "url": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/gepa/gepa04state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2004",
+        "family": "assessment",
+        "file_id": "legacy-2004-8"
+      },
+      "sha256": "e8dedc77011bfa24c553f8930390b9e774db5e6b0195e1c30125bc8046b08c68",
+      "source_identity": "https://web.archive.org/web/20160708id_/http://www.state.nj.us/education/schools/achievement/2005/gepa/gepa04state_summary.txt",
+      "storage": {
+        "asset_id": 865276499,
+        "asset_name": "legacy-2004-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2004-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2005-11",
+      "byte_length": 1645787,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2005hspa_state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:48.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask05/hspa/2005hspa_state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2005",
+        "family": "assessment",
+        "file_id": "legacy-2005-11"
+      },
+      "sha256": "7de045d097295555bd688c639ec2816f2b1ad85f1122ab20d514057648358125",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask05/hspa/2005hspa_state_summary.txt",
+      "storage": {
+        "asset_id": 865276497,
+        "asset_name": "legacy-2005-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2005-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2005-3",
+      "byte_length": 4512492,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "njask005_state_summary3.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:49.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask05/njask3/njask005_state_summary3.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2005",
+        "family": "assessment",
+        "file_id": "legacy-2005-3"
+      },
+      "sha256": "548415121bc40df06d7b3135bd6612a84919895c2df03b7244c9204a157f4afc",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask05/njask3/njask005_state_summary3.txt",
+      "storage": {
+        "asset_id": 865276698,
+        "asset_name": "legacy-2005-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2005-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2005-4",
+      "byte_length": 4424826,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "njask2005_state_summary4.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:50.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask05/njask4/njask2005_state_summary4.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2005",
+        "family": "assessment",
+        "file_id": "legacy-2005-4"
+      },
+      "sha256": "7278961f295f9105ecf2f760106b0152a416a011fbc81610b6b9bf6e16544283",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask05/njask4/njask2005_state_summary4.txt",
+      "storage": {
+        "asset_id": 865276700,
+        "asset_name": "legacy-2005-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2005-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2005-8",
+      "byte_length": 2446776,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2005njgepa_state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:51.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask05/gepa/2005njgepa_state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2005",
+        "family": "assessment",
+        "file_id": "legacy-2005-8"
+      },
+      "sha256": "cdaec8346a50af14d75acfc26d9f1e5292ba0789b6c30252e1e7a06bcd290af6",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask05/gepa/2005njgepa_state_summary.txt",
+      "storage": {
+        "asset_id": 865276728,
+        "asset_name": "legacy-2005-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2005-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2006-11",
+      "byte_length": 1810938,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:51.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask06/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "assessment",
+        "file_id": "legacy-2006-11"
+      },
+      "sha256": "da50facb903a0f4cb8ff21615a16ca267ff34b1bdb2cea377b2df82ec39600b1",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask06/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865276889,
+        "asset_name": "legacy-2006-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2006-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2006-3",
+      "byte_length": 4739484,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:52.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask06/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "assessment",
+        "file_id": "legacy-2006-3"
+      },
+      "sha256": "911a882984ff4df21034bec42ed0b0120a3ebe89bb917613103b4ced006168ad",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask06/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865276898,
+        "asset_name": "legacy-2006-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2006-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2006-4",
+      "byte_length": 4656762,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:54.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask06/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "assessment",
+        "file_id": "legacy-2006-4"
+      },
+      "sha256": "44979027071b9b840885a0cfcf44d39b74915312e1950e25496ef2e3b30277cc",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask06/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865276917,
+        "asset_name": "legacy-2006-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2006-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2006-5",
+      "byte_length": 4511936,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "G5state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:55.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask06/njask5/G5state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "assessment",
+        "file_id": "legacy-2006-5"
+      },
+      "sha256": "a589a4b8cd01a096312754d13447c690099794a047943c1aef507dab2811d1af",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask06/njask5/G5state_summary.txt",
+      "storage": {
+        "asset_id": 865276927,
+        "asset_name": "legacy-2006-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2006-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2006-6",
+      "byte_length": 3665948,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "G6state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:56.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask06/njask6/G6state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "assessment",
+        "file_id": "legacy-2006-6"
+      },
+      "sha256": "a6b945035011df9365ac3ef2a9138abe2227ea17b7fd53fd1b5a827c14257f88",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask06/njask6/G6state_summary.txt",
+      "storage": {
+        "asset_id": 865276956,
+        "asset_name": "legacy-2006-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2006-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2006-7",
+      "byte_length": 3191903,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "G7state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:56.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask06/njask7/G7state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "assessment",
+        "file_id": "legacy-2006-7"
+      },
+      "sha256": "43cac9bf41c7fd4e9ce40206eec75047ff9baadae4513dd24743b418d0665f35",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask06/njask7/G7state_summary.txt",
+      "storage": {
+        "asset_id": 865276980,
+        "asset_name": "legacy-2006-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2006-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2006-8",
+      "byte_length": 3002384,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:57.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask06/gepa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "assessment",
+        "file_id": "legacy-2006-8"
+      },
+      "sha256": "25f5792abb0b412b8c0d6306c4b8332cd1a1be02d0a0c0d3323a8ed949f66cff",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask06/gepa/state_summary.txt",
+      "storage": {
+        "asset_id": 865277221,
+        "asset_name": "legacy-2006-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2006-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2007-11",
+      "byte_length": 1900671,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:58.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask07/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "assessment",
+        "file_id": "legacy-2007-11"
+      },
+      "sha256": "47d4fb8a8a50d2795d54a14d86cd9dceb1f2a412808df05eb0ce5f9b5277b7b0",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask07/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865277238,
+        "asset_name": "legacy-2007-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2007-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2007-3",
+      "byte_length": 4982472,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:10:59.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask07/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "assessment",
+        "file_id": "legacy-2007-3"
+      },
+      "sha256": "5af93cdec21cd331dbcebb214891d94994e98a5ad22f5c509f52bd5ca44c3455",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask07/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865277254,
+        "asset_name": "legacy-2007-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2007-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2007-4",
+      "byte_length": 4908145,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:01.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask07/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "assessment",
+        "file_id": "legacy-2007-4"
+      },
+      "sha256": "25db7020be5b991aff0f492809c1867cb6a36430c57adfbf03073991dc386e22",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask07/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865277256,
+        "asset_name": "legacy-2007-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2007-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2007-5",
+      "byte_length": 5116045,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "G5state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:03.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask07/njask5/G5state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "assessment",
+        "file_id": "legacy-2007-5"
+      },
+      "sha256": "f1757e16c13f12d326b0d62b892843b34b09edba0e2bfb7639315ff711ead477",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask07/njask5/G5state_summary.txt",
+      "storage": {
+        "asset_id": 865277269,
+        "asset_name": "legacy-2007-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2007-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2007-6",
+      "byte_length": 4199780,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "G6state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:07.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask07/njask6/G6state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "assessment",
+        "file_id": "legacy-2007-6"
+      },
+      "sha256": "877d74a03301e9745cec44eef5c792f0e5cd21e56bac1b0d8b16a09cc1390aa0",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask07/njask6/G6state_summary.txt",
+      "storage": {
+        "asset_id": 865277412,
+        "asset_name": "legacy-2007-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2007-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2007-7",
+      "byte_length": 3531380,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "G7state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:08.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask07/njask7/G7state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "assessment",
+        "file_id": "legacy-2007-7"
+      },
+      "sha256": "a0d8335ede929179c54de30241dac4bdf2a62d4e3e855819a35f8bb41f3eb659",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask07/njask7/G7state_summary.txt",
+      "storage": {
+        "asset_id": 865277438,
+        "asset_name": "legacy-2007-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2007-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2007-8",
+      "byte_length": 3137112,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:09.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask07/gepa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "assessment",
+        "file_id": "legacy-2007-8"
+      },
+      "sha256": "af547d53ed61c4923f309b1141279c8f22309843724752677b6a3fbef3f6e085",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask07/gepa/state_summary.txt",
+      "storage": {
+        "asset_id": 865277659,
+        "asset_name": "legacy-2007-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2007-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2008-11",
+      "byte_length": 1925790,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:09.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask08/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "assessment",
+        "file_id": "legacy-2008-11"
+      },
+      "sha256": "ad11ea3bfefbde168e716cfbac465b1341f23d01b53f110d6ffd4d1964d669c9",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask08/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865277662,
+        "asset_name": "legacy-2008-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2008-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2008-3",
+      "byte_length": 5008102,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:10.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask08/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "assessment",
+        "file_id": "legacy-2008-3"
+      },
+      "sha256": "5590a94364584e341b32bea48fbf37efc5afef721e3e7f19a527445cedb4dcc3",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask08/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865277687,
+        "asset_name": "legacy-2008-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2008-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2008-4",
+      "byte_length": 4944027,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:12.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask08/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "assessment",
+        "file_id": "legacy-2008-4"
+      },
+      "sha256": "8028191d5659b71efd0efea0b24eb76368c23d94caa17a4ca8c39934fa1e74f7",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask08/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865277711,
+        "asset_name": "legacy-2008-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2008-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2008-5",
+      "byte_length": 5089816,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:13.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask08/njask5/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "assessment",
+        "file_id": "legacy-2008-5"
+      },
+      "sha256": "e379c24b56e7ee4ed600570de81abdf3f99dd1f6deecefdb2d9ba8a9b737e2ce",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask08/njask5/state_summary.txt",
+      "storage": {
+        "asset_id": 865277721,
+        "asset_name": "legacy-2008-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2008-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2008-6",
+      "byte_length": 4079112,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:14.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask08/njask6/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "assessment",
+        "file_id": "legacy-2008-6"
+      },
+      "sha256": "314f1e8d83eb094b4385a8ade2a71c62d850c6abf732a5aaae8cd84420bdef2e",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask08/njask6/state_summary.txt",
+      "storage": {
+        "asset_id": 865277784,
+        "asset_name": "legacy-2008-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2008-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2008-7",
+      "byte_length": 3517920,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:15.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask08/njask7/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "assessment",
+        "file_id": "legacy-2008-7"
+      },
+      "sha256": "5a2ac58dd8fee39013c601034fc3912c8c01ac7066b4e359b56bc0596083bdd0",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask08/njask7/state_summary.txt",
+      "storage": {
+        "asset_id": 865277837,
+        "asset_name": "legacy-2008-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2008-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2008-8",
+      "byte_length": 3448120,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:16.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask08/njask8/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "assessment",
+        "file_id": "legacy-2008-8"
+      },
+      "sha256": "359129e82ab25e44db10acea8498011b83ee5d382694b7016f3e9e6e4c16f173",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask08/njask8/state_summary.txt",
+      "storage": {
+        "asset_id": 865278107,
+        "asset_name": "legacy-2008-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2008-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2009-11",
+      "byte_length": 1928604,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:17.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask09/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2009",
+        "family": "assessment",
+        "file_id": "legacy-2009-11"
+      },
+      "sha256": "f4811bbb5ef846d538bd861415ded55c15a1317365fa8cef19a0cd3cdd7155e7",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask09/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865278124,
+        "asset_name": "legacy-2009-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2009-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2009-3",
+      "byte_length": 5451660,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:18.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask09/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2009",
+        "family": "assessment",
+        "file_id": "legacy-2009-3"
+      },
+      "sha256": "b7fddaaa6fd82c11e66e9c1ecff286af51e0b142b8ebf5b920eae8c9f53a5742",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask09/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865278134,
+        "asset_name": "legacy-2009-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2009-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2009-4",
+      "byte_length": 5384700,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:20.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask09/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2009",
+        "family": "assessment",
+        "file_id": "legacy-2009-4"
+      },
+      "sha256": "a519d37f0225dda4a1a57c6b1dcd773182ee12ce5c4fcb6d9fe9f950e5ec455e",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask09/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865278146,
+        "asset_name": "legacy-2009-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2009-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2009-5",
+      "byte_length": 5114070,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:21.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask09/njask5/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2009",
+        "family": "assessment",
+        "file_id": "legacy-2009-5"
+      },
+      "sha256": "523c896a0503dd98f8878df7570fddc7fefa95b5a13b3ed2b3c0e758316e87ee",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask09/njask5/state_summary.txt",
+      "storage": {
+        "asset_id": 865278172,
+        "asset_name": "legacy-2009-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2009-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2009-6",
+      "byte_length": 4067820,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:22.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask09/njask6/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2009",
+        "family": "assessment",
+        "file_id": "legacy-2009-6"
+      },
+      "sha256": "e19f0fed081a999b0db777cc3b3f6ba0877cff16f443868e69231aed07660873",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask09/njask6/state_summary.txt",
+      "storage": {
+        "asset_id": 865278323,
+        "asset_name": "legacy-2009-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2009-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2009-7",
+      "byte_length": 3529350,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:23.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask09/njask7/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2009",
+        "family": "assessment",
+        "file_id": "legacy-2009-7"
+      },
+      "sha256": "6dec8fd93717ea7e74739606cc80bac7d62b7a90ed2574640d8f1e8f96733f73",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask09/njask7/state_summary.txt",
+      "storage": {
+        "asset_id": 865278334,
+        "asset_name": "legacy-2009-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2009-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2009-8",
+      "byte_length": 3495870,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:24.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask09/njask8/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2009",
+        "family": "assessment",
+        "file_id": "legacy-2009-8"
+      },
+      "sha256": "5d8bfb39e0d9a88912e5eafbc43866af16eee0aca0867932334795e7dc5c7e7e",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask09/njask8/state_summary.txt",
+      "storage": {
+        "asset_id": 865278648,
+        "asset_name": "legacy-2009-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2009-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2010-11",
+      "byte_length": 1959261,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:25.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask10/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2010",
+        "family": "assessment",
+        "file_id": "legacy-2010-11"
+      },
+      "sha256": "6ad4d762fbc3806040f4961826e363da82979a4d2169b5d835a9eda17c201af8",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask10/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865278635,
+        "asset_name": "legacy-2010-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2010-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2010-3",
+      "byte_length": 5480394,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:26.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask10/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2010",
+        "family": "assessment",
+        "file_id": "legacy-2010-3"
+      },
+      "sha256": "4d4a94a1861263405fa5530d82302a373181ddbac8e9a7cbc0cabae705cab0fa",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask10/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865278641,
+        "asset_name": "legacy-2010-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2010-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2010-4",
+      "byte_length": 5416194,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:28.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask10/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2010",
+        "family": "assessment",
+        "file_id": "legacy-2010-4"
+      },
+      "sha256": "cf497a4cbccada0705d633879676aea5a493e7000af77f93d4865df445b998e7",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask10/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865278691,
+        "asset_name": "legacy-2010-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2010-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2010-5",
+      "byte_length": 5209628,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:29.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask10/njask5/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2010",
+        "family": "assessment",
+        "file_id": "legacy-2010-5"
+      },
+      "sha256": "4e1af302599f18b496db9063ca8b4e7d23c5f55830f6a0bc135ab072b4c5a1e4",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask10/njask5/state_summary.txt",
+      "storage": {
+        "asset_id": 865278692,
+        "asset_name": "legacy-2010-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2010-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2010-6",
+      "byte_length": 4263790,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:30.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask10/njask6/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2010",
+        "family": "assessment",
+        "file_id": "legacy-2010-6"
+      },
+      "sha256": "429eadc6ec5c643c310247a452d1730b36eb6882e4e11691a56e4242c734b602",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask10/njask6/state_summary.txt",
+      "storage": {
+        "asset_id": 865278780,
+        "asset_name": "legacy-2010-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2010-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2010-7",
+      "byte_length": 3622242,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:31.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask10/njask7/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2010",
+        "family": "assessment",
+        "file_id": "legacy-2010-7"
+      },
+      "sha256": "62092a2de8aa5b7446fc6f881e2d107ec0aa5c5676ef3ba2c9ad2675f3ac11ae",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask10/njask7/state_summary.txt",
+      "storage": {
+        "asset_id": 865278932,
+        "asset_name": "legacy-2010-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2010-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2010-8",
+      "byte_length": 3529932,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:32.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask10/njask8/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2010",
+        "family": "assessment",
+        "file_id": "legacy-2010-8"
+      },
+      "sha256": "f865647bf4850548fa1f8b14046352107bde3b2ee72bfa8d5abb43a93d00afee",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask10/njask8/state_summary.txt",
+      "storage": {
+        "asset_id": 865279081,
+        "asset_name": "legacy-2010-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2010-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2011-11",
+      "byte_length": 2015662,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:33.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask11/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2011",
+        "family": "assessment",
+        "file_id": "legacy-2011-11"
+      },
+      "sha256": "c942bcb121be91025ccd8000dba9c1b7ac7d29ffa60748d672f851f8592cdf45",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask11/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865279102,
+        "asset_name": "legacy-2011-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2011-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2011-3",
+      "byte_length": 5737000,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:34.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask11/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2011",
+        "family": "assessment",
+        "file_id": "legacy-2011-3"
+      },
+      "sha256": "e0f181636d00b16e939253e3e167ac6b2d06f06e649225e4aa4f8fae6438eeed",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask11/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865279104,
+        "asset_name": "legacy-2011-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2011-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2011-4",
+      "byte_length": 5622810,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:35.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask11/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2011",
+        "family": "assessment",
+        "file_id": "legacy-2011-4"
+      },
+      "sha256": "558e8428713b8720c96a59d30d5dbc092609252b7a1a0c13b6929d36ded3a2d8",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask11/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865279113,
+        "asset_name": "legacy-2011-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2011-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2011-5",
+      "byte_length": 5403420,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:37.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask11/njask5/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2011",
+        "family": "assessment",
+        "file_id": "legacy-2011-5"
+      },
+      "sha256": "ebabc31fbdbd62c78b77153b284c4d6ad6b08b02a3e709151dbee9cdc094a756",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask11/njask5/state_summary.txt",
+      "storage": {
+        "asset_id": 865279134,
+        "asset_name": "legacy-2011-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2011-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2011-6",
+      "byte_length": 4407448,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:38.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask11/njask6/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2011",
+        "family": "assessment",
+        "file_id": "legacy-2011-6"
+      },
+      "sha256": "6aecc96de549a9450504c6c5ce103563ccf527180545ad035f9bf8aa97578a75",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask11/njask6/state_summary.txt",
+      "storage": {
+        "asset_id": 865279311,
+        "asset_name": "legacy-2011-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2011-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2011-7",
+      "byte_length": 3859772,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:39.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask11/njask7/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2011",
+        "family": "assessment",
+        "file_id": "legacy-2011-7"
+      },
+      "sha256": "0a158404fdaf8feb21148a67d5f5c3fe3bc815d5528c9d34706315259d44dba5",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask11/njask7/state_summary.txt",
+      "storage": {
+        "asset_id": 865279317,
+        "asset_name": "legacy-2011-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2011-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2011-8",
+      "byte_length": 3707488,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:40.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask11/njask8/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2011",
+        "family": "assessment",
+        "file_id": "legacy-2011-8"
+      },
+      "sha256": "271c90c15ee7cc9bfff0e5580e848888095c0a9157197607acd2d3645e4f6839",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask11/njask8/state_summary.txt",
+      "storage": {
+        "asset_id": 865279537,
+        "asset_name": "legacy-2011-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2011-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2012-11",
+      "byte_length": 2090133,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:41.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask12/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2012",
+        "family": "assessment",
+        "file_id": "legacy-2012-11"
+      },
+      "sha256": "7380a140c27d8682cd7498b6286257861f3242cfe77df3d529f79f4f37e12a50",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask12/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865279554,
+        "asset_name": "legacy-2012-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2012-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2012-3",
+      "byte_length": 5751476,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:42.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask12/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2012",
+        "family": "assessment",
+        "file_id": "legacy-2012-3"
+      },
+      "sha256": "2878ce8cdb8222102d347a430bda288ace6b9457387254e96c2ffc9a4cb13000",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask12/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865279570,
+        "asset_name": "legacy-2012-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2012-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2012-4",
+      "byte_length": 5628954,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:44.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask12/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2012",
+        "family": "assessment",
+        "file_id": "legacy-2012-4"
+      },
+      "sha256": "3cfd2ffe94aecc2df71b2df7b233aa85b832bce55cbf48d02b803d625a130b62",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask12/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865279588,
+        "asset_name": "legacy-2012-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2012-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2012-5",
+      "byte_length": 5438004,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:45.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask12/njask5/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2012",
+        "family": "assessment",
+        "file_id": "legacy-2012-5"
+      },
+      "sha256": "dd2b0afbcaa865c3dc5d944fbc24f0c6cf0e632027e922564589e4eae43e0350",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask12/njask5/state_summary.txt",
+      "storage": {
+        "asset_id": 865279606,
+        "asset_name": "legacy-2012-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2012-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2012-6",
+      "byte_length": 4416476,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:46.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask12/njask6/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2012",
+        "family": "assessment",
+        "file_id": "legacy-2012-6"
+      },
+      "sha256": "c99a9b17c14620e97e7452b438ac5aad073f0f05e8339500968368e76a1d7dfa",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask12/njask6/state_summary.txt",
+      "storage": {
+        "asset_id": 865279699,
+        "asset_name": "legacy-2012-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2012-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2012-7",
+      "byte_length": 3851246,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:47.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask12/njask7/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2012",
+        "family": "assessment",
+        "file_id": "legacy-2012-7"
+      },
+      "sha256": "96ef935a2e082f7a609d0e120eb3d152205c6e11dbf4f07a64fcaab164f9a04f",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask12/njask7/state_summary.txt",
+      "storage": {
+        "asset_id": 865279760,
+        "asset_name": "legacy-2012-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2012-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2012-8",
+      "byte_length": 3710574,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:48.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask12/njask8/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2012",
+        "family": "assessment",
+        "file_id": "legacy-2012-8"
+      },
+      "sha256": "84860b7b6b2413b9551346a608d6739ef9bdb85dd17030320f1c1ff1ee8d558a",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask12/njask8/state_summary.txt",
+      "storage": {
+        "asset_id": 865279984,
+        "asset_name": "legacy-2012-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2012-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2013-11",
+      "byte_length": 2127924,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:52.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask13/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2013",
+        "family": "assessment",
+        "file_id": "legacy-2013-11"
+      },
+      "sha256": "d16653e41b6a9f68d684241be86fc6263f272303878f9b2328d7bd9a2a5c3c28",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask13/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865280000,
+        "asset_name": "legacy-2013-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2013-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2013-3",
+      "byte_length": 5731446,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:53.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask13/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2013",
+        "family": "assessment",
+        "file_id": "legacy-2013-3"
+      },
+      "sha256": "2caefeae0fb83cd08c8fe66961882bf460177430b842d00ea4e984af470b727d",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask13/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865280026,
+        "asset_name": "legacy-2013-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2013-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2013-4",
+      "byte_length": 5634936,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:55.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask13/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2013",
+        "family": "assessment",
+        "file_id": "legacy-2013-4"
+      },
+      "sha256": "f052c2ad83a579814c9e1ae7275f4b6fff3566f60c539f031c3fe33dfbfd10f7",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask13/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865280030,
+        "asset_name": "legacy-2013-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2013-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2013-5",
+      "byte_length": 5414718,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:56.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask13/njask5/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2013",
+        "family": "assessment",
+        "file_id": "legacy-2013-5"
+      },
+      "sha256": "b525052883fe92d5ae4606a013db8f88135eb36fbabfc8483bedfd4a7db9e49d",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask13/njask5/state_summary.txt",
+      "storage": {
+        "asset_id": 865280058,
+        "asset_name": "legacy-2013-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2013-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2013-6",
+      "byte_length": 4424892,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:57.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask13/njask6/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2013",
+        "family": "assessment",
+        "file_id": "legacy-2013-6"
+      },
+      "sha256": "76eb9aa1a8f6a5bfd2f3f5fd3f01b3ee021c5426a33a7ad49639a5b995bc7667",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask13/njask6/state_summary.txt",
+      "storage": {
+        "asset_id": 865280141,
+        "asset_name": "legacy-2013-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2013-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2013-7",
+      "byte_length": 3801530,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:58.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask13/njask7/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2013",
+        "family": "assessment",
+        "file_id": "legacy-2013-7"
+      },
+      "sha256": "39e3ee1a470abcfab290ee01aed8027715c53d446f6e7cf9fbe17e387d3f54a9",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask13/njask7/state_summary.txt",
+      "storage": {
+        "asset_id": 865280161,
+        "asset_name": "legacy-2013-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2013-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2013-8",
+      "byte_length": 3745714,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:11:59.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask13/njask8/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2013",
+        "family": "assessment",
+        "file_id": "legacy-2013-8"
+      },
+      "sha256": "b662c758596b51faed3b5afa1ed2bc9ad4d1805e8b1e625d4ff1c2ab2e52b526",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask13/njask8/state_summary.txt",
+      "storage": {
+        "asset_id": 865280423,
+        "asset_name": "legacy-2013-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2013-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2014-11",
+      "byte_length": 2156994,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:12:00.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask14/hspa/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2014",
+        "family": "assessment",
+        "file_id": "legacy-2014-11"
+      },
+      "sha256": "a215e582096e7c453f738208a6e16444c248a0f13ea212d3c518fdebc5dacd92",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask14/hspa/state_summary.txt",
+      "storage": {
+        "asset_id": 865280443,
+        "asset_name": "legacy-2014-11.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2014-11.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2014-3",
+      "byte_length": 5745698,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:12:01.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask14/njask3/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2014",
+        "family": "assessment",
+        "file_id": "legacy-2014-3"
+      },
+      "sha256": "cf43262213acbfc3fc83ecd501f4ee4cd43c94cf494427f66e6fdb50f9fa2901",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask14/njask3/state_summary.txt",
+      "storage": {
+        "asset_id": 865280451,
+        "asset_name": "legacy-2014-3.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2014-3.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2014-4",
+      "byte_length": 5675326,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:12:02.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask14/njask4/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2014",
+        "family": "assessment",
+        "file_id": "legacy-2014-4"
+      },
+      "sha256": "dcbc8246374c7d33921292bbc6a2ed61a5e5d63412eb2b97b7bc862c9309ba99",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask14/njask4/state_summary.txt",
+      "storage": {
+        "asset_id": 865280449,
+        "asset_name": "legacy-2014-4.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2014-4.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2014-5",
+      "byte_length": 5447464,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:12:04.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask14/njask5/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2014",
+        "family": "assessment",
+        "file_id": "legacy-2014-5"
+      },
+      "sha256": "586a4eadbc755519c05638518038581fe8a5d8735bbce88bf9105e0ed791fef8",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask14/njask5/state_summary.txt",
+      "storage": {
+        "asset_id": 865280452,
+        "asset_name": "legacy-2014-5.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2014-5.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2014-6",
+      "byte_length": 4407354,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:12:05.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask14/njask6/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2014",
+        "family": "assessment",
+        "file_id": "legacy-2014-6"
+      },
+      "sha256": "146c155aee001f15905375b0fafd89e584ef8fc0f7c599c6b84aaa034ad76a82",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask14/njask6/state_summary.txt",
+      "storage": {
+        "asset_id": 865280600,
+        "asset_name": "legacy-2014-6.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2014-6.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2014-7",
+      "byte_length": 3891956,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:12:06.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask14/njask7/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2014",
+        "family": "assessment",
+        "file_id": "legacy-2014-7"
+      },
+      "sha256": "fc8ccdeb8352acd09b10370df79a52ba79d70ef83336bb3ccac403f85fcc4be5",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask14/njask7/state_summary.txt",
+      "storage": {
+        "asset_id": 865280609,
+        "asset_name": "legacy-2014-7.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2014-7.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "legacy-2014-8",
+      "byte_length": 3771844,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "state_summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-11T12:12:07.000000Z",
+        "source_type": "txt",
+        "url": "https://www.nj.gov/education/assessment/results/njask/njask14/njask8/state_summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2014",
+        "family": "assessment",
+        "file_id": "legacy-2014-8"
+      },
+      "sha256": "b513ad9a080ee7ee705041b0433bf22ddeec4338bc8235e7f24f6b6f4c54059c",
+      "source_identity": "https://www.nj.gov/education/assessment/results/njask/njask14/njask8/state_summary.txt",
+      "storage": {
+        "asset_id": 865280769,
+        "asset_name": "legacy-2014-8.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-11-legacy-v1/legacy-2014-8.txt",
+        "release_id": 478137340,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-11-legacy-v1"
+      },
+      "tier": "shipped"
     }
   ],
   "contract_id": "new_jersey_release_sources",

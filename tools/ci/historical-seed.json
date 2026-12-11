@@ -623,6 +623,750 @@
             "file_id": "start-strong-2023-sc12",
             "family": "assessment"
           }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2004-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2004-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2004-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2004-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2005-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2005-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2005-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2005-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2006-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2006-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2006-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2006-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2006-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2006-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2006-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2007-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2007-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2007-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2007-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2007-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2007-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2007-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2008-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2008-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2008-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2008-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2008-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2008-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2008-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2009-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2009-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2009-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2009-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2009-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2009-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2009-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2010-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2010-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2010-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2010-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2010-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2010-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2010-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2011-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2011-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2011-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2011-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2011-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2011-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2011-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2012-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2012-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2012-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2012-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2012-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2012-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2012-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2013-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2013-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2013-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2013-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2013-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2013-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2013-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2014-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2014-3"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2014-4"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2014-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2014-6"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2014-7"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "legacy-2014-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2019-science-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2019-science-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2019-science-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2022-science-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2022-science-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2022-science-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2023-science-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2023-science-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2023-science-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2024-science-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2024-science-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2024-science-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2025-science-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2025-science-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2025-science-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2026-science-11"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2026-science-5"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment",
+            "file_id": "njschooldata-assessment-2026-science-8"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment_access",
+            "file_id": "njschooldata-access-2022"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment_access",
+            "file_id": "njschooldata-access-2023"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment_access",
+            "file_id": "njschooldata-access-2024"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "assessment_access",
+            "file_id": "njschooldata-access-2025"
+          }
         }
       ]
     }
