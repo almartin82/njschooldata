@@ -140,11 +140,29 @@
   }
   invisible(TRUE)
 }
+# Validation is a pure function of the three documents, and a package checks
+# the same pair on every read (select, then the selection check, then the
+# rebuild inside it). The full check is quadratic in runtime requests: about
+# 2.5 s for a 266-request contract, so a 246-file loop spent most of its time
+# re-proving one verdict. A pass is remembered under the sha256 of the
+# serialized documents, so any change to any field validates again in full.
+# Failures are never remembered.
+.historical_validated <- new.env(parent = emptyenv())
 .historical_validate <- function(contract, manifest, package_repository) {
+  key <- tryCatch(digest::digest(list(contract, manifest, package_repository), algo = "sha256"),
+                  error = function(e) NULL)
+  if (!is.null(key) && isTRUE(.historical_validated[[key]])) return(invisible(TRUE))
   tryCatch(.historical_validate_impl(contract, manifest, package_repository), error = function(e) {
     if (inherits(e, "historical_error")) stop(e)
     .historical_error("metadata", paste("Malformed historical descriptor:", conditionMessage(e)))
   })
+  if (!is.null(key)) {
+    if (length(ls(.historical_validated, all.names = TRUE)) >= 64L) {
+      rm(list = ls(.historical_validated, all.names = TRUE), envir = .historical_validated)
+    }
+    assign(key, TRUE, envir = .historical_validated)
+  }
+  invisible(TRUE)
 }
 
 # Pure metadata selection; cached_digests must be supplied by the caller.

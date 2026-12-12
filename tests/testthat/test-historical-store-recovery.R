@@ -524,3 +524,59 @@ test_that("the symlink check reads the link once, so a file appearing mid-check 
   expect_true(.historical_symlink(link))
   expect_true(.historical_symlink(dangling))
 })
+
+# Validation memo (2026-12-12). A remembered pass must never cover a changed
+# document: the memo is keyed on the documents' content, and a failure is
+# never remembered.
+validation_fixture <- function() {
+  contract <- list(schema_version = "source-validation-contract/v2", contract_id = "zz_sources",
+                   selectors = list(list(name = "path", required = TRUE)),
+                   runtime_requests = list(list(`function` = "zz_source", parser_version = "1",
+                     schema_version = "1", selectors = list(path = "a.txt"), workspace_bytes = 10,
+                     alternatives = list(list("zz-a")))))
+  manifest <- list(schema_version = "source-validation-artifact-manifest/v2", contract_id = "zz_sources",
+                   package_repository = "almartin82/zzschooldata",
+                   artifacts = list(list(artifact_id = "zz-a", sha256 = strrep("a", 64), byte_length = 5,
+                     source_identity = "zz-source", tier = "shipped", selectors = list(path = "a.txt"),
+                     storage = list(backend = "git", path = "inst/extdata/a.txt"),
+                     runtime_dependencies = list(), lineage = list(kind = "source"))))
+  list(contract = contract, manifest = manifest)
+}
+
+test_that("a remembered validation never covers a changed manifest or contract", {
+  fx <- validation_fixture()
+  repo <- "almartin82/zzschooldata"
+  expect_true(.historical_validate(fx$contract, fx$manifest, repo))
+  expect_true(.historical_validate(fx$contract, fx$manifest, repo))
+  bad <- fx$manifest
+  bad$artifacts[[1L]]$sha256 <- "not-a-digest"
+  expect_error(.historical_validate(fx$contract, bad, repo), class = "historical_error")
+  expect_error(.historical_validate(fx$contract, bad, repo), class = "historical_error")
+  bad_contract <- fx$contract
+  bad_contract$runtime_requests[[1L]]$alternatives <- list(list("zz-missing"))
+  expect_error(.historical_validate(bad_contract, fx$manifest, repo), class = "historical_error")
+  expect_error(.historical_validate(fx$contract, fx$manifest, "almartin82/yyschooldata"),
+               class = "historical_error")
+})
+
+test_that("a repeated validation of the same documents runs the full check once", {
+  fx <- validation_fixture()
+  repo <- "almartin82/zzschooldata"
+  fx$manifest$artifacts[[1L]]$source_identity <- paste0("zz-source-", as.integer(Sys.time()), sample.int(1e6, 1))
+  calls <- 0L
+  home <- environment(.historical_validate)
+  original <- get(".historical_validate_impl", envir = home, inherits = FALSE)
+  counted <- function(...) { calls <<- calls + 1L; original(...) }
+  if (isNamespace(home)) {
+    testthat::local_mocked_bindings(.historical_validate_impl = counted, .package = getNamespaceName(home))
+  } else {
+    assign(".historical_validate_impl", counted, envir = home)
+    withr::defer(assign(".historical_validate_impl", original, envir = home))
+  }
+  for (i in 1:3) .historical_validate(fx$contract, fx$manifest, repo)
+  expect_identical(calls, 1L)
+  bad <- fx$manifest
+  bad$artifacts[[1L]]$byte_length <- 0
+  for (i in 1:2) expect_error(.historical_validate(fx$contract, bad, repo), class = "historical_error")
+  expect_identical(calls, 3L)
+})
