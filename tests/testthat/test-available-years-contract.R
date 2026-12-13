@@ -49,6 +49,7 @@ if (identical(tolower(Sys.getenv("NJSCHOOLDATA_LIVE_TESTS", "false")), "true")) 
     local({
       type <- declared_type
       test_that(paste("live available-years contract:", type), {
+        if (!identical(Sys.getenv("SCHOOLDATA_TEST_TIER"), "full")) testthat::skip("full tier: set SCHOOLDATA_TEST_TIER=full")
         skip_on_cran()
         skip_if_no_live_tests()
         # Undo the suite's cache isolation and any caller-specific override so
