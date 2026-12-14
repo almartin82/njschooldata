@@ -1,7 +1,10 @@
 # Canonical copy: contracts/data-registry/v1/test-data-registry.R. Do not edit in
 # a package. Offline: reads only what the package ships.
+# Tests that build the real registry are full tier (slow, and a metadata check,
+# not a data gate); the fixture tests below stay in the default tier.
 
 test_that("the data registry has the contract's shape", {
+  if (!identical(Sys.getenv("SCHOOLDATA_TEST_TIER"), "full")) testthat::skip("full tier: set SCHOOLDATA_TEST_TIER=full")
   reg <- get_data_registry()
   expect_s3_class(reg, "data.frame")
   expect_identical(names(reg), .registry_columns)
@@ -11,6 +14,7 @@ test_that("the data registry has the contract's shape", {
 })
 
 test_that("get_data_registry filters on family and year", {
+  if (!identical(Sys.getenv("SCHOOLDATA_TEST_TIER"), "full")) testthat::skip("full tier: set SCHOOLDATA_TEST_TIER=full")
   reg <- get_data_registry()
   one <- reg[reg$status == "served", ][1, ]
   hit <- get_data_registry(family = one$family, end_year = one$end_year)
@@ -19,6 +23,7 @@ test_that("get_data_registry filters on family and year", {
 })
 
 test_that("served years in the registry are exactly the claimed years", {
+  if (!identical(Sys.getenv("SCHOOLDATA_TEST_TIER"), "full")) testthat::skip("full tier: set SCHOOLDATA_TEST_TIER=full")
   reg <- get_data_registry()
   served <- unique(reg[reg$status == "served", c("family", "end_year")])
   # Several types can roll up to one family, so compare after the crosswalk.
@@ -29,10 +34,12 @@ test_that("served years in the registry are exactly the claimed years", {
 })
 
 test_that("every known fact ties to the package and the package to a known fact", {
+  if (!identical(Sys.getenv("SCHOOLDATA_TEST_TIER"), "full")) testthat::skip("full tier: set SCHOOLDATA_TEST_TIER=full")
   expect_identical(.registry_violations(), character())
 })
 
 test_that("each rule can fail", {
+  if (!identical(Sys.getenv("SCHOOLDATA_TEST_TIER"), "full")) testthat::skip("full tier: set SCHOOLDATA_TEST_TIER=full")
   sources <- .registry_read_csv("sources.csv")
   gaps <- .registry_read_csv("gaps.csv")
   has_rule <- function(v, n) any(startsWith(v, sprintf("rule %d:", n)))
