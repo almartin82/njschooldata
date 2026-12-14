@@ -131,12 +131,16 @@
       }
     }
   }
-  if (length(requests) > 1L) for (i in seq_len(length(requests) - 1L)) for (j in seq.int(i + 1L, length(requests))) {
-    l <- requests[[i]]; r <- requests[[j]]
+  # Only requests of the same function can be ambiguous, so compare within each
+  # function group (in original order) and test the cheap function match before
+  # the selector overlap. The verdict and message are those of the all-pairs scan.
+  by_function <- split(seq_along(requests), vapply(requests, function(r) as.character(r[["function"]])[1L], ""))
+  for (group in by_function) if (length(group) > 1L) for (a in seq_len(length(group) - 1L)) for (b in seq.int(a + 1L, length(group))) {
+    l <- requests[[group[[a]]]]; r <- requests[[group[[b]]]]
     keys <- union(names(l$selectors), names(r$selectors))
     overlap <- all(vapply(keys, function(k) !k %in% names(l$selectors) || !k %in% names(r$selectors) ||
                           length(intersect(.historical_values(l$selectors[[k]]), .historical_values(r$selectors[[k]]))) > 0L, logical(1)))
-    if (identical(l[["function"]], r[["function"]]) && overlap) fail("Ambiguous runtime selector coverage")
+    if (overlap) fail("Ambiguous runtime selector coverage")
   }
   invisible(TRUE)
 }

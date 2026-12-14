@@ -580,3 +580,22 @@ test_that("a repeated validation of the same documents runs the full check once"
   for (i in 1:2) expect_error(.historical_validate(fx$contract, bad, repo), class = "historical_error")
   expect_identical(calls, 3L)
 })
+
+# Ambiguity check (2026-12-14). Pairs are compared only within one function, so
+# prove both halves: two requests of one function with overlapping selectors
+# fail even when another function's request sits between them, and the same
+# selectors under different functions pass.
+test_that("overlapping requests of one function are ambiguous; different functions are not", {
+  fx <- validation_fixture()
+  repo <- "almartin82/zzschooldata"
+  req <- fx$contract$runtime_requests[[1L]]
+  other <- req
+  other[["function"]] <- "zz_other"
+  distinct <- fx$contract
+  distinct$runtime_requests <- list(req, other)
+  expect_true(.historical_validate(distinct, fx$manifest, repo))
+  ambiguous <- fx$contract
+  ambiguous$runtime_requests <- list(req, other, req)
+  expect_error(.historical_validate(ambiguous, fx$manifest, repo),
+               "Ambiguous runtime selector coverage", class = "historical_error")
+})
