@@ -600,6 +600,41 @@ test_that("overlapping requests of one function are ambiguous; different functio
                "Ambiguous runtime selector coverage", class = "historical_error")
 })
 
+test_that("the ambiguity scan gives the all-pairs verdict on random multi-key requests", {
+  repo <- "almartin82/zzschooldata"
+  fx <- validation_fixture()
+  keys <- c("a", "b", "c"); vals <- c("1", "2", "3", "4")
+  fx$contract$selectors <- lapply(keys, function(k) list(name = k, required = FALSE))
+  fx$manifest$artifacts[[1L]]$selectors <- setNames(rep(list(vals), 3L), keys)
+  base <- fx$contract$runtime_requests[[1L]]
+  set.seed(7)
+  mismatches <- 0L; ambiguous <- 0L
+  for (trial in 1:60) {
+    reqs <- lapply(seq_len(sample(2:6, 1L)), function(i) {
+      r <- base
+      use <- sample(keys, sample(1:3, 1L))
+      r$selectors <- setNames(lapply(use, function(k) as.list(sample(vals, sample(1:2, 1L)))), use)
+      r
+    })
+    expected <- FALSE
+    for (i in seq_len(length(reqs) - 1L)) for (j in (i + 1L):length(reqs)) {
+      l <- reqs[[i]]$selectors; r <- reqs[[j]]$selectors
+      shared <- intersect(names(l), names(r))
+      if (all(vapply(shared, function(k) length(intersect(unlist(l[[k]]), unlist(r[[k]]))) > 0L, logical(1)))) expected <- TRUE
+    }
+    fx$contract$runtime_requests <- reqs
+    got <- tryCatch(.historical_validate_impl(fx$contract, fx$manifest, repo),
+                    historical_error = function(e) conditionMessage(e))
+    if (expected) {
+      ambiguous <- ambiguous + 1L
+      if (!identical(got, "Ambiguous runtime selector coverage")) mismatches <- mismatches + 1L
+    } else if (!isTRUE(got)) mismatches <- mismatches + 1L
+  }
+  expect_identical(mismatches, 0L)
+  expect_gt(ambiguous, 5L)
+  expect_lt(ambiguous, 55L)
+})
+
 # Warm hit (2026-12-14). A blob already held and matching its manifest is read
 # by a direct per-digest check, not by listing the whole store; and the check
 # still stops on a tampered, wrong-length or symlinked blob, never falling

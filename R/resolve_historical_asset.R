@@ -135,12 +135,30 @@
   # function group (in original order) and test the cheap function match before
   # the selector overlap. The verdict and message are those of the all-pairs scan.
   by_function <- split(seq_along(requests), vapply(requests, function(r) as.character(r[["function"]])[1L], ""))
-  for (group in by_function) if (length(group) > 1L) for (a in seq_len(length(group) - 1L)) for (b in seq.int(a + 1L, length(group))) {
-    l <- requests[[group[[a]]]]; r <- requests[[group[[b]]]]
-    keys <- union(names(l$selectors), names(r$selectors))
-    overlap <- all(vapply(keys, function(k) !k %in% names(l$selectors) || !k %in% names(r$selectors) ||
-                          length(intersect(.historical_values(l$selectors[[k]]), .historical_values(r$selectors[[k]]))) > 0L, logical(1)))
-    if (overlap) fail("Ambiguous runtime selector coverage")
+  # Near-linear: per key, an inverted index value -> requests plus the requests
+  # that do not declare the key (a missing key never blocks overlap). For each
+  # request, the later requests overlapping it on every key it declares are the
+  # intersection of those per-key candidate sets; any survivor is ambiguous.
+  for (group in by_function) if (length(group) > 1L) {
+    sels <- lapply(requests[group], function(r) lapply(r$selectors, .historical_values))
+    n <- length(sels)
+    index <- list(); nokey <- list()
+    for (k in unique(unlist(lapply(sels, function(x) names(x)), use.names = FALSE))) {
+      has <- vapply(sels, function(x) k %in% names(x), logical(1))
+      nokey[[k]] <- which(!has)
+      pos <- rep(which(has), vapply(sels[has], function(x) length(unique(x[[k]])), 0L))
+      vals <- unlist(lapply(sels[has], function(x) unique(x[[k]])), use.names = FALSE)
+      index[[k]] <- split(pos, vals)
+    }
+    for (a in seq_len(n - 1L)) {
+      cand <- seq.int(a + 1L, n)
+      for (k in names(sels[[a]])) {
+        hit <- unlist(index[[k]][intersect(sels[[a]][[k]], names(index[[k]]))], use.names = FALSE)
+        cand <- cand[cand %in% c(nokey[[k]], hit)]
+        if (!length(cand)) break
+      }
+      if (length(cand)) fail("Ambiguous runtime selector coverage")
+    }
   }
   invisible(TRUE)
 }
