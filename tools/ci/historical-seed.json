@@ -69,6 +69,30 @@
           }
         },
         {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "enrollment",
+            "file_id": "enrollment-enrollment_9899.zip"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "enrollment",
+            "file_id": "enrollment-enrollment_1415.zip"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "enrollment",
+            "file_id": "enrollment-enrollment_2021.zip"
+          }
+        },
+        {
           "contract_id": "new_jersey_retained_sources",
           "function": "nj_retained_source",
           "selectors": {

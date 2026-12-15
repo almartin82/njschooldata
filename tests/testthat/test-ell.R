@@ -2,10 +2,8 @@
 # Tests for fetch_ell() — NJ English Learner population data
 # ==============================================================================
 #
-# The data tests hit the NJ DOE Fall Enrollment files over the network and are
-# skipped automatically when the source is unavailable. They double as the LIVE
-# pipeline test (URL availability -> download -> parse -> schema -> quality ->
-# aggregation -> fidelity -> pinned values).
+# Source comparisons use retained NJ DOE Fall Enrollment files offline.
+# Additional schema and pipeline tests require the live opt-in.
 # ==============================================================================
 
 # canonical tidy contract column order
@@ -21,19 +19,11 @@ ell_cols <- c(
   "n_students_lower", "n_students_upper", "suppressed"
 )
 
-# fetch a count-complete year and a percent-only year once; reuse across tests.
+# Reuse a count-complete year across the live checks.
 ell_2025 <- if (live_tests_enabled()) {
   tryCatch(suppressWarnings(fetch_ell(2025)), error = function(e) NULL)
 } else NULL
-ell_2015 <- if (live_tests_enabled()) {
-  tryCatch(suppressWarnings(fetch_ell(2015)), error = function(e) NULL)
-} else NULL
-ell_2021 <- if (live_tests_enabled()) {
-  tryCatch(suppressWarnings(fetch_ell(2021)), error = function(e) NULL)
-} else NULL
 have_2025 <- !is.null(ell_2025) && nrow(ell_2025) > 0
-have_2015 <- !is.null(ell_2015) && nrow(ell_2015) > 0
-have_2021 <- !is.null(ell_2021) && nrow(ell_2021) > 0
 
 
 # ------------------------------------------------------------------------------
@@ -166,21 +156,26 @@ test_that("suppression bounds equal the point value (NJ does not suppress EL)", 
 # Aggregation + fidelity
 # ------------------------------------------------------------------------------
 
-test_that("state EL count equals the sum of district counts (count-complete year)", {
-  skip_if_no_live_tests()
-  skip_if_not(have_2025, "NJ DOE enrollment source unavailable")
-  state_n <- ell_2025$n_students[ell_2025$is_state]
-  dist_sum <- sum(ell_2025$n_students[ell_2025$is_district], na.rm = TRUE)
-  expect_equal(dist_sum, state_n, tolerance = 0.01)
-})
+test_that("2025 EL counts match the state and Newark cells and reconcile exactly", {
+  local_nj_offline_transport()
+  data <- fetch_ell(2025)
+  # enrollment_2425.xlsx, State T20 (All Grades) and District BD313/E313.
+  state <- dplyr::filter(data, is_state)
+  newark <- dplyr::filter(data, is_district, county_id == "13", district_id == "3570")
+  expect_equal(nrow(state), 1L)
+  expect_equal(nrow(newark), 1L)
+  expect_false(state$suppressed)
+  expect_false(newark$suppressed)
+  expect_equal(state$n_students, 155304, tolerance = 0)
+  expect_equal(newark$n_students, 12623, tolerance = 0)
+  expect_equal(newark$total_enrollment, 43980, tolerance = 0)
+  expect_equal(sum(data$n_students[data$is_district]), state$n_students, tolerance = 0)
 
-test_that("pct_of_enrollment reconciles with count / total enrollment", {
-  skip_if_no_live_tests()
-  skip_if_not(have_2025, "NJ DOE enrollment source unavailable")
-  d <- ell_2025 %>%
-    dplyr::filter(!is.na(n_students), total_enrollment > 0)
-  recomputed <- d$n_students / d$total_enrollment * 100
-  expect_equal(d$pct_of_enrollment, recomputed, tolerance = 0.01)
+  # The share is computed from counts, with no rounding to published percentages.
+  d <- dplyr::filter(data, !is.na(n_students), total_enrollment > 0)
+  expect_gt(nrow(d), 0L)
+  share <- 100 * d$n_students / d$total_enrollment
+  expect_lt(max(abs(d$pct_of_enrollment - share)), 1e-12)
 })
 
 test_that("EL counts never exceed total enrollment", {
@@ -196,13 +191,17 @@ test_that("EL counts never exceed total enrollment", {
 # ------------------------------------------------------------------------------
 
 test_that("2021 publishes a real statewide count but percent-only districts", {
-  skip_if_no_live_tests()
-  skip_if_not(have_2021, "NJ DOE enrollment source unavailable")
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  withr::local_envvar(NJSCHOOLDATA_OFFLINE = "true")
+  ell_2021 <- fetch_ell(2021)
   st <- ell_2021 %>% dplyr::filter(is_state)
-  expect_false(is.na(st$n_students))            # state count is real
-  expect_equal(st$n_students, 95059, tolerance = 0.5)
+  expect_equal(nrow(st), 1L)
+  expect_false(st$suppressed)
+  expect_equal(st$n_students, 95059, tolerance = 0) # enrollment_2021.xlsx, State K21
   # district counts are not published for 2021 -> NA, but the share is
   dist <- ell_2021 %>% dplyr::filter(is_district)
+  expect_gt(nrow(dist), 0L)
   expect_true(all(is.na(dist$n_students)))
   expect_true(all(!is.na(dist$pct_of_enrollment)))
 })
@@ -212,25 +211,16 @@ test_that("2021 publishes a real statewide count but percent-only districts", {
 # Pinned real values (trace to published NJ DOE enrollment files)
 # ------------------------------------------------------------------------------
 
-test_that("pinned statewide EL counts match the published files", {
-  skip_if_no_live_tests()
-  skip_if_not(have_2015 && have_2025, "NJ DOE enrollment source unavailable")
-  # 2014-15 file: statewide LEP = 70,119 of 1,369,379 enrolled
-  st15 <- ell_2015 %>% dplyr::filter(is_state)
-  expect_equal(st15$n_students, 70119, tolerance = 0.5)
-  expect_equal(st15$total_enrollment, 1369379, tolerance = 0.5)
-  # 2024-25 file: statewide Multilingual Learners = 155,304
-  st25 <- ell_2025 %>% dplyr::filter(is_state)
-  expect_equal(st25$n_students, 155304, tolerance = 0.5)
-})
-
-test_that("pinned district value (Newark, 2024-25) matches the published file", {
-  skip_if_no_live_tests()
-  skip_if_not(have_2025, "NJ DOE enrollment source unavailable")
-  nwk <- ell_2025 %>% dplyr::filter(district_id == "3570", is_district)
-  expect_equal(nrow(nwk), 1L)
-  expect_equal(nwk$n_students, 12623, tolerance = 0.5)
-  expect_equal(nwk$total_enrollment, 43980, tolerance = 0.5)
+test_that("2015 statewide EL counts match the published total row", {
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  withr::local_envvar(NJSCHOOLDATA_OFFLINE = "true")
+  # enr.xlsx, SQL Results Z26224 (LEP) and W26224 (ROW_TOTAL).
+  st15 <- dplyr::filter(fetch_ell(2015), is_state)
+  expect_equal(nrow(st15), 1L)
+  expect_false(st15$suppressed)
+  expect_equal(st15$n_students, 70119, tolerance = 0)
+  expect_equal(st15$total_enrollment, 1369379, tolerance = 0)
 })
 
 test_that("fetch_ell_multi requires partial opt-in for unavailable years", {

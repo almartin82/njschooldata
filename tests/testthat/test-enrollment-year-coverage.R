@@ -35,6 +35,25 @@ test_that("get_available_years max year actually fetches via fetch_enr", {
 })
 
 
+test_that("1999 enrollment preserves the published half-student in the state total", {
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  withr::local_envvar(NJSCHOOLDATA_OFFLINE = "true")
+  # The pre-2010 COUNTY column must split into county_id and county_name.
+  enr <- fetch_enr(1999, tidy = TRUE)
+  expect_s3_class(enr, "data.frame")
+  expect_gt(nrow(enr), 10000)
+  expect_true(all(c("county_id", "district_id", "school_id") %in% names(enr)))
+
+  # STAT_ENR.CSV row 30004, 99-NEW JERSEY, PROG_CODE 55, ROWTOTAL.
+  state <- dplyr::filter(enr, is_state, grade_level == "TOTAL",
+                         subgroup == "total_enrollment")
+  expect_equal(nrow(state), 1L)
+  expect_equal(state$program_code, "55")
+  expect_equal(state$value_source, "published")
+  expect_equal(state$n_students, 1264259.5, tolerance = 0)
+})
+
 # -- Wide format enrollment tests (2015-2025) ----------------------------------
 # Wide format works reliably for post-NJSMART years. We test a representative
 # set of years spanning format changes (pre-2020 vs post-2020 Excel layout).
