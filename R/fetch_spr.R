@@ -128,9 +128,12 @@ clean_spr_subgroups <- function(group) {
                 " SPR database. Available sheets: ",
                 paste(available_sheets, collapse = ", ")), call. = FALSE)
   }
+  # The credential counts distinguish "*" from "Less than 10" and "n/a".
+  # Keep those labels for the typed reader and fetch_courses(with_status = TRUE).
+  missing <- if (sheet_name == "IndustryValuedCredClusters") "" else c("*", "N", "NA", "", "-")
   df <- readxl::read_excel(
     path = path, sheet = sheet_name, skip = header_skip,
-    na = c("*", "N", "NA", "", "-"), guess_max = 10000
+    na = missing, guess_max = 10000
   )
   names(df) <- clean_name_vector(names(df))
   df
@@ -265,10 +268,16 @@ fetch_spr_data <- function(sheet_name, end_year, level = "school",
     df$subgroup <- clean_spr_subgroups(df$subgroup)
   }
 
-  # Add aggregation flags.
+  # The legacy graduation code 997 identifies Philip's Academy in Paterson
+  # in the school workbooks (2017-25 SchoolDay, 2025 HeaderContact row 2465).
+  district_codes <- if (level == "school" && sheet_name == "SchoolDay") {
+    c("888", "999")
+  } else {
+    c("888", "997", "999")
+  }
   df <- assign_entity_flags(
     df,
-    district_school_ids = c("888", "997", "999"),
+    district_school_ids = district_codes,
     recognize_state_label = TRUE
   )
 

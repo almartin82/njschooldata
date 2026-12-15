@@ -7,6 +7,7 @@
   stability = "fetch_stability", sped_environment = "fetch_sped_environment",
   staff = "fetch_staff_demographics", facilities = "fetch_facilities",
   facility_gis = "fetch_facility_gis", directory = "fetch_directory",
+  industry_credentials = "fetch_industry_credentials", school_day = "fetch_school_day",
   sped_by_grade = "fetch_sped_by_grade",
   graduation_count = "fetch_grad_count",
   graduation_6yr = "fetch_6yr_grad_rate",
@@ -27,6 +28,8 @@
   assessment_njgpa = get_source_years("njgpa"),
   graduation = .nj_grad_live_years,
   absence = .nj_absence_live_years,
+  industry_credentials = get_source_years("spr"),
+  school_day = get_source_years("spr"),
   finance = .nj_finance_live_years,
   sped_share = get_valid_sped_share_years(),
   stability = 2024:2025,
@@ -106,7 +109,7 @@
     graduation = .graduation_source_descriptor(year)$url,
     graduation_count = resolve_source_url("grad_count", year),
     graduation_6yr = get_spr_6yr_grad_url(year),
-    absence = get_spr_url(year),
+    industry_credentials = , school_day = , absence = get_spr_url(year),
     essa_chronic_absence = resolve_source_url("essa_chronic_absence", year),
     finance = c(
       if (finance_tges_report_year(year) %in% get_source_years("tges", "raw"))
@@ -156,6 +159,9 @@
 #' Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,
 #' ell, graduation_count, graduation_6yr, assessment_access, state_aid
 #' and essa_chronic_absence coverage is declared.
+#' The school SPR types `school_day` and `industry_credentials` cover
+#' durations and credential counts respectively. The separate credential
+#' percentage sheet uses the 2024-25 layout.
 #' Absence excludes 2020, when chronic absenteeism was not published.
 #' Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
 #' assessment_legacy, assessment_access, assessment_dlm, assessment_apa,

@@ -156,16 +156,16 @@ The remaining uncovered sheets below are Tier 3 (lower priority) plus a few NEW 
 
 | Sheet name | DB | What it holds | Status | Proposed fetcher |
 |---|---|---|---|---|
-| AP_IB_Dual_Participation | both | AP, IB, and dual-enrollment participation rates | break (2025) | *(fix in progress — malformed at school level)* |
-| AP_IB_Dual_PartStudentGroup | both | AP/IB/dual participation by student group | NEW-med | `fetch_spr_ap_ib_subgroup()` |
+| AP_IB_Dual_Participation | both | AP, IB, and dual-enrollment participation rates | 2025 participation served from the group sheet | `fetch_ap_participation()` |
+| AP_IB_Dual_PartStudentGroup | both | AP/IB/dual participation by student group | 2025 | `fetch_advanced_course_access(2025, type = "participation_by_group")` |
 | ABIBCoursesOffered | both | Count of AP/IB courses offered | NEW-med | `fetch_spr_courses_offered()` |
 | CTEParticipation | both | CTE program participation (overall) | NEW-med | `fetch_spr_cte()` |
 | SLE_Participation | both | Student Learning Expectations participation | NEW-med | `fetch_spr_sle()` |
-| IndustryValuedCredentials | both | Industry-valued credentials earned (overall) | NEW-med | `fetch_spr_ivc()` |
+| IndustryValuedCredentials | both | Grades 9-12 credential percentages | Both workbooks verified for 2025 | `fetch_spr_data("IndustryValuedCredentials", 2025, "school")` |
 
-**Note on AP_IB_Dual_Participation:** `fetch_ap_participation()` intentionally stops (errors) for end_year 2025 because the school-level sheet is malformed in the 2024-25 database (pre-2025 works). This remains open — the malformation is at the source. Once NJ DOE reissues a clean sheet (or a row-level workaround is written), this moves to "covered."
+**AP/IB.** For 2025, `fetch_ap_participation()` uses the All Students row from `AP_IB_Dual_PartStudentGroup` for coursework and dual enrollment. Exam participation and scores remain missing in this route.
 
-**Note on CTE / Industry-Valued Credentials:** Overall CTE participation and industry-valued credentials are already accessible via the standalone `fetch_cte_participation()` (reads `CTEParticipationByStudentGroup`) and `fetch_industry_credentials()` (reads `IndustryValuedCredentialsEarned` / `IndustryValuedCredClusters`). The plain `CTEParticipation` / `IndustryValuedCredentials` summary rows above are lower priority given that coverage.
+**CTE and credentials.** The 2025 school workbook has 454 credential rate rows and 454 matching `Total` rows in `IndustryValuedCredClusters`. See `?fetch_industry_credentials` for the keyed join, suppression labels and NJDOE data quality notes. Use `fetch_cte_participation()` for participation by group.
 
 ---
 

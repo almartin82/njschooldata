@@ -28,6 +28,9 @@ Registry `package` mode describes the default configuration;
 Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,
 ell, graduation_count, graduation_6yr, assessment_access, state_aid
 and essa_chronic_absence coverage is declared.
+The school SPR types `school_day` and `industry_credentials` cover
+durations and credential counts respectively. The separate credential
+percentage sheet uses the 2024-25 layout.
 Absence excludes 2020, when chronic absenteeism was not published.
 Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
 assessment_legacy, assessment_access, assessment_dlm, assessment_apa,

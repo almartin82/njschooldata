@@ -30,18 +30,58 @@ NA_character_ for that year. Its credential-count labels are harmonized;
 values and suppression tokens are preserved.
 }
 \description{
-Downloads and extracts industry-valued credentials earned by students
-from the SPR database. Organized by career cluster.
+Returns counts of students and industry-valued credentials by career
+cluster from the NJDOE School Performance Reports (SPR).
+}
+\details{
+In the 2024-25 school workbook, \code{IndustryValuedCredClusters} reports
+program enrollment, recipients and credentials as text. Keep \code{*},
+\code{Less than 10}, \code{n/a} and \code{No CTE Program Enrollment}
+distinct. Use the published \code{Total} for each school's unique recipients.
+Students may earn multiple credentials or earn them in different clusters,
+so summing cluster rows can count a student twice. Shared-time students
+appear at both their vocational and local high schools.
+
+For percentages, read \code{IndustryValuedCredentials} separately. Its
+school, district and state fields give the percentage of students in
+grades 9-12 who earned at least one credential during 2024-25, as text
+including the percent sign. Each uses the corresponding grades 9-12
+population as its denominator. Program enrollment covers a different
+population. District and state percentages repeat across school rows.
+
+For example, Atlantic County Institute of Technology (01-0120-010) reports
+1,803 students in grades 9-12 (\code{EnrollmentTrendsbyGrade}, row 74).
+The credential table reports 1,502 program enrollees, 530 recipients and
+612 credentials (row 16). Read the school's published 29.4 percent from
+the rate sheet (row 6). Dividing by program enrollment changes the measure.
+
+For one row per district or state, use \code{level = "district"} on both
+calls. In 2024-25, the 322 district rows agree with the district comparison
+percentages on all 454 school rows. Select \code{is_state} for New Jersey's
+3.0 percent rate and \code{is_state & career_cluster == "Total"} for its
+12,741 recipients and 15,473 credentials.
+
+NJDOE flags possible submission errors for Leonia High School (03-2620-050)
+and Washington Township High School (15-5500-010) in the 2024-25 school
+workbook's Data Quality Notes, rows 5 and 40. Values are returned as printed.
 }
 \examples{
 \dontrun{
-# Get 2024 industry credentials
-creds <- fetch_industry_credentials(2024)
-
-# Top schools by credentials earned
-creds \%>\%
-  group_by(school_name) \%>\%
-  summarize(total_credentials = sum(credentials_earned, na.rm = TRUE)) \%>\%
-  dplyr::arrange(desc(total_credentials))
+rates <- fetch_spr_data("IndustryValuedCredentials", 2025, "school")
+clusters <- fetch_industry_credentials(2025, "school")
+totals <- subset(clusters, career_cluster == "Total")
+key <- c("end_year", "county_id", "district_id", "school_id")
+counts <- c("students_enrolled", "earned_one_credential", "credentials_earned")
+stopifnot(!anyDuplicated(rates[key]), !anyDuplicated(totals[key]),
+          dplyr::setequal(rates[key], totals[key]))
+schools <- merge(rates, totals[c(key, counts)], by = key)
+head(schools[c(key, grep("^industry_valued_", names(rates), value = TRUE), counts)])
 }
+}
+\references{
+NJDOE \href{https://www.nj.gov/education/sprreports/download/DataFiles/2024-2025/Database_SchoolLayout.xlsx}{2024-25 school layout},
+\code{IndustryValuedCredentials} cells C12:C14,
+\href{https://www.nj.gov/education/sprreports/download/DataFiles/2024-2025/Database_SchoolDetail.xlsx}{school data},
+\href{https://www.nj.gov/education/sprreports/download/DataFiles/2024-2025/Database_DistrictStateDetail.xlsx}{district and state data}, and
+\href{https://www.nj.gov/education/spr/resources/doc/SPR_ReferenceGuide.pdf#page=28}{SPR Reference Guide}, page 28.
 }

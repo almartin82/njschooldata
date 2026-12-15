@@ -1,3 +1,13 @@
+# njschooldata 0.11.7
+
+* Preserve suppressed cluster counts marked `*` in the 2024-25 SPR credential
+  sheet. See `?fetch_industry_credentials` for the school-level join of rates to
+  published totals and NJDOE's two school-specific cautions.
+* Recognize school code 997 as a school in the SPR SchoolDay sheets,
+  retaining Philip's Academy in Paterson when filtering on `is_school`.
+* List `industry_credentials` counts and `school_day` durations in
+  `get_available_years()` for 2017-2025.
+
 # njschooldata 0.11.6
 
 * Preserve printed split district totals and add flagged whole-district sums

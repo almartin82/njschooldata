@@ -106,13 +106,17 @@ test_that("fetch_ap_participation works across multiple years", {
 test_that("fetch_ap_participation returns the supported 2025 participation fields", {
   df <- fetch_ap_participation(2025)
   row <- df[
-    df$district_id == "0110" &
+    df$county_id == "01" & df$district_id == "0110" &
       df$school_id == "010",
   ]
 
   expect_equal(nrow(row), 1)
-  expect_equal(row$apib_coursework_school, 17.7, tolerance = 0.1)
-  expect_equal(row$dual_enrollment_school, 30.6, tolerance = 0.1)
+  # AP_IB_Dual_PartStudentGroup I73, K73, L73, N73. The participation
+  # schema returns percentages as character across all years.
+  expect_identical(row$apib_coursework_school, "17.7")
+  expect_identical(row$apib_coursework_state, "37.5")
+  expect_identical(row$dual_enrollment_school, "30.6")
+  expect_identical(row$dual_enrollment_state, "30")
   expect_true(is.na(row$apib_exam_school))
   expect_true(is.na(row$ap3_ib4_school))
 })

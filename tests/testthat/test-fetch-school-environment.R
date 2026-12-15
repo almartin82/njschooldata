@@ -93,6 +93,25 @@ test_that("parse_device_ratio handles published formats", {
 # fetch_school_day(): structure + per-year raw fidelity
 # ==============================================================================
 
+test_that("2025 SchoolDay preserves the school grain and reported durations", {
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  withr::local_envvar(NJSCHOOLDATA_OFFLINE = "true")
+  day <- fetch_school_day(2025)
+  # Database_SchoolDetail.xlsx, SchoolDay rows 5, 7 and 2465.
+  # HeaderContact row 2465 identifies school 997 as Philip's Academy.
+  cds <- paste(day$county_id, day$district_id, day$school_id, sep = "-")
+  expect_equal(nrow(day), 2505L)
+  expect_false(anyDuplicated(cds) > 0L)
+  rows <- match(c("01-0010-050", "01-0110-010", "80-6106-997"), cds)
+  expect_true(all(day$is_school[rows] & !day$is_district[rows]))
+  expect_equal(day$length_of_day_minutes[rows], c(400, 385, 450))
+  expect_equal(day$instruction_full_time_minutes[rows], c(333, 365, 360))
+  expect_identical(day$instruction_shared_time[rows[1:2]],
+                   c("n/a - applies only to high schools", "Not reported"))
+  expect_true(all(is.na(day$instruction_shared_time_minutes[rows])))
+})
+
 test_that("fetch_school_day returns expected structure", {
   local_big_download_timeout()
   df <- fetch_school_day(2024)
@@ -115,6 +134,9 @@ test_that("fetch_school_day matches verified source cells every year 2017-2025",
   expected_ift <- function(yr) if (yr >= 2024) 365 else 340
   for (yr in 2017:2025) {
     df <- fetch_school_day(yr)
+    academy <- df[df$county_id == "80" & df$district_id == "6106" &
+                    df$school_id == "997", ]
+    expect_identical(academy$is_school, TRUE, info = paste("year", yr))
     row <- df[df$district_id == "0110" & df$school_id == "010", ]
     expect_equal(nrow(row), 1, info = paste("year", yr))
     expect_match(row$length_of_day, "6 Hrs.* 25 Mins", info = paste("year", yr))
