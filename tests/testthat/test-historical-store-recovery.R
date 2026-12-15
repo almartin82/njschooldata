@@ -599,3 +599,68 @@ test_that("overlapping requests of one function are ambiguous; different functio
   expect_error(.historical_validate(ambiguous, fx$manifest, repo),
                "Ambiguous runtime selector coverage", class = "historical_error")
 })
+
+# Warm hit (2026-12-14). A blob already held and matching its manifest is read
+# by a direct per-digest check, not by listing the whole store; and the check
+# still stops on a tampered, wrong-length or symlinked blob, never falling
+# through to a download.
+warm_fixture <- function(env = parent.frame()) {
+  root <- store_root(env)
+  bytes <- charToRaw("warm hit bytes")
+  blob <- withr::local_tempfile(.local_envir = env)
+  writeBin(bytes, blob)
+  sha <- digest::digest(blob, file = TRUE, algo = "sha256")
+  repo <- "almartin82/zzschooldata"
+  contract <- list(schema_version = "source-validation-contract/v2", contract_id = "zz_sources",
+                   selectors = list(list(name = "path", required = TRUE)),
+                   runtime_requests = list(list(`function` = "zz_source", parser_version = "1",
+                     schema_version = "1", selectors = list(path = "a.txt"), workspace_bytes = 0,
+                     alternatives = list(list("zz-a")))))
+  manifest <- list(schema_version = "source-validation-artifact-manifest/v2", contract_id = "zz_sources",
+                   package_repository = repo,
+                   artifacts = list(list(artifact_id = "zz-a", sha256 = sha, byte_length = length(bytes),
+                     source_identity = "zz-source", tier = "shipped", selectors = list(path = "a.txt"),
+                     storage = list(backend = "release_asset", repository = repo, release_id = 1,
+                       asset_id = 727, tag = "sources-1", asset_name = "x.zip",
+                       download_url = paste0("https://github.com/", repo, "/releases/download/sources-1/x.zip")),
+                     runtime_dependencies = list(), lineage = list(kind = "source"))))
+  selection <- historical_select(contract, manifest, "zz_source", list(path = "a.txt"), repo)
+  file.copy(blob, file.path(root, "blobs", sha))
+  list(root = root, sha = sha, blob = file.path(root, "blobs", sha), selection = selection, bytes = bytes)
+}
+no_transport <- function(url, emit) stop("a warm or refused resolve must not download")
+
+test_that("a warm hit on a verified blob does not inventory the store", {
+  fx <- warm_fixture()
+  # A decoy blob proves the check is per-digest: it is never opened or listed.
+  decoy <- file.path(fx$root, "blobs", strrep("b", 64))
+  writeBin(as.raw(1:3), decoy)
+  home <- .store_home()
+  listed <- 0L
+  real <- get(".historical_blobs", envir = home)
+  assign(".historical_blobs", function(root) { listed <<- listed + 1L; real(root) }, envir = home)
+  withr::defer(assign(".historical_blobs", real, envir = home))
+  got <- historical_with_assets(fx$selection, function(paths, workspace) unname(paths),
+                                root = fx$root, offline = TRUE)
+  expect_identical(basename(got), fx$sha)
+  expect_identical(listed, 0L)
+})
+
+test_that("a warm hit still stops on a tampered, wrong-length or symlinked blob", {
+  fx <- warm_fixture()
+  run <- function() historical_with_assets(fx$selection, function(p, w) "ran", root = fx$root,
+                                           .transport = no_transport)
+  expect_identical(run(), "ran")
+  # Same length, different bytes: the digest must catch it.
+  writeBin(charToRaw("warm hit byteZ"), fx$blob)
+  expect_error(run(), class = "historical_integrity_error")
+  # Wrong length.
+  writeBin(charToRaw("short"), fx$blob)
+  expect_error(run(), class = "historical_integrity_error")
+  # Symlinked blob.
+  unlink(fx$blob)
+  target <- withr::local_tempfile()
+  writeBin(fx$bytes, target)
+  file.symlink(target, fx$blob)
+  expect_error(run(), class = "historical_store_error")
+})

@@ -939,7 +939,12 @@ historical_with_assets <- function(selection, parse, root = NULL, offline = FALS
     # A corrupt leased blob cannot be replaced while another parser owns it.
     protected <- unlist(lapply(.historical_leases(root), `[[`, "digests"), use.names = FALSE)
     if (any(vapply(corrupt, `[[`, "", "sha256") %in% protected)) .historical_error("integrity", "Cannot repair an asset held by an active parser")
-    .historical_room(root, digests, sum(sizes), selection$workspace_bytes)
+    # Warm hit: every blob is already held and verified (digest and length above)
+    # and no workspace is requested, so nothing is admitted. Skip the store-wide
+    # inventory that room accounting needs only to admit new bytes or evict.
+    if (length(missing) || length(corrupt) || selection$workspace_bytes > 0) {
+      .historical_room(root, digests, sum(sizes), selection$workspace_bytes)
+    }
     # Replacement reserves staging in addition to the corrupt existing blob.
     if (length(corrupt)) {
       # Once the feasible reservation is established, remove corrupt unleased bytes.
