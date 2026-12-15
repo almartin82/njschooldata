@@ -1407,6 +1407,22 @@
             "family": "report_card",
             "file_id": "spr-2024-2025_Database_DistrictStateDetail.xlsx"
           }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "report_card",
+            "file_id": "spr-2016-2017_Database_SchoolDetail.xlsx"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "report_card",
+            "file_id": "spr-2016-2017_Database_DistrictStateDetail.xlsx"
+          }
         }
       ]
     }

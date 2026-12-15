@@ -684,9 +684,13 @@ fetch_cte_participation <- function(end_year, level = "school") {
 #'     \item Aggregation flags (is_state, is_county, is_district, is_school, is_charter)
 #'   }
 #'
-#' The 2017 source omits program enrollment, so students_enrolled is
-#' NA_character_ for that year. Its credential-count labels are harmonized;
-#' values and suppression tokens are preserved.
+#' For 2017-2024, \code{IndustryValuedCredentialsEarned} retains printed
+#' \code{*} markers in both workbooks. The 2017 sheet omits program enrollment,
+#' so \code{students_enrolled} is \code{NA_character_}. It reports distinct
+#' students and total credentials on separate rows. The school workbook can
+#' print \code{N} in the other count column where the district workbook
+#' leaves a blank. Both this function and \code{fetch_spr_data()} preserve
+#' the printed codes and return \code{NA} for blank cells.
 #'
 #' @export
 #'

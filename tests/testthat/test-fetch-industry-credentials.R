@@ -1,3 +1,32 @@
+test_that("2017 SPR keeps printed credential codes distinct from blank counts", {
+  local_nj_offline_transport()
+  withr::local_options(njschooldata.release_sources = TRUE)
+  withr::local_envvar(NJSCHOOLDATA_OFFLINE = "true")
+  for (level in c("school", "district")) {
+    raw <- fetch_spr_data("IndustryValuedCredentialsEarned", 2017, level)
+    typed <- fetch_industry_credentials(2017, level)
+    expect_true(all(is.na(typed$students_enrolled)))
+    expect_identical(typed$earned_one_credential, raw$students_with_at_least_one_credential_earned)
+    expect_identical(typed$credentials_earned, raw$industry_credentials_earned)
+
+    # 2016-17 school E5:F6 and district D5:E6. The two totals occupy
+    # separate rows. NJDOE prints N in the school file and leaves blanks
+    # in the district file. Both workbooks mask Manufacturing on row 8.
+    other <- if (level == "school") "N" else NA_character_
+    atlantic <- typed[typed$county_id == "01" & typed$district_id == "0120", ]
+    people <- atlantic[atlantic$career_cluster == "Total non-duplicated number of students**", ]
+    awards <- atlantic[atlantic$career_cluster == "Total number of credentials earned in all clusters", ]
+    expect_identical(people$earned_one_credential, "310")
+    expect_identical(people$credentials_earned, other)
+    expect_identical(awards$earned_one_credential, other)
+    expect_identical(awards$credentials_earned, "310")
+    masked <- typed[typed$county_id == "01" & typed$district_id == "1310" &
+                      typed$career_cluster == "Manufacturing", ]
+    expect_identical(masked$earned_one_credential, "*")
+    expect_identical(masked$credentials_earned, "*")
+  }
+})
+
 test_that("2025 SPR school credential rates match published Total keys and counts", {
   local_nj_offline_transport()
   withr::local_options(njschooldata.release_sources = TRUE)

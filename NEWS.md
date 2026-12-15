@@ -1,3 +1,9 @@
+# njschooldata 0.11.8
+
+* Keep printed `*` and `N` codes in 2017-2024 credential counts returned
+  by `fetch_spr_data()` and `fetch_industry_credentials()`. Blank cells
+  remain missing, including the unused cells on 2017 district total rows.
+
 # njschooldata 0.11.7
 
 * Preserve suppressed cluster counts marked `*` in the 2024-25 SPR credential

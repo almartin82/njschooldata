@@ -128,9 +128,11 @@ clean_spr_subgroups <- function(group) {
                 " SPR database. Available sheets: ",
                 paste(available_sheets, collapse = ", ")), call. = FALSE)
   }
-  # The credential counts distinguish "*" from "Less than 10" and "n/a".
-  # Keep those labels for the typed reader and fetch_courses(with_status = TRUE).
-  missing <- if (sheet_name == "IndustryValuedCredClusters") "" else c("*", "N", "NA", "", "-")
+  # Both credential count sheets distinguish printed codes from blanks.
+  # For instance, 2017 school totals have "N" where district totals are blank.
+  credential_counts <- sheet_name %in% c("IndustryValuedCredentialsEarned",
+                                         "IndustryValuedCredClusters")
+  missing <- if (credential_counts) "" else c("*", "N", "NA", "", "-")
   df <- readxl::read_excel(
     path = path, sheet = sheet_name, skip = header_skip,
     na = missing, guess_max = 10000
