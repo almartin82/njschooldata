@@ -635,6 +635,42 @@ test_that("the ambiguity scan gives the all-pairs verdict on random multi-key re
   expect_lt(ambiguous, 55L)
 })
 
+# Replace one store-internal function for the calling test, in a namespace
+# (installed package, locked bindings) or in the sourced canonical env.
+mock_store_internal <- function(name, fn, env = parent.frame()) {
+  home <- .store_home()
+  if (isNamespace(home)) {
+    do.call(testthat::local_mocked_bindings, c(setNames(list(fn), name),
+            list(.package = getNamespaceName(home), .env = env)))
+  } else {
+    original <- get(name, envir = home, inherits = FALSE)
+    assign(name, fn, envir = home)
+    withr::defer(assign(name, original, envir = home), envir = env)
+  }
+}
+
+test_that("a projected contract over one manifest reuses the manifest proof, never a changed or bad manifest", {
+  fx <- validation_fixture()
+  fx$manifest$artifacts[[1L]]$source_identity <- paste0("zz-memo-", basename(tempfile()))  # never proved before
+  repo <- "almartin82/zzschooldata"
+  calls <- 0L
+  real <- get(".historical_validate_manifest_impl", envir = .store_home())
+  mock_store_internal(".historical_validate_manifest_impl", function(...) { calls <<- calls + 1L; real(...) })
+  expect_true(.historical_validate(fx$contract, fx$manifest, repo))
+  projected <- fx$contract
+  projected$runtime_requests[[1L]]$workspace_bytes <- 20
+  expect_true(.historical_validate(projected, fx$manifest, repo))
+  expect_identical(calls, 1L)
+  # A changed manifest is proved again, and a bad one fails every time.
+  bad <- fx$manifest
+  bad$artifacts[[1L]]$sha256 <- "not-a-digest"
+  expect_error(.historical_validate(fx$contract, bad, repo), class = "historical_error")
+  expect_error(.historical_validate(fx$contract, bad, repo), class = "historical_error")
+  expect_identical(calls, 3L)
+  # The same manifest under another repository is not covered by the proof.
+  expect_error(.historical_validate(fx$contract, fx$manifest, "almartin82/yyschooldata"), class = "historical_error")
+})
+
 # Warm hit (2026-12-14). A blob already held and matching its manifest is read
 # by a direct per-digest check, not by listing the whole store; and the check
 # still stops on a tampered, wrong-length or symlinked blob, never falling
@@ -670,11 +706,9 @@ test_that("a warm hit on a verified blob does not inventory the store", {
   # A decoy blob proves the check is per-digest: it is never opened or listed.
   decoy <- file.path(fx$root, "blobs", strrep("b", 64))
   writeBin(as.raw(1:3), decoy)
-  home <- .store_home()
   listed <- 0L
-  real <- get(".historical_blobs", envir = home)
-  assign(".historical_blobs", function(root) { listed <<- listed + 1L; real(root) }, envir = home)
-  withr::defer(assign(".historical_blobs", real, envir = home))
+  real <- get(".historical_blobs", envir = .store_home())
+  mock_store_internal(".historical_blobs", function(root) { listed <<- listed + 1L; real(root) })
   got <- historical_with_assets(fx$selection, function(paths, workspace) unname(paths),
                                 root = fx$root, offline = TRUE)
   expect_identical(basename(got), fx$sha)
