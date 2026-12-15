@@ -358,5 +358,5 @@ process_enr <- function(df) {
     # Remove stray "End of worksheet" rows from State sheet
     dplyr::filter(is.na(grade_level) | grade_level != "End of worksheet")
 
-  return(final)
+  .enr_district_cases(final)
 }

@@ -35,6 +35,8 @@ tidy_enr <- function(df) {
   # invariant cols
   invariants <- c(
     "end_year", "cds_code", "source_file",
+    "source_district_id", "printed_school_name", "is_state_operated",
+    "is_rollup", "is_district_part", "is_publisher_duplicate", "district_total_note",
     "county_id", "county_name",
     "district_id", "district_name",
     "school_id", "school_name",
@@ -209,7 +211,11 @@ tidy_enr <- function(df) {
     result$.keep_unobserved <- rep(FALSE, nrow(result))
   }
   result %>%
-    dplyr::filter(!is.na(n_students) | !is.na(pct) | !is.na(published_pct) | .keep_unobserved) %>%
+    dplyr::mutate(value_source = if ("is_rollup" %in% names(result)) {
+      dplyr::if_else(is_rollup, "derived_sum", value_source)
+    } else value_source) %>%
+    dplyr::filter(!is.na(n_students) | !is.na(pct) | !is.na(published_pct) | .keep_unobserved |
+                    (if ("is_rollup" %in% names(result)) is_rollup else FALSE)) %>%
     dplyr::select(-.keep_unobserved)
 }
 
@@ -230,7 +236,8 @@ id_enr_aggs <- function(df) {
     recognize_state_label = FALSE
   ) %>%
     dplyr::mutate(
-      is_district = school_id == "999" & !is_state,
+      is_district = school_id == "999" & !is_state &
+        !(if ("is_publisher_duplicate" %in% names(df)) df$is_publisher_duplicate else FALSE),
       is_school = !school_id == "999" & !is_state,
       is_subprogram = !program_code == "55"
     ) %>%
@@ -262,7 +269,9 @@ enr_grade_aggs <- function(df) {
       county_id, county_name,
       district_id, district_name,
       school_id, school_name,
-      dplyr::across(dplyr::any_of(c("nces_dist", "nces_sch", "source_file"))),
+      dplyr::across(dplyr::any_of(c("nces_dist", "nces_sch", "source_file",
+        "source_district_id", "printed_school_name", "is_state_operated",
+        "is_rollup", "is_district_part", "is_publisher_duplicate", "district_total_note"))),
       subgroup,
       is_state, is_county, is_district,
       is_charter_sector, is_allpublic, is_school, is_subprogram
@@ -285,7 +294,9 @@ enr_grade_aggs <- function(df) {
       county_id, county_name,
       district_id, district_name,
       school_id, school_name,
-      dplyr::any_of(c("nces_dist", "nces_sch", "source_file")),
+      dplyr::any_of(c("nces_dist", "nces_sch", "source_file",
+        "source_district_id", "printed_school_name", "is_state_operated",
+        "is_rollup", "is_district_part", "is_publisher_duplicate", "district_total_note")),
       program_code, program_name, grade_level,
       subgroup,
       n_students,

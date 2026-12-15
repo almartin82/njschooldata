@@ -1,3 +1,15 @@
+# njschooldata 0.11.6
+
+* Preserve printed split district totals and add flagged whole-district sums
+  for Manalapan-Englishtown (2008-2010) and Scotch Plains-Fanwood (2010).
+  Exclude `is_district_part` rows for whole-district analysis. Missing parts
+  stay missing. Repair the split SCHOOL ONE name while retaining its printed
+  name. Flag the publisher's repeated Katzenbach district rows (2019), serving
+  the Mercer copy once at district grain. Give the county-50 Rutgers-Douglass
+  entity (2000) county-qualified identity `50-3530`, preserving native codes.
+  Exact cases and source notes ship in `extdata/enrollment-district-cases.*`.
+  Processed enrollment caches are session-only; restart R to apply this repair.
+
 # njschooldata 0.11.5
 
 * Assessment 2022-2025 is now served from held workbooks. The request grid

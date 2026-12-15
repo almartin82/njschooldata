@@ -553,6 +553,15 @@ get_raw_enr <- function(end_year) {
 #' a category it did not collect that year, so those counts and rates are `NA`
 #' with value source `"not_reported"`.
 #' Tidy `pct` remains the count divided by the row total.
+#' Known printed district parts are retained with `is_district_part = TRUE`;
+#' added whole-district sums have `is_rollup = TRUE` (tidy value source
+#' `"derived_sum"`). Exclude parts when selecting whole districts. The repeated
+#' 2019 Katzenbach Agency rows carry `is_publisher_duplicate = TRUE` and are
+#' excluded from `is_district`. `district_total_note` explains each case.
+#' The 2000 county-50 state entity uses county-qualified district identity
+#' `"50-3530"`; `source_district_id` retains its printed district code.
+#' `printed_school_name` preserves the school name before the 2010 School One
+#' field-boundary repair. See `extdata/enrollment-district-cases.md`.
 #' @export
 #' @examples
 #' \dontrun{

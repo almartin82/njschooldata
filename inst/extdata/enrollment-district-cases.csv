@@ -1,0 +1,11 @@
+end_year,district_id,district_name,county_id,action,role,reason
+2000,3530,STATE DEPT OPERATED SCH,50,state_entity,,State-operated Rutgers-Douglass is separate from New Brunswick in county 23
+2008,2920,MANALAPAN-ENGLISHTOWN REG,25,split,base,Printed REG and DAW district totals are separate parts
+2008,2920,MANALAPAN-ENGLISHTOWN DAW,25,split,part,Printed REG and DAW district totals are separate parts
+2009,2920,MANALAPAN-ENGLISHTOWN REG,25,split,base,Printed REG and DAW district totals are separate parts
+2009,2920,MANALAPAN-ENGLISHTOWN DAW,25,split,part,Printed REG and DAW district totals are separate parts
+2010,2920,MANALAPAN-ENGLISHTOWN REG,25,split,base,Printed REG and DAW district totals are separate parts
+2010,2920,MANALAPAN-ENGLISHTOWN DAW,25,split,part,Printed REG and DAW district totals are separate parts
+2010,4670,SCOTCH PLAINS-FANWOOD REG,39,split,base,Printed REG and SCH district totals are separate parts
+2010,4670,SCOTCH PLAINS-FANWOOD SCH,39,split,part,Printed REG and SCH district totals are separate parts
+2019,1431,Katzenbach,21,duplicate,,Publisher repeats identical district counts under Agency and Mercer
