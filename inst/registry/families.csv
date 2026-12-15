@@ -1,8 +1,14 @@
 pattern,family,taxonomy_category
+^cast_2026_evidence$,cast_2026_evidence,Assessments
+^star$,assessment,Assessments
+^cst_report_assessment$,cst_report_assessment,Assessments
+^capa_report_assessment$,capa_report_assessment,Assessments
+^sts_report_assessment$,sts_report_assessment,Assessments
+^(iam|istep10|eca)$,assessment,Assessments
 ^graduation_cohorts$,graduation_cohorts,Graduation Rates
 ^enrollment_fte$,funding_fte,Funded Enrollment (FTE)
 ^(enr_.*|demographics|enrollment|enrollment_.*|.*_enrollment.*|fall_enrollment_report|membership|population.*|populations|program_shares|all[-_]students|gender|race|race[-_].*|grade|meal|meal_.*|frl|economically-disadvantaged|high_needs|enrollment-source|ny-source-foundation)$,enrollment,Enrollment & Demographics
-^(assessment|assessment[-_].*|.*_assessment|staar|staar_(eoc|tapr_raw)|nyseslat|elpac|nysaa|iread3|district_disaggregated|keystone|pssa|kprep|hs_assessment|proficiency_levels|telpas_assessment|act|sat|ap-ib|ap_ib|early_literacy|kindergarten_screen|wakids|district_achievement|src)$,assessment,Assessments
+^(assessment|assessment[-_].*|.*_assessment|staar|staar_(eoc|tapr_raw)|nyseslat|elpac|nysaa|regents|iread3|district_disaggregated|keystone|pssa|kprep|hs_assessment|proficiency_levels|telpas_assessment|act|sat|ap-ib|ap_ib|early_literacy|kindergarten_screen|wakids|district_achievement|src)$,assessment,Assessments
 ^(growth.*|staar_growth|value_added|learning_gains|gap_closing.*)$,growth,Assessments
 ^(graduation|graduation_.*|nongraduate|suny-destinations|postsecondary|college_destination|college_destination_bulk|postsecondary_readiness|readiness|ninth_grade_on_track|cte-pathways|courses)$,graduation,Graduation Rates
 ^(directory|directory_.*|closures|catalog|district_profile)$,directory,School/District Directory

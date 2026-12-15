@@ -707,8 +707,8 @@ test_that("a warm hit on a verified blob does not inventory the store", {
   decoy <- file.path(fx$root, "blobs", strrep("b", 64))
   writeBin(as.raw(1:3), decoy)
   listed <- 0L
-  real <- get(".historical_blobs", envir = .store_home())
-  mock_store_internal(".historical_blobs", function(root) { listed <<- listed + 1L; real(root) })
+  real <- get(".historical_blob_inventory", envir = .store_home())
+  mock_store_internal(".historical_blob_inventory", function(root) { listed <<- listed + 1L; real(root) })
   got <- historical_with_assets(fx$selection, function(paths, workspace) unname(paths),
                                 root = fx$root, offline = TRUE)
   expect_identical(basename(got), fx$sha)
@@ -732,4 +732,37 @@ test_that("a warm hit still stops on a tampered, wrong-length or symlinked blob"
   writeBin(fx$bytes, target)
   file.symlink(target, fx$blob)
   expect_error(run(), class = "historical_store_error")
+})
+
+test_that("a repeated resolve hashes a held blob once, and again after it changes", {
+  fx <- warm_fixture()
+  hashed <- 0L
+  real <- digest::digest
+  testthat::local_mocked_bindings(digest = function(...) { hashed <<- hashed + 1L; real(...) }, .package = "digest")
+  run <- function() historical_with_assets(fx$selection, function(p, w) "ran", root = fx$root,
+                                           .transport = no_transport)
+  expect_identical(run(), "ran")
+  first <- hashed
+  expect_gte(first, 1L)
+  expect_identical(run(), "ran")
+  expect_identical(run(), "ran")
+  expect_identical(hashed, first)
+  # Rewriting the same bytes changes the file's ctime: it is hashed again.
+  writeBin(fx$bytes, fx$blob)
+  expect_identical(run(), "ran")
+  expect_gt(hashed, first)
+})
+
+test_that("the remembered blob listing sees blobs added or made unsafe after it", {
+  root <- store_root()
+  writeBin(as.raw(1:10), file.path(root, "blobs", strrep("a", 64)))
+  expect_identical(.historical_used(root, list()), 10)
+  writeBin(as.raw(1:5), file.path(root, "blobs", strrep("c", 64)))
+  expect_identical(.historical_used(root, list()), 15)
+  unlink(file.path(root, "blobs", strrep("a", 64)))
+  expect_identical(.historical_used(root, list()), 5)
+  target <- withr::local_tempfile()
+  writeBin(as.raw(1:3), target)
+  file.symlink(target, file.path(root, "blobs", strrep("d", 64)))
+  expect_error(.historical_used(root, list()), class = "historical_store_error")
 })

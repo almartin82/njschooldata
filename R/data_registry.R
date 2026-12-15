@@ -168,6 +168,11 @@
   ns <- topenv(environment(.registry_coverage))
   fn <- ls(ns, all.names = TRUE, pattern = "_available_years_coverage$")
   cov <- as.data.frame(get(fn[[1]], ns)())[, c("type", "end_year", "mode", "fetcher")]
+  # A default-selector catalogue cannot describe every served publication.
+  # Packages may declare additional, actually implemented selector coverage
+  # for the registry without claiming it works under default arguments.
+  extra <- ls(ns, all.names = TRUE, pattern = "_registry_selector_coverage$")
+  for (name in extra) cov <- unique(rbind(cov, get(name, ns)()))
   cov$family <- vapply(cov$type, .registry_family_of, "", crosswalk = crosswalk, USE.NAMES = FALSE)
   cov$family[is.na(cov$family)] <- "other"
   cov
@@ -176,11 +181,14 @@
 .registry_attach_sources <- function(artifacts, sources) {
   artifacts$source_id <- NA_character_
   if (is.null(sources) || !nrow(artifacts)) return(artifacts)
+  # First matching source wins, in file order. Each pattern is tried only on its
+  # own family's artifacts that no earlier source has claimed.
   for (i in seq_len(nrow(sources))) {
     if (is.na(sources$match[[i]])) next
-    hit <- artifacts$family == sources$family[[i]] &
-      grepl(sources$match[[i]], artifacts$match_text, perl = TRUE)
-    artifacts$source_id[hit & is.na(artifacts$source_id)] <- sources$source_id[[i]]
+    open <- which(artifacts$family == sources$family[[i]] & is.na(artifacts$source_id))
+    if (!length(open)) next
+    hit <- open[grepl(sources$match[[i]], artifacts$match_text[open], perl = TRUE)]
+    artifacts$source_id[hit] <- sources$source_id[[i]]
   }
   artifacts
 }

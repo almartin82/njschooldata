@@ -50,15 +50,25 @@
   for (id in unlist(roots, use.names = FALSE)) visit(id)
   sort(unique(done))
 }
-.historical_validate_impl <- function(contract, manifest, package_repository) {
+# The manifest half of validation depends on the manifest and the owning
+# repository only, never on the contract, and costs O(artifacts) closures.
+# Packages that project the contract per request (a different contract every
+# call over one cached manifest) would otherwise re-prove the same manifest each
+# time. A pass is remembered by exact equality (identical(), which is a pointer
+# check for the same cached object); failures are never remembered.
+.historical_manifest_memo <- new.env(parent = emptyenv())
+.historical_validate_manifest <- function(manifest, package_repository) {
+  for (entry in .historical_manifest_memo$entries) {
+    if (identical(entry$package_repository, package_repository) && identical(entry$manifest, manifest)) return(entry$ids)
+  }
+  ids <- .historical_validate_manifest_impl(manifest, package_repository)
+  entries <- c(list(list(manifest = manifest, package_repository = package_repository, ids = ids)),
+               .historical_manifest_memo$entries)
+  .historical_manifest_memo$entries <- entries[seq_len(min(length(entries), 8L))]
+  ids
+}
+.historical_validate_manifest_impl <- function(manifest, package_repository) {
   fail <- function(message) .historical_error("metadata", message)
-  if (!is.list(contract) || !is.list(manifest)) fail("Contract and manifest must be objects")
-  if (!identical(contract$schema_version, "source-validation-contract/v2") ||
-      !identical(manifest$schema_version, "source-validation-artifact-manifest/v2") ||
-      !.historical_text(contract$contract_id) || !identical(contract$contract_id, manifest$contract_id)) fail("Expected matching v2 contract and manifest")
-  if (!.historical_text(package_repository) || !grepl("^[A-Za-z0-9_.-]+/[a-z]{2}schooldata$", package_repository) ||
-      !identical(package_repository, manifest$package_repository)) fail("Manifest differs from owning package repository")
-  if (!is.list(manifest$artifacts)) fail("Manifest artifacts must be a list")
   ids <- character()
   for (a in manifest$artifacts) {
     if (!is.list(a)) fail("Artifact must be an object")
@@ -107,6 +117,18 @@
         !.historical_text(a$lineage$parent_source_identity)) fail("Absent provenance parent lacks state-source identity")
     .historical_closure(manifest, a$artifact_id)
   }
+  ids
+}
+.historical_validate_impl <- function(contract, manifest, package_repository) {
+  fail <- function(message) .historical_error("metadata", message)
+  if (!is.list(contract) || !is.list(manifest)) fail("Contract and manifest must be objects")
+  if (!identical(contract$schema_version, "source-validation-contract/v2") ||
+      !identical(manifest$schema_version, "source-validation-artifact-manifest/v2") ||
+      !.historical_text(contract$contract_id) || !identical(contract$contract_id, manifest$contract_id)) fail("Expected matching v2 contract and manifest")
+  if (!.historical_text(package_repository) || !grepl("^[A-Za-z0-9_.-]+/[a-z]{2}schooldata$", package_repository) ||
+      !identical(package_repository, manifest$package_repository)) fail("Manifest differs from owning package repository")
+  if (!is.list(manifest$artifacts)) fail("Manifest artifacts must be a list")
+  ids <- .historical_validate_manifest(manifest, package_repository)
   if (!is.list(contract$selectors)) fail("Contract selectors must be an array")
   names <- vapply(contract$selectors, function(s) {
     if (!.historical_text(s$name) || !is.logical(s$required) || length(s$required) != 1L || is.na(s$required)) fail("Invalid selector declaration")
@@ -171,19 +193,17 @@
 # Failures are never remembered.
 .historical_validated <- new.env(parent = emptyenv())
 .historical_validate <- function(contract, manifest, package_repository) {
-  key <- tryCatch(digest::digest(list(contract, manifest, package_repository), algo = "sha256"),
-                  error = function(e) NULL)
-  if (!is.null(key) && isTRUE(.historical_validated[[key]])) return(invisible(TRUE))
+  for (entry in .historical_validated$entries) {
+    if (identical(entry$package_repository, package_repository) && identical(entry$manifest, manifest) &&
+        identical(entry$contract, contract)) return(invisible(TRUE))
+  }
   tryCatch(.historical_validate_impl(contract, manifest, package_repository), error = function(e) {
     if (inherits(e, "historical_error")) stop(e)
     .historical_error("metadata", paste("Malformed historical descriptor:", conditionMessage(e)))
   })
-  if (!is.null(key)) {
-    if (length(ls(.historical_validated, all.names = TRUE)) >= 64L) {
-      rm(list = ls(.historical_validated, all.names = TRUE), envir = .historical_validated)
-    }
-    assign(key, TRUE, envir = .historical_validated)
-  }
+  entries <- c(list(list(contract = contract, manifest = manifest, package_repository = package_repository)),
+               .historical_validated$entries)
+  .historical_validated$entries <- entries[seq_len(min(length(entries), 8L))]
   invisible(TRUE)
 }
 
@@ -444,11 +464,26 @@ historical_identity <- function(selection) {
   if (!.historical_number(value, 1)) .historical_error("capacity", "Historical capacity must be a positive byte count")
   value
 }
-.historical_blobs <- function(root) {
-  files <- list.files(file.path(root, "blobs"), pattern = "^[0-9a-f]{64}$", full.names = TRUE)
-  if (any(vapply(files, .historical_symlink, logical(1))) || any(dir.exists(files))) .historical_error("store", "Unsafe digest-addressed blob")
-  files
+# One listing of the blobs folder: path, size and mtime per blob, checked once
+# for symlinks and folders. Remembered until the folder's own mtime changes,
+# which every add, remove or rename inside it does; the stamp is read before
+# the listing, so a change during the listing only forces a fresh one.
+.historical_blob_memo <- new.env(parent = emptyenv())
+.historical_blob_inventory <- function(root) {
+  dir <- file.path(root, "blobs")
+  stamp <- file.info(dir, extra_cols = FALSE)$mtime
+  memo <- .historical_blob_memo$entry
+  if (!is.null(memo) && identical(memo$dir, dir) && !is.na(stamp) && identical(memo$stamp, stamp)) return(memo$inventory)
+  files <- list.files(dir, pattern = "^[0-9a-f]{64}$", full.names = TRUE)
+  info <- file.info(files, extra_cols = FALSE)
+  links <- Sys.readlink(files)
+  if (any(!is.na(links) & nzchar(links)) || any(info$isdir %in% TRUE)) .historical_error("store", "Unsafe digest-addressed blob")
+  inventory <- data.frame(path = files, digest = basename(files), size = info$size, mtime = info$mtime,
+                          stringsAsFactors = FALSE)
+  if (!is.na(stamp)) .historical_blob_memo$entry <- list(dir = dir, stamp = stamp, inventory = inventory)
+  inventory
 }
+.historical_blobs <- function(root) .historical_blob_inventory(root)$path
 .historical_leases <- function(root, strict = TRUE) {
   files <- list.files(file.path(root, "leases"), pattern = "^lease-.*[.]rds$", full.names = TRUE)
   records <- lapply(files, function(f) {
@@ -476,13 +511,13 @@ historical_identity <- function(selection) {
   Filter(Negate(is.null), records)
 }
 .historical_used <- function(root, leases = .historical_leases(root), present_digests = character()) {
-  blobs <- .historical_blobs(root)
+  blobs <- .historical_blob_inventory(root)
   reserved <- unlist(lapply(leases, `[[`, "source_bytes"))
   reserved <- reserved[!duplicated(names(reserved)) &
-                       !names(reserved) %in% c(basename(blobs), present_digests,
+                       !names(reserved) %in% c(blobs$digest, present_digests,
                          unlist(lapply(leases, `[[`, "external_digests"), use.names = FALSE))]
   external <- sum(vapply(leases, function(x) if (is.null(x$external_bytes)) 0 else x$external_bytes, 0))
-  sum(file.info(blobs)$size, na.rm = TRUE) + sum(reserved) + external + sum(vapply(leases, `[[`, 0, "workspace_bytes"))
+  sum(blobs$size, na.rm = TRUE) + sum(reserved) + external + sum(vapply(leases, `[[`, 0, "workspace_bytes"))
 }
 .historical_room <- function(root, digests = character(), required_bytes = 0, workspace_bytes = 0,
                              capacity = .historical_capacity(root)) {
@@ -490,14 +525,18 @@ historical_identity <- function(selection) {
   .historical_reclaim_dead_leases(root)
   leases <- .historical_leases(root)
   protected <- unique(c(digests, unlist(lapply(leases, `[[`, "digests"), use.names = FALSE)))
-  blobs <- .historical_blobs(root)
-  missing <- required_bytes - sum(file.info(blobs[basename(blobs) %in% digests])$size)
+  blobs <- .historical_blob_inventory(root)
+  missing <- required_bytes - sum(blobs$size[blobs$digest %in% digests])
   used <- .historical_used(root, leases) + missing + workspace_bytes
-  candidates <- blobs[!basename(blobs) %in% protected]
+  candidates <- blobs[!blobs$digest %in% protected, , drop = FALSE]
   # Decide feasibility before deleting anything, including on failed reservations.
-  if (used - sum(file.info(candidates)$size) > capacity) .historical_error("capacity", "Active historical readers prevent this reservation", required_bytes = used - sum(file.info(candidates)$size), capacity_bytes = capacity)
-  if (length(candidates)) candidates <- candidates[order(file.info(candidates)$mtime, basename(candidates))]
-  for (path in candidates) {
+  if (used - sum(candidates$size) > capacity) .historical_error("capacity", "Active historical readers prevent this reservation", required_bytes = used - sum(candidates$size), capacity_bytes = capacity)
+  if (used <= capacity) return(invisible(used))
+  # Eviction is rare: re-read sizes and ages from disk rather than the remembered listing.
+  paths <- candidates$path
+  info <- file.info(paths, extra_cols = FALSE)
+  paths <- paths[order(info$mtime, basename(paths))]
+  for (path in paths) {
     if (used <= capacity) break
     size <- file.info(path)$size
     if (unlink(path) != 0L) .historical_error("store", "Cannot evict historical blob")
@@ -584,14 +623,23 @@ historical_cache_recover <- function(root = NULL) {
   leases <- .historical_lock(root, function() .historical_reclaim_dead_leases(root))
   invisible(list(lock_removed = removed, leases_reclaimed = leases))
 }
+# A pass is remembered for this process under the file's path, size, mtime and
+# ctime. Any write, rename or touch of the file changes its ctime, so a changed
+# file is hashed again; a failure is never remembered.
+.historical_verify_memo <- new.env(parent = emptyenv())
 .historical_verify <- function(path, asset) {
   if (!file.exists(path)) return(FALSE)
   if (.historical_symlink(path) || dir.exists(path)) .historical_error("store", "Unsafe historical blob")
-  if (!isTRUE(file.info(path)$size == asset$byte_length) ||
+  info <- file.info(path, extra_cols = FALSE)
+  key <- paste(path, asset$sha256, sep = "\r")
+  stamp <- list(size = info$size, mtime = info$mtime, ctime = info$ctime)
+  if (isTRUE(info$size == asset$byte_length) && identical(.historical_verify_memo[[key]], stamp)) return(TRUE)
+  if (!isTRUE(info$size == asset$byte_length) ||
       !identical(digest::digest(path, file = TRUE, algo = "sha256"), asset$sha256)) {
     .historical_error("integrity", paste("Historical asset integrity mismatch:", asset$artifact_id),
                       artifact_id = asset$artifact_id, sha256 = asset$sha256)
   }
+  if (!anyNA(c(info$mtime, info$ctime))) assign(key, stamp, envir = .historical_verify_memo)
   TRUE
 }
 .historical_pages_scope <- function(url) {
