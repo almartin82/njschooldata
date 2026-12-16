@@ -261,8 +261,8 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
       dplyr::rowwise() %>%
       dplyr::mutate(
         proficient_above = ifelse(
-          is.finite(pct_l3),
-          sum(pct_l3, pct_l4, na.rm = TRUE),
+          is.finite(pct_l3) & is.finite(pct_l4),
+          pct_l3 + pct_l4,
           NA_real_
         )
       )
@@ -271,8 +271,8 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
       dplyr::rowwise() %>%
       dplyr::mutate(
         proficient_above = ifelse(
-          is.finite(pct_l4),
-          sum(pct_l4, pct_l5, na.rm = TRUE),
+          is.finite(pct_l4) & is.finite(pct_l5),
+          pct_l4 + pct_l5,
           NA_real_
         )
       )
