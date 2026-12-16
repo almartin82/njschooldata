@@ -99,6 +99,9 @@ parcc_column_order <- function(df) {
       # (an already-derived roll-up, not a same-cell conversion), hence one_of().
       dplyr::one_of("value_source"),
       dplyr::any_of("suppressed"),
+      dplyr::any_of(c("number_enrolled_token", "number_enrolled_status",
+                      "number_not_tested_token", "number_not_tested_status",
+                      "scale_score_mean_token", "scale_score_mean_status")),
       dplyr::one_of("n_charter_rows", "n_schools", "tests", "districts", "schools"),
       is_state, is_dfg,
       is_district, is_school, is_charter,
@@ -123,6 +126,8 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
 
   subj <- tolower(subj)
   suppressed <- attr(parcc_file, "suppressed")
+  printed <- attr(parcc_file, "printed_measures", exact = TRUE)
+  attr(parcc_file, "printed_measures") <- NULL
 
   # Different assessment types have different performance levels:
   # - NJGPA: 2 levels (L1-L2) - pass/fail for graduation
@@ -186,12 +191,16 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
   if (!is.null(suppressed)) parcc_file$suppressed <- suppressed
 
   # Make some numeric
-  parcc_file$number_enrolled <- as.numeric(parcc_file$number_enrolled)
-  parcc_file$number_not_tested <- as.numeric(parcc_file$number_not_tested)
+  if (!is.null(printed)) {
+    if (nrow(printed) != nrow(parcc_file)) stop("Misaligned spring measure cells")
+    for (field in names(printed)) parcc_file[[field]] <- printed[[field]]
+  }
+  parcc_file <- .assessment_printed_cells(
+    parcc_file, c("number_enrolled", "number_not_tested", "scale_score_mean")
+  )
   parcc_file$number_of_valid_scale_scores <- as.numeric(parcc_file$number_of_valid_scale_scores)
   parcc_file$pct_l1 <- as.numeric(parcc_file$pct_l1)
   parcc_file$pct_l2 <- as.numeric(parcc_file$pct_l2)
-  parcc_file$scale_score_mean <- as.numeric(parcc_file$scale_score_mean)
 
   # Handle pct_l3, pct_l4, pct_l5 based on assessment type
   # NJGPA: only L1-L2, Science: L1-L4, ELA/Math: L1-L5

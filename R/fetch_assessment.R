@@ -30,7 +30,12 @@
   }
   suppressed <- rowSums(as.matrix(data[, valid_col:ncol(data)]) == "*",
                         na.rm = TRUE) > 0L
+  # These three columns flank Valid Scores in every spring workbook. Keep
+  # their printed cells before the legacy raw reader strips asterisks.
+  printed <- data[, valid_col + c(-2L, -1L, 1L), drop = FALSE]
+  names(printed) <- c("number_enrolled", "number_not_tested", "scale_score_mean")
   data[] <- lapply(data, function(x) { x[x == "*"] <- NA; x })
+  attr(data, "printed_measures") <- printed
   attr(data, "suppressed") <- suppressed
   data
 }
@@ -538,14 +543,18 @@ process_access <- function(access_file, end_year) {
     ) %>%
     dplyr::ungroup()
 
-  # Remove rows without county_id (header remnants, footers)
+  # The end marker has a county label but no scores. State rows are data.
   access_file <- access_file %>%
-    dplyr::filter(!is.na(county_id))
+    dplyr::filter(!is.na(county_id), tolower(trimws(county_id)) != "end of worksheet")
 
   # Tag record types
-  access_file$is_state <- FALSE
-  access_file$is_district <- grepl("District Total", access_file$school_name, ignore.case = TRUE)
-  access_file$is_school <- !access_file$is_district & !is.na(access_file$school_id)
+  access_file$is_state <- tolower(trimws(access_file$county_id)) == "state"
+  # NJDOE prints State in the district column through 2024 and leaves it
+  # empty in 2025. A state total has no district or school identifier.
+  access_file$district_id[access_file$is_state] <- NA_character_
+  access_file$is_district <- !access_file$is_state &
+    grepl("District Total", access_file$school_name, ignore.case = TRUE)
+  access_file$is_school <- !access_file$is_state & !access_file$is_district & !is.na(access_file$school_id)
   access_file$is_charter <- access_file$county_id == "80"
 
   # Column order

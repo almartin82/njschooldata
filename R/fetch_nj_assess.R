@@ -106,6 +106,15 @@ fetch_old_nj_assess <- function(end_year, grade, tidy = FALSE) {
     stop("unable to match your grade/end_year parameters to the appropriate function.")
   }
  
+  # Both 2004 NJASK layouts reserve science positions filled entirely with
+  # 0000 / 000000. No grade 3 or 4 science exam was administered that year.
+  if (end_year == 2004 && grade %in% c(3, 4)) {
+    science <- grepl("SCIENCE", names(assess_data), fixed = TRUE)
+    if (any(assess_data[science] != 0, na.rm = TRUE)) {
+      stop("Unexpected nonzero 2004 NJASK science field")
+    }
+    assess_data <- assess_data[!science]
+  }
   if (tidy) assess_data <- tidy_nj_assess(assess_name, assess_data)
   
   return(assess_data)
@@ -299,6 +308,15 @@ tidy_nj_assess <- function(assess_name, df) {
   }
 
   out <- dplyr::bind_rows(result_list)
+  # HSPA has a 100-300 scale. In 2004/05 the printed 0000 is paired with
+  # zero valid scores. In 2007 the printed 00 accompanies a masked count.
+  if (assess_name == "HSPA") {
+    filler <- out$testing_year %in% c(2004, 2005, 2007) &
+      !is.na(out$scale_score_mean) & out$scale_score_mean == 0 &
+      (is.na(out$number_valid_scale_scores) | out$number_valid_scale_scores == 0)
+    out$scale_score_mean_zero_fill <- filler
+    out$scale_score_mean[filler] <- NA_real_
+  }
 
   # ----- school_code canonicalization (issue #26) ------------------------
   # NJ DOE files report district-wide rows with EITHER an empty/blank

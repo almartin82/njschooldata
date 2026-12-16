@@ -68,6 +68,13 @@ test_that("2026 fetchers preserve real source cells, levels, suppression and fin
     expect_identical(school$school_name, if (gp) "Atlantic City High School" else
       if (token %in% c("ALG01", "SC05")) "Emma C Attales" else "H Ashton Marsh")
     expect_equal(school$scale_score_mean, means[i])
+    for (field in c("number_enrolled", "number_not_tested", "scale_score_mean")) {
+      printed <- out[[paste0(field, "_token")]]
+      status <- out[[paste0(field, "_status")]]
+      expect_identical(status == "published", !is.na(out[[field]]))
+      expect_true(all(status[printed %in% "*"] == "suppressed_or_non_numeric"))
+    }
+    expect_true(any(out$scale_score_mean_token %in% "*"))
     expect_equal(school$number_of_valid_scale_scores, valid[i])
     expect_equal(school$pct_l2, l2[i])
     # NJDOE masks Registered To Test / Not Tested on nearly every school row;
