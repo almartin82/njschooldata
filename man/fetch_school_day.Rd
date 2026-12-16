@@ -50,6 +50,11 @@ county/district/school name columns; those are returned as \code{NA} for that
 year (the ids remain the real join keys).
 The minute columns are a re-expression of the published string, never an
 estimate; unparseable strings yield \code{NA} minutes.
+Start and end times are the published typical clock times. Day length and
+full-time and shared-time instruction are separate published durations.
+\code{"Not reported"} and \code{"n/a - applies only to high schools"}
+remain distinct in the string fields. The sheet does not report annual
+delivered instructional minutes.
 }
 \examples{
 \dontrun{

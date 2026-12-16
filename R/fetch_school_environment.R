@@ -133,6 +133,11 @@ parse_device_ratio <- function(x) {
 #' year (the ids remain the real join keys).
 #' The minute columns are a re-expression of the published string, never an
 #' estimate; unparseable strings yield \code{NA} minutes.
+#' Start and end times are the published typical clock times. Day length and
+#' full-time and shared-time instruction are separate published durations.
+#' \code{"Not reported"} and \code{"n/a - applies only to high schools"}
+#' remain distinct in the string fields. The sheet does not report annual
+#' delivered instructional minutes.
 #'
 #' @param end_year A school year (2017-2025). Year is the end of the academic
 #'   year - e.g. the 2023-24 school year is \code{end_year} 2024.

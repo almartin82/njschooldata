@@ -155,12 +155,8 @@
   })
 }
 
-# Copy one verified asset to `destination`. Always a real copy: a hard link
-# would let a reader that rewrites its file in place alter the store blob.
-.nj_release_materialize <- function(artifact, destination,
-                                    root = .nj_release_root(),
-                                    offline = .nj_release_offline(),
-                                    .transport = NULL) {
+# Select the same source for materialization and cached-sheet verification.
+.nj_release_selection <- function(artifact) {
   documents <- .nj_release_documents()
   selectors <- list(family = artifact$selectors$family, file_id = artifact$artifact_id)
   # The complete catalogue was validated when documents were loaded. As in
@@ -171,10 +167,31 @@
     setequal(names(r$selectors), names(selectors)) &&
     .historical_contains(r$selectors, selectors), contract$runtime_requests)
   if (length(matches)) contract$runtime_requests <- matches
-  selection <- historical_select(
+  historical_select(
     contract, documents$manifest, "nj_release_source", selectors,
     .nj_release_repository
   )
+}
+
+# A session-cached sheet must still have its verified historical parent.
+.nj_release_check_cached <- function(url) {
+  artifact <- .nj_release_lookup(url)
+  if (is.null(artifact)) return(invisible(NULL))
+  selection <- .nj_release_selection(artifact)
+  .nj_release_call(function() historical_with_assets(
+    selection, function(paths, workspace) NULL,
+    root = .nj_release_root(), offline = TRUE
+  ))
+  invisible(NULL)
+}
+
+# Copy one verified asset to `destination`. Always a real copy: a hard link
+# would let a reader that rewrites its file in place alter the store blob.
+.nj_release_materialize <- function(artifact, destination,
+                                    root = .nj_release_root(),
+                                    offline = .nj_release_offline(),
+                                    .transport = NULL) {
+  selection <- .nj_release_selection(artifact)
   live_timeout <- .nj_release_live_timeout()
   if (is.null(.transport) && !is.null(live_timeout)) {
     .transport <- .nj_release_live_transport(artifact, live_timeout)

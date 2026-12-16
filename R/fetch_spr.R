@@ -194,6 +194,7 @@ fetch_spr_data <- function(sheet_name, end_year, level = "school",
                               clean_subgroups)
   cached <- cache_get(cache_key)
   if (!is.null(cached)) {
+    .nj_release_check_cached(get_spr_url(end_year, level))
     return(cached)
   }
 
@@ -3056,6 +3057,7 @@ fetch_spr_sheet_raw <- function(sheet_name, end_year, level = "district") {
   cache_key <- make_cache_key("fetch_spr_sheet_raw", sheet_name, end_year, level)
   cached <- cache_get(cache_key)
   if (!is.null(cached)) {
+    .nj_release_check_cached(get_spr_url(end_year, level))
     return(cached)
   }
 
