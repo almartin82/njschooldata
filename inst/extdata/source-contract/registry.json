@@ -11,6 +11,10 @@
     "new_jersey_retained_sources": {
       "artifact_manifest": "inst/extdata/source-contract/contracts/new_jersey_retained_sources/artifact-manifest.json",
       "contract": "inst/extdata/source-contract/contracts/new_jersey_retained_sources/contract.json"
+    },
+    "new_jersey_waitlist_sources": {
+      "artifact_manifest": "inst/extdata/source-contract/contracts/new_jersey_waitlist_sources/artifact-manifest.json",
+      "contract": "inst/extdata/source-contract/contracts/new_jersey_waitlist_sources/contract.json"
     }
   },
   "schema_version": "source-validation-contract-registry/v1"

@@ -1,0 +1,35 @@
+{
+  "schema_version": "source-validation-artifact-manifest/v2",
+  "contract_id": "new_jersey_waitlist_sources",
+  "package_repository": "almartin82/njschooldata",
+  "artifacts": [
+    {
+      "artifact_id": "pride-acfr-2025",
+      "byte_length": 3001049,
+      "sha256": "2dd5f0ffbd5030adbda27d00fe70dc1e6568e5dcc5ad7aab75e6b7b7a298314b",
+      "source_identity": "https://www.nj.gov/education/finance/fp/acfr/search/25/6020.pdf",
+      "publisher_identity": {
+        "url": "https://www.nj.gov/education/finance/fp/acfr/search/25/6020.pdf",
+        "requested_url": "https://www.nj.gov/education/finance/fp/acfr/search/25/6020.pdf",
+        "retrieved_at": "2026-12-17"
+      },
+      "tier": "shipped",
+      "selectors": {
+        "file_id": "pride-acfr-2025",
+        "family": "other",
+        "key": "2026"
+      },
+      "storage": {
+        "backend": "github_pages",
+        "repository": "almartin82/njschooldata",
+        "asset_name": "pride-academy-2025-acfr.pdf",
+        "published_commit": "eb102b0af52cbc5daa6ee79e942351563e968ab2",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/2dd5f0ffbd5030adbda27d00fe70dc1e6568e5dcc5ad7aab75e6b7b7a298314b/pride-academy-2025-acfr.pdf"
+      },
+      "lineage": {
+        "kind": "source"
+      },
+      "runtime_dependencies": []
+    }
+  ]
+}

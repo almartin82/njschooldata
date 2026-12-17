@@ -8,6 +8,7 @@
   staff = "fetch_staff_demographics", facilities = "fetch_facilities",
   facility_gis = "fetch_facility_gis", directory = "fetch_directory",
   industry_credentials = "fetch_industry_credentials", school_day = "fetch_school_day",
+  pride_waitlist = "fetch_pride_waitlist",
   sped_by_grade = "fetch_sped_by_grade",
   graduation_count = "fetch_grad_count",
   graduation_6yr = "fetch_6yr_grad_rate",
@@ -30,6 +31,7 @@
   absence = .nj_absence_live_years,
   industry_credentials = get_source_years("spr"),
   school_day = get_source_years("spr"),
+  pride_waitlist = 2026L,
   finance = .nj_finance_live_years,
   sped_share = get_valid_sped_share_years(),
   stability = 2024:2025,
@@ -56,7 +58,8 @@
 .nj_held_source_urls <- function() {
   shipped <- Filter(function(a) identical(a$lineage$kind, "source"), .nj_shipped_artifacts())
   unique(c(vapply(shipped, function(a) a$source_identity$url, ""),
-           names(.nj_release_documents()$by_url)))
+           names(.nj_release_documents()$by_url),
+           "https://www.nj.gov/education/finance/fp/acfr/search/25/6020.pdf"))
 }
 
 # Bundled extracts are read by artifact id, rather than downloaded as a parent.
@@ -110,6 +113,7 @@
     graduation_count = resolve_source_url("grad_count", year),
     graduation_6yr = get_spr_6yr_grad_url(year),
     industry_credentials = , school_day = , absence = get_spr_url(year),
+    pride_waitlist = "https://www.nj.gov/education/finance/fp/acfr/search/25/6020.pdf",
     essa_chronic_absence = resolve_source_url("essa_chronic_absence", year),
     finance = c(
       if (finance_tges_report_year(year) %in% get_source_years("tges", "raw"))

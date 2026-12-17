@@ -1,0 +1,44 @@
+{
+  "schema_version": "source-validation-contract/v2",
+  "contract_id": "new_jersey_waitlist_sources",
+  "category": "retained_historical_sources",
+  "execution": {
+    "max_in_flight_per_host": 1,
+    "minimum_delay_seconds": 2,
+    "mode": "manual_dispatch",
+    "request_budget": 6
+  },
+  "selectors": [
+    {
+      "name": "file_id",
+      "required": true,
+      "multi_value": false
+    },
+    {
+      "name": "family",
+      "required": false,
+      "multi_value": false
+    },
+    {
+      "name": "key",
+      "required": false,
+      "multi_value": false
+    }
+  ],
+  "runtime_requests": [
+    {
+      "function": "fetch_pride_waitlist",
+      "selectors": {
+        "file_id": "pride-acfr-2025"
+      },
+      "alternatives": [
+        [
+          "pride-acfr-2025"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-pride-waitlist-v1",
+      "schema_version": "nj-waitlist-v1"
+    }
+  ]
+}
