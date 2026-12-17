@@ -1,4 +1,5 @@
 pattern,family,taxonomy_category
+^digital[-_]resources$,digital_resources,Digital Resources
 ^cast_2026_evidence$,cast_2026_evidence,Assessments
 ^star$,assessment,Assessments
 ^cst_report_assessment$,cst_report_assessment,Assessments
