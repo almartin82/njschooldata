@@ -277,14 +277,8 @@ enr_grade_aggs <- function(df) {
       is_charter_sector, is_allpublic, is_school, is_subprogram
     ) %>%
     dplyr::summarize(
-      # isTRUE()/%in%: an empty group (eg HS for a K-8 district) has NA firsts.
-      n_students = if (dplyr::first(subgroup) %in% "non_binary" ||
-                       (isTRUE(.enr_has_grade_programs(dplyr::first(end_year))) &&
-                        dplyr::first(subgroup) %in% .enr_program_subgroups)) {
-        sum(n_students)
-      } else {
-        sum(n_students, na.rm = TRUE)
-      },
+      # A missing grade count makes the combined count unknown.
+      n_students = sum(n_students),
       .groups = "drop"
     )
 
