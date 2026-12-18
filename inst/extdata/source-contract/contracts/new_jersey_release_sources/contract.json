@@ -7537,6 +7537,36 @@
         "file_id": "legacy-2014-8"
       },
       "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "postsecondary-2023_24_Postsecondary_Enrollment_Rates.xlsx"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "postsecondary",
+        "file_id": "postsecondary-2023_24_Postsecondary_Enrollment_Rates.xlsx"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
+          "postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "postsecondary",
+        "file_id": "postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx"
+      },
+      "workspace_bytes": 0
     }
   ],
   "schema_version": "source-validation-contract/v2",

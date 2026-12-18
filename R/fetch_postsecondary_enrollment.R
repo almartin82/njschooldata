@@ -7,7 +7,7 @@
 #' Downloads postsecondary enrollment rates from the NJ DOE School Performance
 #' Reports (SPR) database workbooks.
 #'
-#' @param end_year A school year end year. Supported years are 2017 through 2023.
+#' @param end_year A school year end year. Supported years are 2017 through 2025.
 #'   Year is the end of the academic year; for example, use 2023 for the 2022-23
 #'   school year.
 #' @param level One of \code{"district"} or \code{"school"}. \code{"district"}
@@ -34,8 +34,10 @@
 #' values such as \code{"57.1"} are returned with equal lower and upper bounds
 #' and \code{value_format == "point"}. Range strings such as
 #' \code{"69.8-72.0\%"} are returned without midpointing as lower and upper
-#' bounds and \code{value_format == "range"}. Suppressed or missing values stay
-#' missing; they are never converted to zero.
+#' bounds and \code{value_format == "range"}. A printed \code{"<10\%"} is
+#' returned as an upper bound of 10 with a missing lower bound and
+#' \code{value_format == "below"}. Suppressed or missing values stay missing;
+#' they are never converted to zero.
 #'
 #' The source sheets carry "Statewide" as a student-group row under every
 #' entity, repeating the state value. Those rows are promoted to one
@@ -43,11 +45,25 @@
 #' identifiers \code{NA}), so an entity's own total row is the only
 #' \code{"total population"} row bearing its identifiers.
 #'
-#' The 2023-24 SPR database (end_year 2024) shipped these postsecondary sheets
-#' with zero data rows because National Student Clearinghouse data had not been
-#' published. The redesigned 2024-25 SPR database (end_year 2025) removed these
-#' sheets. Both years stop with an explanatory error instead of returning an
-#' empty or fabricated data set.
+#' The 2023-24 and 2024-25 SPR databases (end_year 2024 and 2025) carry these
+#' sheets with no data rows or without them, because NJDOE moved the
+#' postsecondary rates to standalone downloads on its School Performance Reports
+#' "Additional Data" page (\code{2023_24_Postsecondary_Enrollment_Rates.xlsx} and
+#' \code{2024_25_Postsecondary_Enrollment_Rates.xlsx}). For those two years this
+#' function reads the standalone workbook, which prints school, district and
+#' state rows in one table, with the same output columns. The 2024 workbook
+#' holds the fall rate for the class of 2024 and the 16-month rate for the class
+#' of 2023; the 2025 workbook holds the fall rate for the class of 2025 and the
+#' 16-month rate for the class of 2024. Rates are printed as percentages (as
+#' ranges, with an upper bound for graduates the National Student Clearinghouse
+#' could not match); NJDOE prints no counts of graduates or enrollees in these
+#' files. The class of 2025 has no 16-month rate yet.
+#'
+#' The measure is NJDOE's: the percentage of a school's high school graduates
+#' (NJSLEDS student records) found enrolled in any postsecondary institution
+#' (any college type, any state, per the National Student Clearinghouse) as of
+#' the fall following graduation, or at any point within 16 months of
+#' graduation.
 #'
 #' @return A data frame with database year, class year, measurement window,
 #'   entity identifiers and names, subgroup, lower/upper measure columns,
@@ -58,31 +74,25 @@
 #' \dontrun{
 #' postsec <- fetch_postsecondary_enrollment(2023, level = "district")
 #' school_postsec <- fetch_postsecondary_enrollment(2019, level = "school")
+#' school_latest <- fetch_postsecondary_enrollment(2025, level = "school")
+#' all_students <- subset(school_latest, subgroup == "total population" & is_school)
 #' }
 fetch_postsecondary_enrollment <- function(end_year, level = "district") {
   if (length(end_year) != 1 || is.na(end_year) || end_year != as.integer(end_year)) {
-    stop("end_year must be a single integer from 2017 through 2023.", call. = FALSE)
+    stop("end_year must be a single integer from 2017 through 2025.", call. = FALSE)
   }
   end_year <- as.integer(end_year)
 
-  if (end_year == 2024L) {
-    stop(
-      "The 2023-24 SPR database ships the postsecondary enrollment sheets with zero data rows; this is an upstream honest gap, not a package parsing failure.",
-      call. = FALSE
-    )
-  }
-  if (end_year == 2025L) {
-    stop(
-      "The postsecondary enrollment sheets were removed from the redesigned 2024-25 SPR database.",
-      call. = FALSE
-    )
-  }
-  if (end_year < 2017L || end_year > 2023L) {
-    stop("end_year must be from 2017 through 2023.", call. = FALSE)
+  if (end_year < 2017L || end_year > 2025L) {
+    stop("end_year must be from 2017 through 2025.", call. = FALSE)
   }
 
   if (!level %in% c("school", "district")) {
     stop('level must be one of "school" or "district".', call. = FALSE)
+  }
+
+  if (end_year >= 2024L) {
+    return(fetch_postsecondary_enrollment_standalone(end_year, level))
   }
 
   # Raw subgroup labels are required here: these sheets carry a "Statewide"
@@ -215,6 +225,18 @@ postsecondary_enrollment_measure_map <- function(nms, measurement_window) {
       enrolled_4yr = "enrolled_4_yr"
     )
 
+    standalone_fall <- c(
+      enrolled_any = "enrolled_percent",
+      enrolled_2yr = "enrolled_2_yr",
+      enrolled_4yr = "enrolled_4_yr",
+      enrolled_public = "enrolled_public",
+      enrolled_private = "enrolled_private",
+      enrolled_in_state = "enrolled_in_state",
+      enrolled_out_of_state = "enrolled_out_state"
+    )
+    if (all(unname(standalone_fall) %in% nms)) {
+      return(standalone_fall)
+    }
     if (all(unname(legacy_fall) %in% nms)) {
       return(legacy_fall)
     }
@@ -278,6 +300,14 @@ parse_postsecondary_enrollment_value <- function(x) {
     value_format[is_range] <- "range"
   }
 
+  # NJDOE prints "<10%" for a few cells: only the upper bound is known, so
+  # the lower bound stays missing.
+  is_below <- !is.na(value) & grepl("^\\s*<\\s*\\d+(\\.\\d+)?\\s*$", value)
+  if (any(is_below)) {
+    upper[is_below] <- as.numeric(sub("^\\s*<\\s*", "", value[is_below]))
+    value_format[is_below] <- "below"
+  }
+
   is_point <- !is.na(value) & !is_range & grepl("^\\s*-?\\d+(\\.\\d+)?\\s*$", value)
   if (any(is_point)) {
     lower[is_point] <- as.numeric(value[is_point])
@@ -286,4 +316,103 @@ parse_postsecondary_enrollment_value <- function(x) {
   }
 
   data.frame(lower = lower, upper = upper, value_format = value_format)
+}
+
+# NJDOE's standalone postsecondary workbooks (2023-24 and 2024-25). One table
+# per measurement window prints school, district and state rows together; the
+# header sits on row 12 of each sheet.
+postsecondary_standalone_url <- function(end_year) {
+  file <- sprintf("%d_%02d_Postsecondary_Enrollment_Rates.xlsx",
+                  end_year - 1L, end_year %% 100L)
+  paste0("https://www.nj.gov/education/spr/adddata/doc/", file)
+}
+
+fetch_postsecondary_enrollment_standalone <- function(end_year, level) {
+  source_result <- download_source(
+    postsecondary_standalone_url(end_year), source_type = "xlsx",
+    timeout = 300, retries = 2L
+  )
+  on.exit(.release_source_result(source_result), add = TRUE)
+  path <- source_result_data(source_result)
+
+  sheets <- readxl::excel_sheets(path)
+  fall_sheet <- grep("^Postsecondary Fall Enroll", sheets, value = TRUE)
+  month16_sheet <- grep("^Postsecondary 16", sheets, value = TRUE)
+  if (length(fall_sheet) != 1L || length(month16_sheet) != 1L) {
+    stop("Postsecondary workbook sheets not recognized: ",
+         paste(sheets, collapse = ", "), call. = FALSE)
+  }
+
+  fall <- normalize_postsecondary_enrollment_sheet(
+    read_postsecondary_standalone_sheet(path, fall_sheet, end_year, level),
+    end_year, "fall", end_year
+  )
+  month16 <- normalize_postsecondary_enrollment_sheet(
+    read_postsecondary_standalone_sheet(path, month16_sheet, end_year, level),
+    end_year, "16_month", end_year - 1L
+  )
+  dplyr::bind_rows(fall, month16) %>%
+    dplyr::select(
+      dplyr::any_of(c(
+        "end_year", "class_year", "measurement_window", "county_id",
+        "county_name", "district_id", "district_name", "school_id",
+        "school_name", "subgroup"
+      )),
+      dplyr::everything()
+    )
+}
+
+read_postsecondary_standalone_sheet <- function(path, sheet, end_year, level) {
+  df <- readxl::read_excel(path, sheet = sheet, skip = 11, col_types = "text",
+                           na = c("", "NA"))
+  expected <- c(
+    "CDS (County District School Code)", "County Code", "County Name",
+    "District Code", "District Name", "School Code", "School Name",
+    "Student Group", "School District State",
+    "% of High School Graduated Enrolled in Any Institution",
+    "% of Enrolled Attended 2-Year Institution",
+    "% of Enrolled Attended 4-Year Institution",
+    "% of Enrolled Attended Public Institution",
+    "% of Enrolled Attended Private Institution",
+    "% of Enrolled Attended In-State Institution",
+    "% of Enrolled Attended Out-of-State Institution"
+  )
+  if (!identical(names(df), expected)) {
+    stop("Postsecondary sheet '", sheet, "' header is not the expected layout: ",
+         paste(names(df), collapse = " | "), call. = FALSE)
+  }
+  names(df) <- c(
+    "cds", "county_id", "county_name", "district_id", "district_name",
+    "school_id", "school_name", "subgroup", "entity_level",
+    "enrolled_percent", "enrolled_2_yr", "enrolled_4_yr", "enrolled_public",
+    "enrolled_private", "enrolled_in_state", "enrolled_out_state"
+  )
+  # The workbook closes with one "end of worksheet" sentinel row.
+  df <- df[!is.na(df$entity_level), , drop = FALSE]
+  if (!all(df$entity_level %in% c("School", "District", "State"))) {
+    stop("Postsecondary sheet '", sheet, "' has an unrecognized entity level.",
+         call. = FALSE)
+  }
+  df <- assign_entity_flags(
+    df, district_school_ids = c("888", "999"), recognize_state_label = TRUE
+  )
+  # The workbook's own entity column must agree with the id-based flags.
+  stopifnot(
+    identical(df$is_state, df$entity_level == "State"),
+    identical(df$is_district, df$entity_level == "District"),
+    identical(df$is_school, df$entity_level == "School")
+  )
+  df$end_year <- end_year
+  # State rows carry the state's own identity, not an entity's: blank the ids.
+  state <- df$is_state
+  for (col in c("county_id", "county_name", "district_id", "district_name",
+                "school_id", "school_name")) {
+    df[[col]][state] <- NA_character_
+  }
+  if (level == "district") {
+    df <- df[!df$is_school, , drop = FALSE]
+  }
+  df$cds <- NULL
+  df$entity_level <- NULL
+  df
 }

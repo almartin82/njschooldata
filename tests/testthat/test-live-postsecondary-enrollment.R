@@ -109,15 +109,17 @@ test_that("2017 legacy column variants map to canonical measures", {
   expect_true(all(is.na(df$district_name)))
 })
 
-test_that("2024 and 2025 explain upstream postsecondary enrollment gaps", {
-  expect_error(
-    fetch_postsecondary_enrollment(2024),
-    "zero data rows"
-  )
-  expect_error(
-    fetch_postsecondary_enrollment(2025),
-    "removed from the redesigned 2024-25 SPR database"
-  )
+test_that("2024 and 2025 read NJDOE's standalone postsecondary workbooks", {
+  skip_if_no_live_tests()
+
+  for (year in c(2024L, 2025L)) {
+    df <- fetch_postsecondary_enrollment(year, level = "school")
+    expect_true(any(df$is_school))
+    expect_true(any(df$is_state))
+    expect_true(any(df$is_charter & df$is_school))
+    expect_setequal(df$class_year, c(year, year - 1L))
+  }
+  expect_error(fetch_postsecondary_enrollment(2026), "2017 through 2025")
 })
 
 test_that("school level returns school rows", {

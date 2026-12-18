@@ -1,3 +1,12 @@
+# njschooldata (development version)
+
+* `fetch_postsecondary_enrollment()` now serves 2024 and 2025 from NJDOE's
+  standalone postsecondary enrollment workbooks (2023-24 and 2024-25), which
+  print school, district and state rows. Classes of 2023 through 2025 are
+  covered (the class of 2025 has a fall rate only). The workbooks are held
+  byte for byte in the package's release assets and read offline. Printed
+  "<10%" cells keep only an upper bound (`value_format == "below"`).
+
 # njschooldata 0.11.8
 
 * Keep printed `*` and `N` codes in 2017-2024 credential counts returned

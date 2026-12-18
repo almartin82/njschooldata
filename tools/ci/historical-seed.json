@@ -1423,6 +1423,22 @@
             "family": "report_card",
             "file_id": "spr-2016-2017_Database_DistrictStateDetail.xlsx"
           }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "postsecondary",
+            "file_id": "postsecondary-2023_24_Postsecondary_Enrollment_Rates.xlsx"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "family": "postsecondary",
+            "file_id": "postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx"
+          }
         }
       ]
     }

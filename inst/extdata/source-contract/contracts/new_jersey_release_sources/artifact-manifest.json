@@ -15931,6 +15931,70 @@
         "tag": "sources-2026-12-11-legacy-v1"
       },
       "tier": "shipped"
+    },
+    {
+      "artifact_id": "postsecondary-2023_24_Postsecondary_Enrollment_Rates.xlsx",
+      "byte_length": 1917477,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2023_24_Postsecondary_Enrollment_Rates.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-17T23:13:00.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/spr/adddata/doc/2023_24_Postsecondary_Enrollment_Rates.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2024",
+        "family": "postsecondary",
+        "file_id": "postsecondary-2023_24_Postsecondary_Enrollment_Rates.xlsx"
+      },
+      "sha256": "19108c15b3cb4a779afeb0a89a0e0f5c699bd9b8981164f484635123d9c3d73c",
+      "source_identity": "https://www.nj.gov/education/spr/adddata/doc/2023_24_Postsecondary_Enrollment_Rates.xlsx",
+      "storage": {
+        "asset_id": 899288756,
+        "asset_name": "postsecondary-2023_24_Postsecondary_Enrollment_Rates.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-17-postsecondary/postsecondary-2023_24_Postsecondary_Enrollment_Rates.xlsx",
+        "release_id": 487383385,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-17-postsecondary"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx",
+      "byte_length": 2997470,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "2024_25_Postsecondary_Enrollment_Rates.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-17T23:13:00.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/spr/adddata/doc/2024_25_Postsecondary_Enrollment_Rates.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2025",
+        "family": "postsecondary",
+        "file_id": "postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx"
+      },
+      "sha256": "ad92c49aab28afcedad36a9ea3fbb93e38e98384f6dd4517bee22b7a7caee5e9",
+      "source_identity": "https://www.nj.gov/education/spr/adddata/doc/2024_25_Postsecondary_Enrollment_Rates.xlsx",
+      "storage": {
+        "asset_id": 899288761,
+        "asset_name": "postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-17-postsecondary/postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx",
+        "release_id": 487383385,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-17-postsecondary"
+      },
+      "tier": "shipped"
     }
   ],
   "contract_id": "new_jersey_release_sources",

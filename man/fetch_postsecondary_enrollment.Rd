@@ -7,7 +7,7 @@
 fetch_postsecondary_enrollment(end_year, level = "district")
 }
 \arguments{
-\item{end_year}{A school year end year. Supported years are 2017 through 2023.
+\item{end_year}{A school year end year. Supported years are 2017 through 2025.
 Year is the end of the academic year; for example, use 2023 for the 2022-23
 school year.}
 
@@ -44,8 +44,10 @@ Values are returned as numeric lower/upper pairs for every measure. Plain
 values such as \code{"57.1"} are returned with equal lower and upper bounds
 and \code{value_format == "point"}. Range strings such as
 \code{"69.8-72.0\%"} are returned without midpointing as lower and upper
-bounds and \code{value_format == "range"}. Suppressed or missing values stay
-missing; they are never converted to zero.
+bounds and \code{value_format == "range"}. A printed \code{"<10\%"} is
+returned as an upper bound of 10 with a missing lower bound and
+\code{value_format == "below"}. Suppressed or missing values stay missing;
+they are never converted to zero.
 
 The source sheets carry "Statewide" as a student-group row under every
 entity, repeating the state value. Those rows are promoted to one
@@ -53,15 +55,31 @@ state-reference row per measurement window (\code{is_state == TRUE}, entity
 identifiers \code{NA}), so an entity's own total row is the only
 \code{"total population"} row bearing its identifiers.
 
-The 2023-24 SPR database (end_year 2024) shipped these postsecondary sheets
-with zero data rows because National Student Clearinghouse data had not been
-published. The redesigned 2024-25 SPR database (end_year 2025) removed these
-sheets. Both years stop with an explanatory error instead of returning an
-empty or fabricated data set.
+The 2023-24 and 2024-25 SPR databases (end_year 2024 and 2025) carry these
+sheets with no data rows or without them, because NJDOE moved the
+postsecondary rates to standalone downloads on its School Performance Reports
+"Additional Data" page (\code{2023_24_Postsecondary_Enrollment_Rates.xlsx} and
+\code{2024_25_Postsecondary_Enrollment_Rates.xlsx}). For those two years this
+function reads the standalone workbook, which prints school, district and
+state rows in one table, with the same output columns. The 2024 workbook
+holds the fall rate for the class of 2024 and the 16-month rate for the class
+of 2023; the 2025 workbook holds the fall rate for the class of 2025 and the
+16-month rate for the class of 2024. Rates are printed as percentages (as
+ranges, with an upper bound for graduates the National Student Clearinghouse
+could not match); NJDOE prints no counts of graduates or enrollees in these
+files. The class of 2025 has no 16-month rate yet.
+
+The measure is NJDOE's: the percentage of a school's high school graduates
+(NJSLEDS student records) found enrolled in any postsecondary institution
+(any college type, any state, per the National Student Clearinghouse) as of
+the fall following graduation, or at any point within 16 months of
+graduation.
 }
 \examples{
 \dontrun{
 postsec <- fetch_postsecondary_enrollment(2023, level = "district")
 school_postsec <- fetch_postsecondary_enrollment(2019, level = "school")
+school_latest <- fetch_postsecondary_enrollment(2025, level = "school")
+all_students <- subset(school_latest, subgroup == "total population" & is_school)
 }
 }
