@@ -1,0 +1,34 @@
+{
+  "attributes": {
+    "OBJECTID": 2811,
+    "SCH_GUID": "6ebeb65f-e680-46be-a6aa-e056dacc93ab",
+    "COUNTYCODE": "01",
+    "COUNTY": "ATLANTIC",
+    "DIST_CODE": "0010",
+    "DIST_NAME": "Absecon Public Schools District",
+    "SCHOOLCODE": "050",
+    "SCHOOLTYPE": "ELEMENTARY SCHOOL",
+    "SCHOOL": "Emma C Attales",
+    "SCHOOLNAME": "Emma C. Attales Elementary School",
+    "ADDRESS1": "800 Irelan Avenue",
+    "ADDRESS2": null,
+    "CITY": "Absecon",
+    "STATE": "NJ",
+    "ZIP": "08201",
+    "PHONE": "609-641-5375",
+    "X": 493316.2589493282,
+    "Y": 219830.23313732445,
+    "SOURCE": "DOE",
+    "ZIP_TRUNC": "08201",
+    "PREF_ID_NUM": "0010-050-01",
+    "GNIS_ID": null,
+    "LOC_QUAL": "H",
+    "OGIS_ID": "01-0010-050",
+    "CATEGORY": 3,
+    "LAST_UPDATE": 1637095443000
+  },
+  "geometry": {
+    "x": -74.49578352286915,
+    "y": 39.43694653171181
+  }
+}

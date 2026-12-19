@@ -41,12 +41,23 @@ fetch_facility_gis <- function(layer = "school_points", sf = TRUE,
     school_points = get_raw_facilities("njgin_school_points", use_cache = use_cache)
   )
 
+  facility_gis_frame(raw, sf)
+}
+
+#' Internal: convert NJGIN point attributes to the public GIS representation
+#' @keywords internal
+facility_gis_frame <- function(raw, sf = TRUE) {
+
   lon <- suppressWarnings(as.numeric(raw$.longitude))
   lat <- suppressWarnings(as.numeric(raw$.latitude))
+  cds <- na_composite_id(
+    paste(raw$COUNTYCODE, raw$DIST_CODE, raw$SCHOOLCODE, sep = "-"),
+    raw$COUNTYCODE, raw$DIST_CODE, raw$SCHOOLCODE
+  )
   entity_id <- ifelse(
     !is.na(raw$OGIS_ID) & raw$OGIS_ID != "",
     as.character(raw$OGIS_ID),
-    paste(raw$COUNTYCODE, raw$DIST_CODE, raw$SCHOOLCODE, sep = "-")
+    cds
   )
   entity_name <- ifelse(
     !is.na(raw$SCHOOLNAME) & raw$SCHOOLNAME != "",
@@ -58,6 +69,7 @@ fetch_facility_gis <- function(layer = "school_points", sf = TRUE,
     entity_id = entity_id,
     entity_name = entity_name,
     county = as.character(raw$COUNTY),
+    county_id = as.character(raw$COUNTYCODE),
     district_id = as.character(raw$DIST_CODE),
     district_name = as.character(raw$DIST_NAME),
     school_id = as.character(raw$SCHOOLCODE),
