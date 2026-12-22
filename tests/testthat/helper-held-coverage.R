@@ -41,7 +41,8 @@ expect_nj_held_cells <- function(types = NULL) {
       out
     },
     historical_with_assets = function(selection, ...) {
-      if (selection$function_name %in% c("fetch_pride_waitlist", "fetch_community_paterson_waitlist")) {
+      if (selection$function_name %in% c("fetch_pride_waitlist", "fetch_community_paterson_waitlist",
+          "fetch_camden_prep_waitlist", "fetch_kipp_cooper_norcross_waitlist")) {
         observed <<- c(observed, vapply(selection$artifacts, `[[`, "", "source_identity"))
       }
       original_historical(selection, ...)
@@ -87,7 +88,8 @@ expect_nj_held_cells <- function(types = NULL) {
       lapply(subjects, function(subject) c(args, list(subj = subject)))
     } else if (cell$type == "assessment_njgpa") {
       lapply(c("ela", "math"), function(subject) c(args, list(subj = subject)))
-    } else if (cell$type %in% c("pride_waitlist", "community_paterson_waitlist")) list(list()) else list(args)
+    } else if (cell$type %in% c("pride_waitlist", "community_paterson_waitlist",
+        "camden_prep_waitlist", "kipp_cooper_norcross_waitlist")) list(list()) else list(args)
     for (call in calls) {
       out <- do.call(fetcher, call)
       testthat::expect_true(is.data.frame(out), info = label)

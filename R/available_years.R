@@ -10,6 +10,8 @@
   industry_credentials = "fetch_industry_credentials", school_day = "fetch_school_day",
   pride_waitlist = "fetch_pride_waitlist",
   community_paterson_waitlist = "fetch_community_paterson_waitlist",
+  camden_prep_waitlist = "fetch_camden_prep_waitlist",
+  kipp_cooper_norcross_waitlist = "fetch_kipp_cooper_norcross_waitlist",
   sped_by_grade = "fetch_sped_by_grade",
   graduation_count = "fetch_grad_count",
   graduation_6yr = "fetch_6yr_grad_rate",
@@ -34,6 +36,8 @@
   school_day = get_source_years("spr"),
   pride_waitlist = 2026L,
   community_paterson_waitlist = 2026L,
+  camden_prep_waitlist = 2025L,
+  kipp_cooper_norcross_waitlist = 2023L,
   finance = .nj_finance_live_years,
   sped_share = get_valid_sped_share_years(),
   stability = 2024:2025,
@@ -123,6 +127,8 @@
     industry_credentials = , school_day = , absence = get_spr_url(year),
     pride_waitlist = "https://www.nj.gov/education/finance/fp/acfr/search/25/6020.pdf",
     community_paterson_waitlist = "https://www.nj.gov/education/finance/fp/acfr/search/25/6021.pdf",
+    camden_prep_waitlist = "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2024/CamdenPrep_AnnualReport_24.pdf",
+    kipp_cooper_norcross_waitlist = "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2022/2022KIPP_AnnualReport.pdf",
     essa_chronic_absence = resolve_source_url("essa_chronic_absence", year),
     finance = c(
       if (finance_tges_report_year(year) %in% get_source_years("tges", "raw"))

@@ -58,6 +58,62 @@
         "kind": "source"
       },
       "runtime_dependencies": []
+    },
+    {
+      "artifact_id": "camden-prep-2024-annual",
+      "byte_length": 2155742,
+      "sha256": "78b53d0640071d555d81dd6335165796f9d84d08a6a550bd028aae22736ea103",
+      "source_identity": "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2024/CamdenPrep_AnnualReport_24.pdf",
+      "publisher_identity": {
+        "url": "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2024/CamdenPrep_AnnualReport_24.pdf",
+        "requested_url": "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2024/CamdenPrep_AnnualReport_24.pdf",
+        "retrieved_at": "2026-12-22"
+      },
+      "tier": "shipped",
+      "selectors": {
+        "file_id": "camden-prep-2024-annual",
+        "family": "other",
+        "key": "2025"
+      },
+      "storage": {
+        "backend": "github_pages",
+        "repository": "almartin82/njschooldata",
+        "asset_name": "njschooldata-camden-prep-2024-annual.pdf",
+        "published_commit": "6f320a740c97cd3d29c9918b0c4364c610303329",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/78b53d0640071d555d81dd6335165796f9d84d08a6a550bd028aae22736ea103/njschooldata-camden-prep-2024-annual.pdf"
+      },
+      "lineage": {
+        "kind": "source"
+      },
+      "runtime_dependencies": []
+    },
+    {
+      "artifact_id": "kipp-cooper-norcross-2022-annual",
+      "byte_length": 1323714,
+      "sha256": "2ed52967168c3066459bb0fd6cd27c7911ac0b2cb1e3290884b4a2bc0ae88e52",
+      "source_identity": "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2022/2022KIPP_AnnualReport.pdf",
+      "publisher_identity": {
+        "url": "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2022/2022KIPP_AnnualReport.pdf",
+        "requested_url": "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2022/2022KIPP_AnnualReport.pdf",
+        "retrieved_at": "2026-12-22"
+      },
+      "tier": "shipped",
+      "selectors": {
+        "file_id": "kipp-cooper-norcross-2022-annual",
+        "family": "other",
+        "key": "2023"
+      },
+      "storage": {
+        "backend": "github_pages",
+        "repository": "almartin82/njschooldata",
+        "asset_name": "njschooldata-kipp-cooper-norcross-2022-annual.pdf",
+        "published_commit": "6f320a740c97cd3d29c9918b0c4364c610303329",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/2ed52967168c3066459bb0fd6cd27c7911ac0b2cb1e3290884b4a2bc0ae88e52/njschooldata-kipp-cooper-norcross-2022-annual.pdf"
+      },
+      "lineage": {
+        "kind": "source"
+      },
+      "runtime_dependencies": []
     }
   ]
 }

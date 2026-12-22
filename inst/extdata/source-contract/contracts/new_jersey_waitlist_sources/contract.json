@@ -53,6 +53,34 @@
       "workspace_bytes": 0,
       "parser_version": "nj-community-paterson-waitlist-v1",
       "schema_version": "nj-waitlist-v1"
+    },
+    {
+      "function": "fetch_camden_prep_waitlist",
+      "selectors": {
+        "file_id": "camden-prep-2024-annual"
+      },
+      "alternatives": [
+        [
+          "camden-prep-2024-annual"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-camden-report-waitlist-v1",
+      "schema_version": "nj-waitlist-v1"
+    },
+    {
+      "function": "fetch_kipp_cooper_norcross_waitlist",
+      "selectors": {
+        "file_id": "kipp-cooper-norcross-2022-annual"
+      },
+      "alternatives": [
+        [
+          "kipp-cooper-norcross-2022-annual"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-camden-report-waitlist-v1",
+      "schema_version": "nj-waitlist-v1"
     }
   ]
 }

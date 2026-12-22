@@ -326,3 +326,5 @@ importFrom(utils,tail)
 
 export(fetch_pride_waitlist)
 export(fetch_community_paterson_waitlist)
+export(fetch_camden_prep_waitlist)
+export(fetch_kipp_cooper_norcross_waitlist)

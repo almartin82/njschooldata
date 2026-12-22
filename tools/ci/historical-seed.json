@@ -1446,6 +1446,20 @@
           "selectors": {
             "file_id": "community-paterson-acfr-2025"
           }
+        },
+        {
+          "contract_id": "new_jersey_waitlist_sources",
+          "function": "fetch_camden_prep_waitlist",
+          "selectors": {
+            "file_id": "camden-prep-2024-annual"
+          }
+        },
+        {
+          "contract_id": "new_jersey_waitlist_sources",
+          "function": "fetch_kipp_cooper_norcross_waitlist",
+          "selectors": {
+            "file_id": "kipp-cooper-norcross-2022-annual"
+          }
         }
       ]
     }
