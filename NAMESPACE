@@ -325,3 +325,4 @@ importFrom(utils,object.size)
 importFrom(utils,tail)
 
 export(fetch_pride_waitlist)
+export(fetch_community_paterson_waitlist)

@@ -39,6 +39,20 @@
       "workspace_bytes": 0,
       "parser_version": "nj-pride-waitlist-v1",
       "schema_version": "nj-waitlist-v1"
+    },
+    {
+      "function": "fetch_community_paterson_waitlist",
+      "selectors": {
+        "file_id": "community-paterson-acfr-2025"
+      },
+      "alternatives": [
+        [
+          "community-paterson-acfr-2025"
+        ]
+      ],
+      "workspace_bytes": 0,
+      "parser_version": "nj-community-paterson-waitlist-v1",
+      "schema_version": "nj-waitlist-v1"
     }
   ]
 }

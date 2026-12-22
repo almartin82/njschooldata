@@ -30,6 +30,34 @@
         "kind": "source"
       },
       "runtime_dependencies": []
+    },
+    {
+      "artifact_id": "community-paterson-acfr-2025",
+      "byte_length": 2847606,
+      "sha256": "5a6756650f2dd33a9c70401d9b85a5190a25e7c75c2b866f0c37ae3e5de260c8",
+      "source_identity": "https://www.nj.gov/education/finance/fp/acfr/search/25/6021.pdf",
+      "publisher_identity": {
+        "url": "https://www.nj.gov/education/finance/fp/acfr/search/25/6021.pdf",
+        "requested_url": "https://www.nj.gov/education/finance/fp/acfr/search/25/6021.pdf",
+        "retrieved_at": "2026-12-22"
+      },
+      "tier": "shipped",
+      "selectors": {
+        "file_id": "community-paterson-acfr-2025",
+        "family": "other",
+        "key": "2026"
+      },
+      "storage": {
+        "backend": "github_pages",
+        "repository": "almartin82/njschooldata",
+        "asset_name": "njschooldata-community-charter-paterson-2025-acfr.pdf",
+        "published_commit": "76fdc6202b5d157c1cce9e5aff0f5e9d57aa1cb5",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/5a6756650f2dd33a9c70401d9b85a5190a25e7c75c2b866f0c37ae3e5de260c8/njschooldata-community-charter-paterson-2025-acfr.pdf"
+      },
+      "lineage": {
+        "kind": "source"
+      },
+      "runtime_dependencies": []
     }
   ]
 }

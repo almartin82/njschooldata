@@ -1439,6 +1439,13 @@
             "family": "postsecondary",
             "file_id": "postsecondary-2024_25_Postsecondary_Enrollment_Rates.xlsx"
           }
+        },
+        {
+          "contract_id": "new_jersey_waitlist_sources",
+          "function": "fetch_community_paterson_waitlist",
+          "selectors": {
+            "file_id": "community-paterson-acfr-2025"
+          }
         }
       ]
     }

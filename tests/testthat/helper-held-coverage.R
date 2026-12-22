@@ -23,6 +23,8 @@ expect_nj_held_cells <- function(types = NULL) {
   original_download <- get("download_source", asNamespace("njschooldata"))
   original_package <- get(".package_source", asNamespace("njschooldata"))
   original_landing <- get(".nj_landing_artifact", asNamespace("njschooldata"))
+  original_historical <- get("historical_with_assets", asNamespace("njschooldata"))
+  waitlist_assets <- .nj_waitlist_artifacts()
   testthat::local_mocked_bindings(
     download_source = function(url, ...) {
       observed <<- c(observed, url)
@@ -37,6 +39,12 @@ expect_nj_held_cells <- function(types = NULL) {
       out <- original_landing(id)
       observed <<- c(observed, out$url)
       out
+    },
+    historical_with_assets = function(selection, ...) {
+      if (selection$function_name %in% c("fetch_pride_waitlist", "fetch_community_paterson_waitlist")) {
+        observed <<- c(observed, vapply(selection$artifacts, `[[`, "", "source_identity"))
+      }
+      original_historical(selection, ...)
     }, .package = "njschooldata")
   tested <- 0L
   absent <- character()
@@ -50,6 +58,7 @@ expect_nj_held_cells <- function(types = NULL) {
     shipped_urls <- vapply(shipped, function(a) a$source_identity$url, "")
     releases <- if (length(.nj_year_artifact_ids(cell$type, cell$end_year))) list() else
       lapply(setdiff(urls, shipped_urls), .nj_release_lookup)
+    releases <- c(releases, Filter(function(a) a$source_identity %in% urls, waitlist_assets))
     missing <- vapply(releases, function(a) !is.null(a) &&
       !file.exists(file.path(root, "blobs", a$sha256)), logical(1))
     if (any(missing)) {
@@ -78,7 +87,7 @@ expect_nj_held_cells <- function(types = NULL) {
       lapply(subjects, function(subject) c(args, list(subj = subject)))
     } else if (cell$type == "assessment_njgpa") {
       lapply(c("ela", "math"), function(subject) c(args, list(subj = subject)))
-    } else list(args)
+    } else if (cell$type %in% c("pride_waitlist", "community_paterson_waitlist")) list(list()) else list(args)
     for (call in calls) {
       out <- do.call(fetcher, call)
       testthat::expect_true(is.data.frame(out), info = label)
