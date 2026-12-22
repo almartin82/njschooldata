@@ -52,3 +52,20 @@ test_that("Camden waitlist coverage follows the named reports", {
   expect_identical(get_available_years("camden_prep_waitlist"), 2025L)
   expect_identical(get_available_years("kipp_cooper_norcross_waitlist"), 2023L)
 })
+
+test_that("waitlist registry patterns match their published source URLs", {
+  registry <- utils::read.csv(system.file("registry", "sources.csv", package = "njschooldata"),
+                              colClasses = "character", na.strings = character())
+  artifacts <- njschooldata:::.nj_waitlist_artifacts()
+  ids <- c(pride_acfr_waitlist = "pride-acfr-2025",
+    community_paterson_acfr_waitlist = "community-paterson-acfr-2025",
+    camden_prep_waitlist = "camden-prep-2024-annual",
+    kipp_cooper_norcross_waitlist = "kipp-cooper-norcross-2022-annual")
+  for (source_id in names(ids)) {
+    row <- registry[registry$source_id == source_id, , drop = FALSE]
+    artifact <- Filter(function(a) identical(a$artifact_id, ids[[source_id]]), artifacts)
+    expect_equal(nrow(row), 1L, info = source_id)
+    expect_length(artifact, 1L)
+    expect_true(grepl(row$match, artifact[[1L]]$source_identity, perl = TRUE), info = source_id)
+  }
+})
