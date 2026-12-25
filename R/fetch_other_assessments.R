@@ -48,15 +48,62 @@
   dplyr::bind_rows(out)
 }
 
-#' Fetch Alternate Proficiency Assessment science results
+.nj_early_apa_years <- 2006:2014
+
+# The 2006-2014 workbooks cover three subjects, and place the grade column (and
+# a year, project or cycle label) at either end of the sheet.
+.parse_early_apa <- function(path) {
+  subjects <- c(Lang = "ela", Math = "math", Scie = "science")
+  out <- lapply(readxl::excel_sheets(path), function(sheet) {
+    x <- readxl::read_excel(path, sheet = sheet, col_types = "text", .name_repair = "minimal")
+    names(x) <- trimws(gsub("[[:space:]]+", " ", names(x)))
+    names(x) <- sub("^Pacif ic ", "Pacific ", names(x))
+    label <- intersect(c("Year", "Project", "Cycle"), names(x))
+    if (names(x)[1L] != "Statewide" || !"Grade" %in% names(x) || anyDuplicated(names(x))) {
+      stop("Unrecognized APA sheet: ", sheet, call. = FALSE)
+    }
+    x$reporting_group_code <- trimws(x$Statewide)
+    x$grade <- trimws(x$Grade)
+    x$cycle <- if (length(label)) x[[label]] else NA_character_
+    x$source_row <- seq_len(nrow(x)) + 1L
+    x <- x[setdiff(names(x), c("Statewide", "Grade", label))]
+    x <- x[!is.na(x$reporting_group_code) & !is.na(x$grade), ]
+    ids <- c("reporting_group_code", "grade", "cycle", "source_row")
+    x <- tidyr::pivot_longer(x, -dplyr::all_of(ids), names_to = "source_measure",
+                             values_to = "value")
+    x <- .assessment_printed_cells(x, "value")
+    level <- sub("^.* (PP|P|AP) (Lang|Math|Scie)$", "\\1", x$source_measure)
+    x$performance_level <- unname(c(PP = "Partially Proficient", P = "Proficient",
+                                    AP = "Advanced Proficient")[level])
+    x$source_sheet <- sheet
+    x$source_member <- NA_character_
+    x$is_state <- x$reporting_group_code == "ST"
+    x$is_district <- FALSE
+    x$is_school <- FALSE
+    x$publication_scope <- "state_summary_reporting_groups"
+    x$district_id <- NA_character_
+    x$school_id <- NA_character_
+    x$assess_name <- "APA"
+    # A count of students processed belongs to no single subject.
+    x$subject <- unname(subjects[sub("^.* ", "", x$source_measure)])
+    key <- x[c("reporting_group_code", "grade", "cycle", "source_measure")]
+    x$publisher_repeated <- duplicated(key) | duplicated(key, fromLast = TRUE)
+    x
+  })
+  dplyr::bind_rows(out)
+}
+
+#' Fetch Alternate Proficiency Assessment results
 #'
-#' NJDOE's 2015-2017 APA publications assess science only. ELA and mathematics
-#' had moved to DLM. These are state summary reporting groups, including DFG
+#' The 2006-2014 publications cover language arts, mathematics and science, told
+#' apart by `subject`; it is missing for the count of students processed, which
+#' belongs to no single subject. The 2015-2017 publications assess science only,
+#' because language arts and mathematics had moved to DLM. These are state summary reporting groups, including DFG
 #' groups; their printed codes are not district identifiers. Each numeric field
 #' is returned as a separate `source_measure`, with its original token and status.
 #' The printed performance levels are Partially Proficient, Proficient and
 #' Advanced Proficient. No values are summed, inferred or scaled.
-#' @param end_year School-year end, 2015-2017.
+#' @param end_year School-year end, 2006-2017.
 #' @return A data frame of printed measures with source sheet/row and provenance.
 #' @export
 #' @examples
@@ -66,9 +113,13 @@
 #' subset(fetch_apa(2017), !is.na(performance_level))
 #' }
 fetch_apa <- function(end_year) {
+  if (length(end_year) == 1L && end_year %in% .nj_early_apa_years) {
+    url <- .publisher_source_url(paste0("apa-", end_year))
+    return(.assessment_extra_read(list(url = url, end_year = end_year), .parse_early_apa))
+  }
   source <- .assessment_extra_sources()
   source <- source[source$type == "assessment_apa" & source$end_year == end_year, ]
-  if (nrow(source) != 1L) stop("APA coverage is 2015-2017.", call. = FALSE)
+  if (nrow(source) != 1L) stop("APA coverage is 2006-2017.", call. = FALSE)
   .assessment_extra_read(source, function(path) .parse_apa(path, end_year))
 }
 

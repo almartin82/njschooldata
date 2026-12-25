@@ -9,7 +9,7 @@ test_that("legacy years and exact valid selectors are discoverable", {
   expect_false(any(c(2020L, 2021L) %in% subset(grid, type == "assessment")$end_year))
   expect_setequal(subset(grid, type == "assessment" & end_year == 2025 & subject == "science")$grade, c("5", "8", "11"))
   expect_setequal(subset(grid, type == "assessment_njgpa")$subject, c("ela", "math"))
-  expect_equal(nrow(subset(grid, type == "assessment_access")), 4L)
+  expect_equal(nrow(subset(grid, type == "assessment_access")), 5L)
   expect_match(.legacy_assessment_source_url(2013, 8), "njask13/njask8/state_summary.txt", fixed = TRUE)
   expect_match(.legacy_assessment_source_url(2005, 8), "gepa/2005njgepa_state_summary.txt", fixed = TRUE)
 })

@@ -36,7 +36,8 @@ Absence excludes 2020, when chronic absenteeism was not published.
 Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
 assessment_legacy, assessment_access, assessment_dlm, assessment_apa,
 assessment_parcc_fall, assessment_start_strong, assessment_early (ESPA, GEPA
-and HSPA before 2004) and assessment_hspt. PARCC/NJSLA and legacy
+and HSPA before 2004), assessment_hspt, assessment_njbct (biology) and
+assessment_njask_science (2015-2017). PARCC/NJSLA and legacy
 assessments require explicit grade/course selectors, and assessment_early a
 test name. Other known fetch families
 raise an error containing "coverage not yet declared".

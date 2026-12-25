@@ -58,6 +58,8 @@ reference:
       - fetch_old_nj_assess
       - fetch_early_assessment
       - fetch_hspt
+      - fetch_njbct
+      - fetch_njask_science
       - fetch_njask
       - fetch_hspa
       - fetch_gepa

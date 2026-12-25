@@ -24,6 +24,11 @@
   8, 2000-2002) and first HSPA (grade 11, 2002) by school, for general
   education, special education, limited English proficient and all students.
   `fetch_hspt()` is new: the grade 11 HSPT given in October 1998, 1999 and 2000.
+* `fetch_njbct()` is new: the end-of-course biology test, 2010 to 2017, by
+  school and student group. `fetch_njask_science()` is new: grade 4 and 8
+  science for 2015 to 2017, after the rest of NJASK ended.
+* `fetch_apa()` now covers 2006 to 2014 as well, in language arts, mathematics
+  and science. NJDOE prints it for the state and district groupings only.
 * `fetch_access()` now covers 2026.
 * Some of these NJDOE files are read from their public address, or from an
   Internet Archive capture where the department has taken the file down, rather

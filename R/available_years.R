@@ -19,6 +19,8 @@
   dropout = "fetch_dropout_by_group",
   assessment_early = "fetch_early_assessment",
   assessment_hspt = "fetch_hspt",
+  assessment_njbct = "fetch_njbct",
+  assessment_njask_science = "fetch_njask_science",
   assessment_access = "fetch_access",
   state_aid = "fetch_state_aid",
   essa_chronic_absence = "fetch_essa_chronic_absenteeism"
@@ -27,7 +29,7 @@
 # Only verified families enter the coverage table in this wave.
 .nj_live_years <- function() list(
   enrollment = get_source_years("enrollment"),
-  assessment_apa = .assessment_extra_years("assessment_apa"),
+  assessment_apa = c(.nj_early_apa_years, .assessment_extra_years("assessment_apa")),
   assessment_parcc_fall = .assessment_extra_years("assessment_parcc_fall"),
   assessment_start_strong = .assessment_extra_years("assessment_start_strong"),
   assessment_dlm = sort(unique(.dlm_sources()$end_year)),
@@ -57,6 +59,8 @@
   dropout = .nj_pr_dropout_years,
   assessment_early = sort(unique(.nj_early_assessments()$end_year)),
   assessment_hspt = 1999:2001,
+  assessment_njbct = .nj_science_years$NJBCT,
+  assessment_njask_science = .nj_science_years$NJASK,
   assessment_access = get_source_years("access"),
   state_aid = get_source_years("state_aid", capability = "raw"),
   essa_chronic_absence = get_source_years("essa_chronic_absence")
@@ -122,7 +126,13 @@
       }, "")
     },
     assessment_njgpa = vapply(c("ela", "math"), function(s) .njgpa_source_url(year, s), ""),
-    assessment_apa = .assessment_extra_urls(type, year),
+    assessment_apa = if (year %in% .nj_early_apa_years) {
+      .publisher_source_url(paste0("apa-", year))
+    } else .assessment_extra_urls(type, year),
+    assessment_njbct = .publisher_source_url(.nj_science_source_id("NJBCT", year, NA)),
+    assessment_njask_science = vapply(c(4L, 8L), function(grade) {
+      .publisher_source_url(.nj_science_source_id("NJASK", year, grade))
+    }, ""),
     assessment_parcc_fall = .assessment_extra_urls(type, year),
     assessment_start_strong = .assessment_extra_urls(type, year),
     assessment_dlm = .dlm_sources()$url[.dlm_sources()$end_year == year],
@@ -204,7 +214,8 @@
 #' Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
 #' assessment_legacy, assessment_access, assessment_dlm, assessment_apa,
 #' assessment_parcc_fall, assessment_start_strong, assessment_early (ESPA, GEPA
-#' and HSPA before 2004) and assessment_hspt. PARCC/NJSLA and legacy
+#' and HSPA before 2004), assessment_hspt, assessment_njbct (biology) and
+#' assessment_njask_science (2015-2017). PARCC/NJSLA and legacy
 #' assessments require explicit grade/course selectors, and assessment_early a
 #' test name. Other known fetch families
 #' raise an error containing "coverage not yet declared".
@@ -271,7 +282,18 @@ get_assessment_selectors <- function() {
   extra <- utils::read.csv(system.file("extdata", "other-assessment-selectors.csv", package = "njschooldata"),
     stringsAsFactors = FALSE)
   extra$grade <- NA_character_
-  out <- dplyr::bind_rows(modern, legacy, gpa, access, dlm, extra)
+  early <- .nj_early_assessments()
+  early <- data.frame(end_year = early$end_year, grade = as.character(early$grade),
+    subject = "all", test_code = early$test, type = "assessment_early")
+  hspt <- data.frame(end_year = 1999:2001, grade = "11", subject = "all",
+    type = "assessment_hspt")
+  apa <- data.frame(end_year = .nj_early_apa_years, subject = "all", type = "assessment_apa")
+  njbct <- data.frame(end_year = .nj_science_years$NJBCT, subject = "biology",
+    type = "assessment_njbct")
+  science <- expand.grid(end_year = .nj_science_years$NJASK, grade = c("4", "8"),
+    subject = "science", type = "assessment_njask_science", stringsAsFactors = FALSE)
+  out <- dplyr::bind_rows(modern, legacy, gpa, access, dlm, extra, early, hspt, apa,
+                          njbct, science)
   out$fetcher <- unname(.nj_year_fetchers[out$type])
   out <- out[order(out$type, out$end_year, out$subject, out$grade),
     c("type", "fetcher", "end_year", "grade", "subject", "test_code")]

@@ -2,19 +2,21 @@
 % Please edit documentation in R/fetch_other_assessments.R
 \name{fetch_apa}
 \alias{fetch_apa}
-\title{Fetch Alternate Proficiency Assessment science results}
+\title{Fetch Alternate Proficiency Assessment results}
 \usage{
 fetch_apa(end_year)
 }
 \arguments{
-\item{end_year}{School-year end, 2015-2017.}
+\item{end_year}{School-year end, 2006-2017.}
 }
 \value{
 A data frame of printed measures with source sheet/row and provenance.
 }
 \description{
-NJDOE's 2015-2017 APA publications assess science only. ELA and mathematics
-had moved to DLM. These are state summary reporting groups, including DFG
+The 2006-2014 publications cover language arts, mathematics and science, told
+apart by `subject`; it is missing for the count of students processed, which
+belongs to no single subject. The 2015-2017 publications assess science only,
+because language arts and mathematics had moved to DLM. These are state summary reporting groups, including DFG
 groups; their printed codes are not district identifiers. Each numeric field
 is returned as a separate `source_measure`, with its original token and status.
 The printed performance levels are Partially Proficient, Proficient and

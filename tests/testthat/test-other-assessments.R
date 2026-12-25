@@ -1,6 +1,6 @@
 test_that("other assessments declare distinct years and guard unsupported calls", {
   local_nj_offline_transport()
-  expect_identical(get_available_years("assessment_apa"), 2015:2017)
+  expect_identical(get_available_years("assessment_apa"), 2006:2017)
   expect_identical(get_available_years("assessment_parcc_fall"), 2016:2019)
   expect_identical(get_available_years("assessment_start_strong"), 2022:2023)
   expect_error(fetch_apa(2018), "coverage")
