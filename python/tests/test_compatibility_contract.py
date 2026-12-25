@@ -82,7 +82,7 @@ def test_generated_coverage_includes_every_curated_year_bearing_family():
     expected = {
         "enrollment": (1999, 2026),
         "parcc": (2015, 2026),
-        "access": (2022, 2025),
+        "access": (2022, 2026),
         "grate_4yr": (2011, 2025),
         "ell": (2006, 2026),
         "sped": (2015, 2025),

@@ -4,8 +4,8 @@ import json
 
 _CONTRACT = json.loads(r'''
 {
-  "python_package_version": "0.11.8",
-  "r_package_min_version": "0.11.8",
+  "python_package_version": "0.11.0",
+  "r_package_min_version": "0.11.0",
   "r_package_max_version": "0.12.0",
   "r_signatures": {
     "get_available_years": {
