@@ -1,6 +1,6 @@
 test_that("DLM has its own years and subject selectors", {
   local_nj_offline_transport()
-  expect_identical(get_available_years("assessment_dlm"), c(2018:2019, 2022:2026))
+  expect_identical(get_available_years("assessment_dlm"), c(2016:2019, 2022:2026))
   expect_error(fetch_dlm(2020), "No published")
   # The broken workbook has a separately published state-summary PDF.
   expect_true(any(.dlm_sources()$end_year == 2019 & .dlm_sources()$subject == "science"))

@@ -265,6 +265,8 @@ fetch_report_card_grad_rate <- function(end_year) {
 #' 2003 School Report Card database. It is the only published source found for
 #' spring 2003, and adds the race and gender results that the 2002 files read by
 #' [fetch_early_assessment()] leave out. [fetch_old_nj_assess()] starts in 2004.
+#' The two 2002 sources agree statewide for ESPA and GEPA. They differ slightly
+#' for HSPA: 84,199 students tested in language arts here, 84,509 there.
 #'
 #' @param end_year 2002 or 2003.
 #' @param test One of `"ESPA"` (2002), `"NJASK"` (2003), `"GEPA"` or `"HSPA"`.

@@ -102,12 +102,15 @@
   out
 }
 
-# These files put charter schools in DFG "R", under their host county. The HSPT
-# files have no such code and do not say which schools are charters.
+# These files put charter schools in DFG "R" or county 80, or both. The HSPT
+# files have no DFG "R", so only county 80 is evidence there.
 .nj_early_flags <- function(df, dfg_marks_charters) {
   df <- assign_legacy_assess_flags(df)
   entity <- df$is_district | df$is_school
-  df$is_charter[entity] <- if (dfg_marks_charters) df$dfg[entity] == "R" else NA
+  county <- df$county_code[entity] == "80"
+  df$is_charter[entity] <- if (dfg_marks_charters) {
+    county | df$dfg[entity] %in% "R"
+  } else ifelse(county, TRUE, NA)
   df
 }
 

@@ -19,7 +19,7 @@ A data frame with printed values, tokens, statuses, identifiers as
 }
 \description{
 Serves the original NJDOE workbooks, separately from NJSLA. Includes ELA and
-mathematics in 2018 (state summary only), 2019 and 2022-2026, and science in
+mathematics in 2016-2018 (state summary only), 2019 and 2022-2026, and science in
 2019 (state summary PDF) and 2022-2026. No results were
 published here for 2020 or 2021. Each row retains its original sheet and row.
 No counts, percentages or combined proficiency values are calculated.

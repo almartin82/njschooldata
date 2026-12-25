@@ -27,6 +27,8 @@ ESPA, NJASK grade 4, GEPA and HSPA results by race, gender and program from the
 2003 School Report Card database. It is the only published source found for
 spring 2003, and adds the race and gender results that the 2002 files read by
 [fetch_early_assessment()] leave out. [fetch_old_nj_assess()] starts in 2004.
+The two 2002 sources agree statewide for ESPA and GEPA. They differ slightly
+for HSPA: 84,199 students tested in language arts here, 84,509 there.
 }
 \examples{
 \dontrun{

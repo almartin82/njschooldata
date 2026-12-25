@@ -35,7 +35,7 @@
   assessment_apa = c(.nj_early_apa_years, .assessment_extra_years("assessment_apa")),
   assessment_parcc_fall = .assessment_extra_years("assessment_parcc_fall"),
   assessment_start_strong = .assessment_extra_years("assessment_start_strong"),
-  assessment_dlm = sort(unique(.dlm_sources()$end_year)),
+  assessment_dlm = sort(unique(c(.nj_early_dlm_years, .dlm_sources()$end_year))),
   assessment_legacy = get_source_years("njask"),
   assessment = get_source_years("parcc"),
   assessment_njgpa = get_source_years("njgpa"),
@@ -141,7 +141,9 @@
     }, ""),
     assessment_parcc_fall = .assessment_extra_urls(type, year),
     assessment_start_strong = .assessment_extra_urls(type, year),
-    assessment_dlm = .dlm_sources()$url[.dlm_sources()$end_year == year],
+    assessment_dlm = if (year %in% .nj_early_dlm_years) {
+      .publisher_source_url(paste0("dlm-", year))
+    } else .dlm_sources()$url[.dlm_sources()$end_year == year],
     assessment_access = resolve_source_url("access", year),
     assessment_legacy = vapply(if (year < 2006) c(3L, 4L, 8L, 11L) else c(3:8, 11L),
       function(grade) .legacy_assessment_source_url(year, grade), ""),
@@ -290,6 +292,9 @@ get_assessment_selectors <- function() {
       subject = if (source$subject == "all") c("ela", "math") else source$subject,
       type = "assessment_dlm", stringsAsFactors = FALSE)
   }))
+  dlm <- rbind(dlm, expand.grid(end_year = .nj_early_dlm_years,
+    grade = c(as.character(3:8), "High School"), subject = c("ela", "math"),
+    type = "assessment_dlm", stringsAsFactors = FALSE))
   extra <- utils::read.csv(system.file("extdata", "other-assessment-selectors.csv", package = "njschooldata"),
     stringsAsFactors = FALSE)
   extra$grade <- NA_character_

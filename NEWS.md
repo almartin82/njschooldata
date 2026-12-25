@@ -39,6 +39,8 @@
   science for 2015 to 2017, after the rest of NJASK ended.
 * `fetch_apa()` now covers 2006 to 2014 as well, in language arts, mathematics
   and science. NJDOE prints it for the state and district groupings only.
+* `fetch_dlm()` now covers 2016 and 2017, statewide only, in language arts and
+  mathematics.
 * `fetch_access()` now covers 2026.
 * Some of these NJDOE files are read from their public address, or from an
   Internet Archive capture where the department has taken the file down, rather

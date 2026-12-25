@@ -73,7 +73,7 @@
 #' Fetch Dynamic Learning Maps alternate assessment results
 #'
 #' Serves the original NJDOE workbooks, separately from NJSLA. Includes ELA and
-#' mathematics in 2018 (state summary only), 2019 and 2022-2026, and science in
+#' mathematics in 2016-2018 (state summary only), 2019 and 2022-2026, and science in
 #' 2019 (state summary PDF) and 2022-2026. No results were
 #' published here for 2020 or 2021. Each row retains its original sheet and row.
 #' No counts, percentages or combined proficiency values are calculated.
@@ -93,6 +93,13 @@
 #' }
 fetch_dlm <- function(end_year, subj = "ela", grade = NULL) {
   subj <- match.arg(subj, c("ela", "math", "science"))
+  if (length(end_year) == 1L && end_year %in% .nj_early_dlm_years && subj != "science") {
+    url <- .publisher_source_url(paste0("dlm-", end_year))
+    return(.assessment_extra_read(
+      list(url = url, end_year = end_year),
+      function(path) .parse_dlm_summary_pdf(path, end_year, subj, grade)
+    ))
+  }
   sources <- .dlm_sources()
   source <- sources[sources$end_year == end_year & sources$subject %in% c(subj, "all"), ]
   if (nrow(source) != 1L || (end_year == 2018 && subj == "science")) {
@@ -136,6 +143,56 @@ fetch_dlm <- function(end_year, subj = "ela", grade = NULL) {
   out$county_id <- NA_character_; out$district_id <- NA_character_; out$school_id <- NA_character_
   out$is_state <- TRUE; out$is_district <- FALSE; out$is_school <- FALSE
   out$publication_scope <- "state_summary"; out$source_sheet <- NA_character_
+  key <- out[c("grade", "subgroup_type", "subgroup")]
+  out$publisher_repeated <- duplicated(key) | duplicated(key, fromLast = TRUE)
+  out
+}
+
+.nj_early_dlm_years <- 2016:2017
+
+# The 2016 and 2017 results are PDF tables, one page per grade and subject, for
+# the state only.
+.parse_dlm_summary_pdf <- function(path, end_year, subj, grade = NULL) {
+  label <- c(ela = "English Language Arts", math = "Mathematics")[[subj]]
+  rows <- list()
+  for (page in pdftools::pdf_text(path)) {
+    lines <- strsplit(page, "\n", fixed = TRUE)[[1]]
+    title <- trimws(grep("SY - [0-9]{4}-[0-9]{4}", lines, value = TRUE))
+    if (length(title) != 1L || !endsWith(title, paste0(end_year - 1, "-", end_year))) {
+      stop("DLM summary page heading changed.", call. = FALSE)
+    }
+    if (!startsWith(title, label)) next
+    g <- if (grepl("High School", title)) "High School" else
+      as.character(as.integer(sub("^.*[Gg][Rr][Aa][Dd][Ee] - ([0-9]+) SY.*$", "\\1", title)))
+    if (!is.null(grade) && !g %in% as.character(grade)) next
+    group <- NA_character_
+    for (i in seq_along(lines)) {
+      cells <- strsplit(trimws(lines[i]), "[[:space:]]{2,}")[[1]]
+      if (length(cells) == 1L && cells %in% c("TOTAL", "RACE/ETHNICITY", "GENDER", "SUBGROUP")) {
+        group <- cells
+      }
+      if (length(cells) != 6L || !all(grepl("^([0-9][0-9,.]*|[*])$", cells[-1]))) next
+      rows[[length(rows) + 1L]] <- data.frame(
+        subgroup = sub("[~^]$", "", cells[1]), subgroup_type = group,
+        valid_scores = cells[2], pct_l1 = cells[3], pct_l2 = cells[4],
+        pct_l3 = cells[5], pct_l4 = cells[6], grade = g, source_row = i,
+        stringsAsFactors = FALSE
+      )
+    }
+  }
+  if (!length(rows)) stop("No published DLM rows for these selectors.", call. = FALSE)
+  out <- .assessment_printed_cells(dplyr::bind_rows(rows),
+                                   c("valid_scores", paste0("pct_l", 1:4)))
+  out$assess_name <- "DLM"
+  out$subject <- subj
+  out$county_id <- NA_character_
+  out$district_id <- NA_character_
+  out$school_id <- NA_character_
+  out$is_state <- TRUE
+  out$is_district <- FALSE
+  out$is_school <- FALSE
+  out$publication_scope <- "state_summary"
+  out$source_sheet <- NA_character_
   key <- out[c("grade", "subgroup_type", "subgroup")]
   out$publisher_repeated <- duplicated(key) | duplicated(key, fromLast = TRUE)
   out
