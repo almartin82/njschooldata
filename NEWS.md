@@ -6,7 +6,17 @@
   The 2013-2015 workbooks list no school with a grade 12.
   `fetch_absence(2016, type = "days_absent")` serves the days-absent bands.
 * `fetch_dropout_by_group()` is new: one-year dropout rates by school and
-  student group, 2012-2016.
+  student group, 2002-2016. Cells that are not rates are missing, with the
+  printed token kept: program groups in 2006 and 2007, all groups and school
+  totals in 2011, and English learners in 2012. See the help page.
+* `fetch_attendance_rate()` is new: average daily attendance by school and grade,
+  2002-2011. It is a different measure from chronic absenteeism and is kept out
+  of `fetch_absence()`.
+* `fetch_report_card_grad_rate()` is new: the graduation rate New Jersey printed
+  for the classes of 2001 to 2010, before the four-year cohort rate. Do not join
+  it to `fetch_grad_rate()`.
+* `fetch_report_card_assessment()` is new: 2002 and 2003 statewide test results
+  by race, gender and program, including spring 2003, which had no source here.
 * `fetch_grad_rate(methodology = "5 year")` now covers the classes of 2020 to
   2024. `end_year` is the class year, as before: `2024` is the class of 2023-24,
   measured after a fifth year in 2025. The class's printed four-year rate is

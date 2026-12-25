@@ -2,25 +2,36 @@
 % Please edit documentation in R/performance_report_history.R
 \name{fetch_dropout_by_group}
 \alias{fetch_dropout_by_group}
-\title{Dropout rates by student group, 2012-2016}
+\title{Dropout rates by student group, 2002-2016}
 \usage{
 fetch_dropout_by_group(end_year)
 }
 \arguments{
-\item{end_year}{School-year end year, 2012 to 2016. The 2013-14 school year
+\item{end_year}{School-year end year, 2002 to 2016. The 2013-14 school year
 is `2014`.}
 }
 \value{
-A data frame with one row per school and student group:
+A data frame with one row per school and student group, plus the
+  statewide row for 2002 to 2011 and district rows for 2007 to 2011:
   identifiers, `subgroup`, `dropout_rate` (percent, 0 to 100),
   `dropout_rate_token` (the cell as printed) and the entity flags. A cell
   printed `"-"`, `"N"`, `"N/A"` or `"S"` has a missing rate. In 2016 the
   workbook also prints a statewide rate for each group, kept in
-  `dropout_rate_state`; that column is missing in earlier years.
+  `dropout_rate_state`; that column is missing in earlier years. Male and
+  female rates are printed through 2011 only. A few very small schools print
+  a rate above 100; it is passed through.
+
+  Some printed cells are not the rates their headings say, so their
+  `dropout_rate` is missing and only the token is kept: program groups in 2006
+  and 2007, and in 2011 every group and every school total. In those years the
+  group figures are shares of all students, and the 2011 school totals are all
+  printed as zero. For 2011 that leaves district and state totals. The 2012
+  workbook prints 0 for English learners in every school; those are missing too.
 }
 \description{
-Annual school dropout rates by student group from the 2011-12 through
-2015-16 NJDOE school Performance Report workbooks. The dropout rate is a
+Annual school dropout rates by student group, from the New Jersey School
+Report Card databases (2002 to 2011) and the 2011-12 through 2015-16 school
+Performance Report workbooks. The dropout rate is a
 one-year rate. It is not one minus the four-year cohort graduation rate.
 [fetch_dropout_rates()] covers later years without student groups.
 }

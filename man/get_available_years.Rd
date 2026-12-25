@@ -27,7 +27,8 @@ Registry `package` mode describes the default configuration;
 \details{
 Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,
 ell, graduation_count, graduation_6yr, graduation_crosstab (four-year
-classes), dropout, assessment_access, state_aid
+classes), graduation_report_card (before the cohort method), dropout,
+attendance, assessment_access, state_aid
 and essa_chronic_absence coverage is declared.
 The school SPR types `school_day` and `industry_credentials` cover
 durations and credential counts respectively. The separate credential
@@ -36,8 +37,9 @@ Absence excludes 2020, when chronic absenteeism was not published.
 Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
 assessment_legacy, assessment_access, assessment_dlm, assessment_apa,
 assessment_parcc_fall, assessment_start_strong, assessment_early (ESPA, GEPA
-and HSPA before 2004), assessment_hspt, assessment_njbct (biology) and
-assessment_njask_science (2015-2017). PARCC/NJSLA and legacy
+and HSPA before 2004), assessment_hspt, assessment_njbct (biology),
+assessment_njask_science (2015-2017) and assessment_report_card (2002 and
+2003). PARCC/NJSLA and legacy
 assessments require explicit grade/course selectors, and assessment_early a
 test name. Other known fetch families
 raise an error containing "coverage not yet declared".

@@ -16,10 +16,13 @@
   graduation_count = "fetch_grad_count",
   graduation_6yr = "fetch_6yr_grad_rate",
   graduation_crosstab = "fetch_grad_rate_crosstab",
+  graduation_report_card = "fetch_report_card_grad_rate",
   dropout = "fetch_dropout_by_group",
+  attendance = "fetch_attendance_rate",
   assessment_early = "fetch_early_assessment",
   assessment_hspt = "fetch_hspt",
   assessment_njbct = "fetch_njbct",
+  assessment_report_card = "fetch_report_card_assessment",
   assessment_njask_science = "fetch_njask_science",
   assessment_access = "fetch_access",
   state_aid = "fetch_state_aid",
@@ -56,10 +59,13 @@
   graduation_count = get_source_years("grad_count"),
   graduation_6yr = get_source_years("grate_6yr"),
   graduation_crosstab = .nj_grad_crosstab_years[["4"]],
-  dropout = .nj_pr_dropout_years,
+  graduation_report_card = .nj_rc_grad_years,
+  dropout = c(.nj_rc_dropout_years, .nj_pr_dropout_years),
+  attendance = .nj_attendance_years,
   assessment_early = sort(unique(.nj_early_assessments()$end_year)),
   assessment_hspt = 1999:2001,
   assessment_njbct = .nj_science_years$NJBCT,
+  assessment_report_card = .nj_rc_assessment_years,
   assessment_njask_science = .nj_science_years$NJASK,
   assessment_access = get_source_years("access"),
   state_aid = get_source_years("state_aid", capability = "raw"),
@@ -143,7 +149,10 @@
     graduation_count = resolve_source_url("grad_count", year),
     graduation_6yr = get_spr_6yr_grad_url(year),
     graduation_crosstab = .nj_grad_crosstab_url(year, 4L),
-    dropout = resolve_source_url("report_card", year, level = "school"),
+    graduation_report_card = , attendance = ,
+    assessment_report_card = .nj_rc_history_url(year),
+    dropout = if (year %in% .nj_rc_dropout_years) .nj_rc_history_url(year) else
+      resolve_source_url("report_card", year, level = "school"),
     assessment_early = {
       early <- .nj_early_assessments()
       early$url[early$end_year == year]
@@ -205,7 +214,8 @@
 #'
 #' Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,
 #' ell, graduation_count, graduation_6yr, graduation_crosstab (four-year
-#' classes), dropout, assessment_access, state_aid
+#' classes), graduation_report_card (before the cohort method), dropout,
+#' attendance, assessment_access, state_aid
 #' and essa_chronic_absence coverage is declared.
 #' The school SPR types `school_day` and `industry_credentials` cover
 #' durations and credential counts respectively. The separate credential
@@ -214,8 +224,9 @@
 #' Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
 #' assessment_legacy, assessment_access, assessment_dlm, assessment_apa,
 #' assessment_parcc_fall, assessment_start_strong, assessment_early (ESPA, GEPA
-#' and HSPA before 2004), assessment_hspt, assessment_njbct (biology) and
-#' assessment_njask_science (2015-2017). PARCC/NJSLA and legacy
+#' and HSPA before 2004), assessment_hspt, assessment_njbct (biology),
+#' assessment_njask_science (2015-2017) and assessment_report_card (2002 and
+#' 2003). PARCC/NJSLA and legacy
 #' assessments require explicit grade/course selectors, and assessment_early a
 #' test name. Other known fetch families
 #' raise an error containing "coverage not yet declared".
@@ -292,8 +303,12 @@ get_assessment_selectors <- function() {
     type = "assessment_njbct")
   science <- expand.grid(end_year = .nj_science_years$NJASK, grade = c("4", "8"),
     subject = "science", type = "assessment_njask_science", stringsAsFactors = FALSE)
+  report_card <- data.frame(end_year = rep(2002:2003, each = 3L),
+    grade = c("4", "8", "11", "4", "8", "11"), subject = "all",
+    test_code = c("ESPA", "GEPA", "HSPA", "NJASK", "GEPA", "HSPA"),
+    type = "assessment_report_card")
   out <- dplyr::bind_rows(modern, legacy, gpa, access, dlm, extra, early, hspt, apa,
-                          njbct, science)
+                          njbct, science, report_card)
   out$fetcher <- unname(.nj_year_fetchers[out$type])
   out <- out[order(out$type, out$end_year, out$subject, out$grade),
     c("type", "fetcher", "end_year", "grade", "subject", "test_code")]

@@ -112,22 +112,33 @@
   spr_schema_finish(df, "days_absent", end_year)
 }
 
-#' Dropout rates by student group, 2012-2016
+#' Dropout rates by student group, 2002-2016
 #'
-#' Annual school dropout rates by student group from the 2011-12 through
-#' 2015-16 NJDOE school Performance Report workbooks. The dropout rate is a
+#' Annual school dropout rates by student group, from the New Jersey School
+#' Report Card databases (2002 to 2011) and the 2011-12 through 2015-16 school
+#' Performance Report workbooks. The dropout rate is a
 #' one-year rate. It is not one minus the four-year cohort graduation rate.
 #' [fetch_dropout_rates()] covers later years without student groups.
 #'
-#' @param end_year School-year end year, 2012 to 2016. The 2013-14 school year
+#' @param end_year School-year end year, 2002 to 2016. The 2013-14 school year
 #'   is `2014`.
 #'
-#' @return A data frame with one row per school and student group:
+#' @return A data frame with one row per school and student group, plus the
+#'   statewide row for 2002 to 2011 and district rows for 2007 to 2011:
 #'   identifiers, `subgroup`, `dropout_rate` (percent, 0 to 100),
 #'   `dropout_rate_token` (the cell as printed) and the entity flags. A cell
 #'   printed `"-"`, `"N"`, `"N/A"` or `"S"` has a missing rate. In 2016 the
 #'   workbook also prints a statewide rate for each group, kept in
-#'   `dropout_rate_state`; that column is missing in earlier years.
+#'   `dropout_rate_state`; that column is missing in earlier years. Male and
+#'   female rates are printed through 2011 only. A few very small schools print
+#'   a rate above 100; it is passed through.
+#'
+#'   Some printed cells are not the rates their headings say, so their
+#'   `dropout_rate` is missing and only the token is kept: program groups in 2006
+#'   and 2007, and in 2011 every group and every school total. In those years the
+#'   group figures are shares of all students, and the 2011 school totals are all
+#'   printed as zero. For 2011 that leaves district and state totals. The 2012
+#'   workbook prints 0 for English learners in every school; those are missing too.
 #' @export
 #'
 #' @examples
@@ -140,10 +151,12 @@
 #' purrr::map_dfr(2012:2016, fetch_dropout_by_group)
 #' }
 fetch_dropout_by_group <- function(end_year) {
-  if (length(end_year) != 1L || !end_year %in% .nj_pr_dropout_years) {
+  years <- c(.nj_rc_dropout_years, .nj_pr_dropout_years)
+  if (length(end_year) != 1L || !end_year %in% years) {
     stop("Dropout rates by student group are available for end_year ",
-         paste(range(.nj_pr_dropout_years), collapse = "-"), ".", call. = FALSE)
+         paste(range(years), collapse = "-"), ".", call. = FALSE)
   }
+  if (end_year %in% .nj_rc_dropout_years) return(.nj_rc_dropout(end_year))
   if (end_year == 2016) {
     df <- .nj_pr_sheet(end_year, "DropoutRateBySubgroup")
     records <- get_source_results(df)
@@ -167,6 +180,10 @@ fetch_dropout_by_group <- function(end_year) {
     df$dropout_rate_state <- NA_real_
   }
   df$dropout_rate <- .nj_pr_percent(df$dropout_rate_token)
+  # Every one of the 301 English learner cells in the 2012 workbook is 0.
+  if (end_year == 2012) {
+    df$dropout_rate[df$subgroup == "limited english proficiency"] <- NA_real_
+  }
   out <- dplyr::select(
     df, end_year, county_id, county_name, district_id, district_name,
     school_id, school_name, subgroup, dropout_rate, dropout_rate_token,

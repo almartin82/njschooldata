@@ -60,6 +60,7 @@ reference:
       - fetch_hspt
       - fetch_njbct
       - fetch_njask_science
+      - fetch_report_card_assessment
       - fetch_njask
       - fetch_hspa
       - fetch_gepa
@@ -72,6 +73,7 @@ reference:
       - fetch_grad_count
       - fetch_grad_rate_crosstab
       - fetch_dropout_by_group
+      - fetch_report_card_grad_rate
       - fetch_6yr_grad_rate
       - fetch_all_6yr_grad_rate
       - id_grad_aggs
@@ -86,6 +88,7 @@ reference:
     contents:
       - fetch_absence
       - fetch_absence_multi
+      - fetch_attendance_rate
       - tidy_absence
 
   - title: School Performance Reports (SPR)
