@@ -8,7 +8,8 @@ fetch_grad_rate(end_year, methodology = "4 year")
 }
 \arguments{
 \item{end_year}{End of the academic year - eg 2006-07 is 2007.
-Valid values are 2011-2025.}
+Valid values are 2011-2025 for four years and 2012-2024 for five. The
+five-year files have no student groups.}
 
 \item{methodology}{Character string specifying calculation methodology.
 One of "4 year" or "5 year".}
@@ -20,6 +21,13 @@ cohort_count is consistently numeric across years.
 }
 \description{
 Downloads and processes graduation rate data.
+}
+\details{
+`end_year` is the class: the school year in which it was due to finish four
+years of high school. The class of 2023-24 is `2024` for both methods, so
+`fetch_grad_rate(2024, "5 year")` is that class after a fifth year, in 2025.
+These are the state's own rates. [fetch_grad_rate_crosstab()] and
+[fetch_spr_fed_grad()] have the federal ones.
 }
 \examples{
 \dontrun{

@@ -17,7 +17,7 @@ test_that("the source registry owns verified boundary and skipped years", {
 
   expect_equal(get_valid_years("grate_4yr"), 2011:2025)
   expect_equal(get_valid_years("grate_6yr"), 2021:2025)
-  expect_equal(get_valid_years("access"), 2022:2025)
+  expect_equal(get_valid_years("access"), 2022:2026)
   expect_equal(get_valid_years("sped"), 2015:2025)
   expect_equal(get_valid_years("sped_placement"), 2020:2025)
   expect_equal(get_valid_years("state_aid"), 2019:2027)
@@ -25,7 +25,7 @@ test_that("the source registry owns verified boundary and skipped years", {
   expect_equal(get_valid_years("report_card"), 2012:2019)
   expect_equal(get_valid_years("dfg"), c(1990L, 2000L))
   expect_equal(get_source_years("grad_count", capability = "raw"), 1998:2025)
-  expect_equal(get_source_years("grad_count", capability = "tidy"), 2012:2025)
+  expect_equal(get_source_years("grad_count", capability = "tidy"), c(1998:2010, 2012:2025))
 })
 
 test_that("aliases, validation, availability helpers, and resolvers agree", {
@@ -85,7 +85,9 @@ test_that("raw and tidy capability differences are explicit", {
   registry <- get_source_registry()
   expect_true(all(c("raw_years", "tidy_years", "skipped_years", "source_type") %in%
                     names(registry$grad_count)))
-  expect_false(1998 %in% registry$grad_count$tidy_years)
+  # The 2011 file prints rates and no counts.
+  expect_false(2011 %in% registry$grad_count$tidy_years)
+  expect_true(2011 %in% registry$grad_count$raw_years)
   expect_true(1998 %in% registry$grad_count$raw_years)
 })
 

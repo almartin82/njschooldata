@@ -101,12 +101,12 @@ get_raw_grad_file_result <- function(end_year, methodology = "4 year",
 #' Get NJ graduation count data
 #'
 #' @param end_year End of the academic year - eg 2006-07 is 2007.
-#' Valid values are 2012-2025.
+#' Valid values are 1998-2010 and 2012-2025.
 #' @return dataframe with the number of graduates per school and district
 #' @keywords internal
 get_grad_count <- function(end_year) {
-  if (end_year < 2012 | end_year > 2025) {
-    stop(paste0(end_year, " not yet supported. Valid years are 2012-2025."))
+  if (!end_year %in% get_source_years("grad_count")) {
+    stop(paste0(end_year, " not yet supported. Valid years are 1998-2010 and 2012-2025."))
   }
 
   source_result <- get_raw_grad_file_result(end_year)
@@ -154,7 +154,7 @@ get_grad_rate <- function(end_year, methodology) {
 #' Downloads and processes graduation count data.
 #'
 #' @param end_year End of the academic year - eg 2006-07 is 2007.
-#' Valid values are 2012-2025.
+#' Valid values are 1998-2010 and 2012-2025.
 #' @return dataframe with grad counts
 #' @export
 #' @examples
@@ -169,8 +169,10 @@ fetch_grad_count <- function(end_year) {
     process_grad_count(end_year)
 
   df <- tidy_grad_count(df, end_year)
+  if (end_year <= 2010) df <- .early_grad_count(df)
 
   df <- id_grad_aggs(df)
+  if (end_year <= 2010) df <- .early_grad_flags(df)
 
   possible_cols <- c(
     "end_year",
@@ -188,10 +190,45 @@ fetch_grad_count <- function(end_year) {
     "is_charter"
   )
 
+  if (end_year <= 2010) possible_cols <- c(possible_cols, "is_rollup")
+
   df <- df %>%
     dplyr::select(dplyr::one_of(possible_cols))
 
   attach_source_results(df, source_records)
+}
+
+# The 1998-2010 files count graduates by race and gender together. Gender and
+# race totals are sums of those printed cells and are flagged as such.
+.early_grad_count <- function(df) {
+  df <- as.data.frame(dplyr::ungroup(df))
+  df$is_rollup <- df$subgroup %in% c("male", "female", "white", "black", "hispanic",
+                                     "asian", "native_american", "pacific islander",
+                                     "multiracial")
+  # The class of 1998 file heads its columns ASIAN then NAT_AM, but holds 202.5
+  # and 4,341 statewide; every later file has about 4,600 Asian and 130 American
+  # Indian graduates. The heading looks reversed, so neither group is served.
+  if (df$end_year[1L] == 1998L) {
+    df$graduated_count[grepl("asian|native_american", df$subgroup)] <- NA_real_
+  }
+  # Groups a year's file does not print have no rows.
+  printed <- tapply(!is.na(df$graduated_count), df$subgroup, any)
+  df <- df[df$subgroup %in% c(names(printed)[printed],
+                              if (df$end_year[1L] == 1998L) grep("asian|native_american", names(printed), value = TRUE)), ]
+  df$subgroup[df$subgroup == "native_american"] <- "american indian"
+  df$cohort_count <- NA_real_
+  df
+}
+
+# County totals carry school code 998, or 999 with district 9999 (class of
+# 2009). Before those files used county 80 for charter schools they do not say
+# which schools are charters.
+.early_grad_flags <- function(df) {
+  df$is_county <- df$is_county | (df$school_id == "998" & !df$is_state)
+  df$is_district <- df$is_district & !df$is_county
+  df$is_school <- df$is_school & !df$is_county
+  if (!"80" %in% df$county_id) df$is_charter[df$is_school | df$is_district] <- NA
+  df
 }
 
 
@@ -199,8 +236,15 @@ fetch_grad_count <- function(end_year) {
 #'
 #' Downloads and processes graduation rate data.
 #'
+#' `end_year` is the class: the school year in which it was due to finish four
+#' years of high school. The class of 2023-24 is `2024` for both methods, so
+#' `fetch_grad_rate(2024, "5 year")` is that class after a fifth year, in 2025.
+#' These are the state's own rates. [fetch_grad_rate_crosstab()] and
+#' [fetch_spr_fed_grad()] have the federal ones.
+#'
 #' @param end_year End of the academic year - eg 2006-07 is 2007.
-#' Valid values are 2011-2025.
+#' Valid values are 2011-2025 for four years and 2012-2024 for five. The
+#' five-year files have no student groups.
 #' @param methodology Character string specifying calculation methodology.
 #' One of "4 year" or "5 year".
 #' @return dataframe with grad rate

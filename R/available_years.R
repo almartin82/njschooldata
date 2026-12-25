@@ -15,6 +15,10 @@
   sped_by_grade = "fetch_sped_by_grade",
   graduation_count = "fetch_grad_count",
   graduation_6yr = "fetch_6yr_grad_rate",
+  graduation_crosstab = "fetch_grad_rate_crosstab",
+  dropout = "fetch_dropout_by_group",
+  assessment_early = "fetch_early_assessment",
+  assessment_hspt = "fetch_hspt",
   assessment_access = "fetch_access",
   state_aid = "fetch_state_aid",
   essa_chronic_absence = "fetch_essa_chronic_absenteeism"
@@ -49,6 +53,10 @@
   sped_by_grade = get_valid_sped_by_grade_years(),
   graduation_count = get_source_years("grad_count"),
   graduation_6yr = get_source_years("grate_6yr"),
+  graduation_crosstab = .nj_grad_crosstab_years[["4"]],
+  dropout = .nj_pr_dropout_years,
+  assessment_early = sort(unique(.nj_early_assessments()$end_year)),
+  assessment_hspt = 1999:2001,
   assessment_access = get_source_years("access"),
   state_aid = get_source_years("state_aid", capability = "raw"),
   essa_chronic_absence = get_source_years("essa_chronic_absence")
@@ -124,7 +132,17 @@
     graduation = .graduation_source_descriptor(year)$url,
     graduation_count = resolve_source_url("grad_count", year),
     graduation_6yr = get_spr_6yr_grad_url(year),
-    industry_credentials = , school_day = , absence = get_spr_url(year),
+    graduation_crosstab = .nj_grad_crosstab_url(year, 4L),
+    dropout = resolve_source_url("report_card", year, level = "school"),
+    assessment_early = {
+      early <- .nj_early_assessments()
+      early$url[early$end_year == year]
+    },
+    assessment_hspt = .nj_hspt_files()$url[.nj_hspt_files()$end_year == max(year, 2000L)],
+    industry_credentials = , school_day = get_spr_url(year),
+    absence = if (year %in% .nj_pr_absence_years) {
+      resolve_source_url("report_card", year, level = "school")
+    } else get_spr_url(year),
     pride_waitlist = "https://www.nj.gov/education/finance/fp/acfr/search/25/6020.pdf",
     community_paterson_waitlist = "https://www.nj.gov/education/finance/fp/acfr/search/25/6021.pdf",
     camden_prep_waitlist = "https://www.nj.gov/education/chartsch/renaissance/reports/docs/camden/2024/CamdenPrep_AnnualReport_24.pdf",
@@ -176,7 +194,8 @@
 #' `options(njschooldata.release_sources = FALSE)` makes release-backed cells download live.
 #'
 #' Enrollment, absence, graduation, finance, sped, sped_by_grade, sped_share,
-#' ell, graduation_count, graduation_6yr, assessment_access, state_aid
+#' ell, graduation_count, graduation_6yr, graduation_crosstab (four-year
+#' classes), dropout, assessment_access, state_aid
 #' and essa_chronic_absence coverage is declared.
 #' The school SPR types `school_day` and `industry_credentials` cover
 #' durations and credential counts respectively. The separate credential
@@ -184,8 +203,10 @@
 #' Absence excludes 2020, when chronic absenteeism was not published.
 #' Assessment types include assessment (PARCC/NJSLA), assessment_njgpa,
 #' assessment_legacy, assessment_access, assessment_dlm, assessment_apa,
-#' assessment_parcc_fall and assessment_start_strong. PARCC/NJSLA and legacy
-#' assessments require explicit grade/course selectors. Other known fetch families
+#' assessment_parcc_fall, assessment_start_strong, assessment_early (ESPA, GEPA
+#' and HSPA before 2004) and assessment_hspt. PARCC/NJSLA and legacy
+#' assessments require explicit grade/course selectors, and assessment_early a
+#' test name. Other known fetch families
 #' raise an error containing "coverage not yet declared".
 #'
 #' @param type A single fetch family name, such as `"enrollment"`, or `NULL`

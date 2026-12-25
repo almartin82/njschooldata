@@ -417,7 +417,8 @@ process_days_absent_cols <- function(df) {
 #' Downloads and extracts chronic absenteeism data from the SPR database.
 #' Chronic absenteeism is defined as missing 10% or more of school days.
 #'
-#' @param end_year A school year (2017-2025). Year is the end of the academic
+#' @param end_year A school year (2013-2019 or 2021-2025; 2013-2016 are school
+#'   level, total only). Year is the end of the academic
 #'   year - eg 2020-21 school year is end_year '2021'.
 #' @param level One of "school" or "district". "school" returns school-level
 #'   data, "district" returns district and state-level data.
@@ -447,6 +448,9 @@ process_days_absent_cols <- function(df) {
 #'   filter(subgroup == "total population")
 #' }
 fetch_chronic_absenteeism <- function(end_year, level = "school") {
+  if (end_year %in% .nj_pr_absence_years) {
+    return(.nj_pr_chronic_absence(end_year, level))
+  }
   # Sheet renamed in 2024-25: ChronicAbsenteeism -> ChronicAbsenteeismStudentGroup
   sheet_name <- spr_sheet_for_year(
     end_year, "ChronicAbsenteeism", "ChronicAbsenteeismStudentGroup"
@@ -583,7 +587,7 @@ fetch_absenteeism_by_grade <- function(end_year, level = "school") {
 #'
 #' The output carries separate day-count and percent-of-days bands, with
 #' character NA where a band was not published. Day-count bands are published
-#' in 2017-2023; abs_15_plus is the printed 2017 "15+" band, whereas
+#' in 2016-2023; abs_15_plus is the printed 2016 and 2017 "15+" band, whereas
 #' abs_over_15 is the later "over 15" band. Percent-of-days bands are published
 #' in 2024-2025. The first nonzero band retains separate names for the printed
 #' greater-than-zero lower bound in 2024 and 0.1 lower bound in 2025.
@@ -610,6 +614,7 @@ fetch_days_absent <- function(end_year, level = "school") {
          paste(absence_supported_years("days_absent"), collapse = ", "),
          call. = FALSE)
   }
+  if (end_year == 2016L) return(.nj_pr_days_absent(end_year, level))
   # Use generic extractor
   df <- fetch_spr_data(
     sheet_name = "DaysAbsent",

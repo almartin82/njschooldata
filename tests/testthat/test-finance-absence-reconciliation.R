@@ -8,7 +8,8 @@ reconciliation_fetch <- function(expr) {
 }
 
 test_that("verified absence years agree with the source registry offline", {
-  expect_identical(get_available_years("absence"), c(2017:2019, 2021:2025))
+  expect_identical(get_available_years("absence"), c(2013:2019, 2021:2025))
+  expect_identical(absence_supported_years("chronic", "district"), c(2017:2019, 2021:2025))
   expect_identical(get_available_years("absence"), get_source_years("absence"))
   expect_false(2020L %in% get_available_years("absence"))
   expect_true(all(2019:2021 %in% get_available_years("finance")))

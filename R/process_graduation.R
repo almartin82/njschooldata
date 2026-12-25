@@ -289,6 +289,24 @@ process_grad_count <- function(df, end_year) {
 #' @keywords internal
 process_grad_rate <- function(df, end_year, methodology) {
 
+  # The Cohort 2020-2024 files head both rates with the class year, for example
+  # "Cohort 2023 4-Year Graduation Rate" and "2024 5 Year Graduation Rate".
+  if (methodology == "5 year" && end_year >= 2020) {
+    for (n in 4:5) {
+      column <- grep(paste0("^(cohort )?", end_year, " ", n, "[ -]year graduation rate$"),
+                     names(df))
+      if (length(column) != 1L) {
+        stop("Unrecognized ", n, "-year rate column for class of ", end_year, call. = FALSE)
+      }
+      text <- as.character(df[[column]])
+      text[!grepl("^[0-9.]+$", text)] <- NA_character_
+      df[[column]] <- NULL
+      df[[c("four_yr_grad_rate", "grad_rate")[n - 3L]]] <-
+        graduation_rate_fraction(as.numeric(text), end_year, five_year = TRUE)
+    }
+    return(df)
+  }
+
   if (methodology == "5 year") {
     # The 5-year files contain both 4yr and 5yr columns.
     # process_grate() already mapped "Four Year Graduation Rate" -> grad_rate.
@@ -360,7 +378,7 @@ process_grad_rate <- function(df, end_year, methodology) {
 }
 
 graduation_rate_fraction <- function(x, end_year, five_year = FALSE) {
-  known_years <- if (five_year) 2012:2019 else 2011:2025
+  known_years <- if (five_year) 2012:2024 else 2011:2025
   if (length(end_year) != 1L || is.na(end_year) || !end_year %in% known_years) {
     stop("Unknown graduation rate scale for end_year ", end_year, call. = FALSE)
   }

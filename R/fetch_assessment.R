@@ -402,7 +402,7 @@ fetch_all_njgpa <- function(allow_partial = FALSE) {
 #' Builds the URL for a given year's ACCESS data file.
 #' URL structure changed between years.
 #'
-#' @param end_year A school year (2022-2025)
+#' @param end_year A school year (2022-2026)
 #' @return URL string
 #' @keywords internal
 get_access_url <- function(end_year) {
@@ -432,6 +432,8 @@ get_access_url <- function(end_year) {
       df <- readxl::read_excel(
         path = path, sheet = sheet, skip = 3, na = "*", guess_max = 10000
       )
+      # The 2026 Grade 10 sheet carries two empty columns after the table.
+      df <- df[, seq_len(13L), drop = FALSE]
       # Extract grade from sheet name
       if (sheet == "Kindergarten") {
         df$grade <- "K"
@@ -455,6 +457,7 @@ get_access_url <- function(end_year) {
     access_data <- readxl::read_excel(
       path = path, sheet = sheet_name, skip = 3, na = "*", guess_max = 10000
     )
+    access_data <- access_data[, seq_len(13L), drop = FALSE]
     access_data$grade <- grade_label
   }
 
@@ -498,7 +501,7 @@ get_raw_access <- function(end_year, grade = "all") {
 #' Cleans and standardizes ACCESS data.
 #'
 #' @param access_file Output of get_raw_access
-#' @param end_year A school year (2022-2025)
+#' @param end_year A school year (2022-2026)
 #' @return Processed ACCESS dataframe
 #' @keywords internal
 process_access <- function(access_file, end_year) {
@@ -585,7 +588,7 @@ process_access <- function(access_file, end_year) {
 #' assessment results. ACCESS measures English language proficiency
 #' for ELL students across grades K-12.
 #'
-#' @param end_year A school year. Valid values are 2022-2025.
+#' @param end_year A school year. Valid values are 2022-2026.
 #' @param grade Grade level: "K" or 0 for Kindergarten, 1-12 for other grades,
 #'   or "all" (default) to get all grades combined.
 #' @return Processed ACCESS dataframe with columns including:
@@ -631,7 +634,7 @@ fetch_access <- function(end_year, grade = "all") {
 #' @param allow_partial If `FALSE` (default), a failed year aborts the request.
 #'   If `TRUE`, successful years are returned with request status available from
 #'   [get_source_results()].
-#' @return A data frame with all ACCESS results (2022-2025, all grades)
+#' @return A data frame with all ACCESS results (2022-2026, all grades)
 #' @export
 #' @examples
 #' \dontrun{

@@ -1,5 +1,35 @@
 # njschooldata (development version)
 
+* `fetch_absence()` and `fetch_chronic_absenteeism()` now serve 2013-2016 at
+  school level, from the school Performance Report workbooks. Those years print
+  one schoolwide rate per school, with no district, state or student group rows.
+  The 2013-2015 workbooks list no school with a grade 12.
+  `fetch_absence(2016, type = "days_absent")` serves the days-absent bands.
+* `fetch_dropout_by_group()` is new: one-year dropout rates by school and
+  student group, 2012-2016.
+* `fetch_grad_rate(methodology = "5 year")` now covers the classes of 2020 to
+  2024. `end_year` is the class year, as before: `2024` is the class of 2023-24,
+  measured after a fifth year in 2025. The class's printed four-year rate is
+  returned in `four_yr_grad_rate`.
+* `fetch_grad_rate_crosstab()` is new: four-, five- and six-year rates for every
+  school, district and the state by gender, race, English learner status and
+  disability status, alone and combined, under both the state and the federal
+  definition. Four-year classes of 2019-2025, five-year 2018-2024, six-year 2023.
+* `fetch_grad_count()` now covers the classes of 1998 to 2010, with graduates by
+  school, race and gender. Race and gender totals are sums of printed cells and
+  are flagged in `is_rollup`, a column these years add. There is no cohort count
+  before 2012. The class of 1998 Asian and American Indian cells are missing
+  because the file's two column headings appear to be reversed.
+* `fetch_early_assessment()` is new: the ESPA (grade 4, 1999-2002), GEPA (grade
+  8, 2000-2002) and first HSPA (grade 11, 2002) by school, for general
+  education, special education, limited English proficient and all students.
+  `fetch_hspt()` is new: the grade 11 HSPT given in October 1998, 1999 and 2000.
+* `fetch_access()` now covers 2026.
+* Some of these NJDOE files are read from their public address, or from an
+  Internet Archive capture where the department has taken the file down, rather
+  than from the package's own copies. Each is checked against a recorded SHA-256
+  and refused if it has changed.
+
 * `fetch_postsecondary_enrollment()` now serves 2024 and 2025 from NJDOE's
   standalone postsecondary enrollment workbooks (2023-24 and 2024-25), which
   print school, district and state rows. Classes of 2023 through 2025 are

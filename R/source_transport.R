@@ -279,6 +279,8 @@ download_source <- function(url, source_type,
     # by length and SHA-256; a held URL never falls through to nj.gov.
     released <- .release_source(url, source_type)
     if (!is.null(released)) return(released)
+    recorded <- .publisher_source(url, source_type, timeout, retries)
+    if (!is.null(recorded)) return(recorded)
   }
 
   initial_check <- tryCatch(

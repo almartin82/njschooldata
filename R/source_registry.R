@@ -36,8 +36,8 @@
   ),
   access = list(
     aliases = c("access", "wida_access"),
-    raw_years = 2022:2025,
-    tidy_years = 2022:2025,
+    raw_years = 2022:2026,
+    tidy_years = 2022:2026,
     skipped_years = integer(),
     source_type = "xlsx",
     hosts = "www.nj.gov",
@@ -54,8 +54,8 @@
   ),
   grate_5yr = list(
     aliases = "grate_5yr",
-    raw_years = 2012:2019,
-    tidy_years = 2012:2019,
+    raw_years = 2012:2024,
+    tidy_years = 2012:2024,
     skipped_years = integer(),
     source_type = "xlsx",
     hosts = "www.nj.gov",
@@ -73,7 +73,7 @@
   grad_count = list(
     aliases = c("grad_count", "gcount"),
     raw_years = 1998:2025,
-    tidy_years = 2012:2025,
+    tidy_years = c(1998:2010, 2012:2025),
     skipped_years = integer(),
     source_type = c("zip", "xls", "xlsx"),
     hosts = c("www.nj.gov", "www.state.nj.us"),
@@ -621,7 +621,12 @@ state_aid_year_code <- function(end_year) {
     `2019` = c(
       "Cohort2019_4-YearAnd5-YearAdjustedCohortGraduationRates.xlsx",
       "xlsx", "3"
-    )
+    ),
+    `2020` = c("2020_4-Year_and_5-Year_AdjustedCohortGraduationRates.xlsx", "xlsx", "5"),
+    `2021` = c("Cohort2021_4Year5Year_AdjustedCohortGraduationRates.xlsx", "xlsx", "5"),
+    `2022` = c("Cohort2022_4Year5Year_AdjustedCohortGraduationRates.xlsx", "xlsx", "5"),
+    `2023` = c("Cohort2023_4Year5Year_AdjustedCohortGraduationRates.xlsx", "xlsx", "5"),
+    `2024` = c("Cohort2024_4Year5Year_AdjustedCohortGraduationRates.xlsx", "xlsx", "5")
   )
   descriptor <- if (methodology == "4 year") {
     four_year[[as.character(end_year)]]
@@ -677,7 +682,7 @@ resolve_source_url <- function(data_type, end_year = NULL, ...) {
       paste0(
         "https://www.nj.gov/education/assessment/results/reports/",
         sy_start, sy_end, "/", directory, "/ACCESS_ELLS_DataFile_",
-        end_year - 1L, "-", sy_end, ".xlsx"
+        end_year - 1L, if (end_year >= 2026) "_" else "-", sy_end, ".xlsx"
       )
     },
     spr = {

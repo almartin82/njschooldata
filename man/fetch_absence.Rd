@@ -13,7 +13,7 @@ fetch_absence(
 )
 }
 \arguments{
-\item{end_year}{A school year (2017-2025). Year is the end of the academic
+\item{end_year}{A school year (2013-2025, except 2020). Year is the end of the academic
 year — e.g., the 2023-24 school year is \code{end_year = 2024}.}
 
 \item{level}{One of \code{"school"} or \code{"district"}. Default
@@ -44,10 +44,17 @@ A data frame with chronic absenteeism data. When \code{tidy = TRUE},
     \item \code{male}, \code{female}
   }
 
+For 2013-2016 NJDOE printed one schoolwide chronic absenteeism rate per
+school, so those years need `level = "school"` and return only the total. The
+2013-2015 workbooks list no school with a grade 12. A chronically absent student is
+one who missed 10 percent or more of the days enrolled; NJDOE states that
+definition in its 2014-15 guide and later. The state's average daily
+attendance and days-absent bands are different measures.
+
 The 2020 workbook omits the absence sheets; by_grade additionally excludes
-2017. For days_absent, the 2017 long distribution is reshaped without changing
-values. Day-count bands abs_0, abs_1_5, abs_6_10 and abs_11_15 (2017-2023),
-abs_15_plus (2017), and abs_over_15 (2018-2023) are distinct from the
+2013-2017 and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
+values. Day-count bands abs_0, abs_1_5, abs_6_10 and abs_11_15 (2016-2023),
+abs_15_plus (2016-2017), and abs_over_15 (2018-2023) are distinct from the
 percent-of-days bands in 2024-2025. The printed 15+ and over-15 boundaries
 remain separate. Percent-of-days bands share names across 2024-2025 except
 absent_gt0_to_6_9_pctdays (2024) and absent_0_1_to_6_9_pctdays (2025),

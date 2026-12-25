@@ -26,7 +26,7 @@ Data frame with days absent statistics including:
 
 The output carries separate day-count and percent-of-days bands, with
 character NA where a band was not published. Day-count bands are published
-in 2017-2023; abs_15_plus is the printed 2017 "15+" band, whereas
+in 2016-2023; abs_15_plus is the printed 2016 and 2017 "15+" band, whereas
 abs_over_15 is the later "over 15" band. Percent-of-days bands are published
 in 2024-2025. The first nonzero band retains separate names for the printed
 greater-than-zero lower bound in 2024 and 0.1 lower bound in 2025.

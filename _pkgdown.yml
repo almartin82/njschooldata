@@ -56,6 +56,8 @@ reference:
     desc: Functions for historical NJ assessment data (2004-2014)
     contents:
       - fetch_old_nj_assess
+      - fetch_early_assessment
+      - fetch_hspt
       - fetch_njask
       - fetch_hspa
       - fetch_gepa
@@ -66,6 +68,8 @@ reference:
     contents:
       - fetch_grad_rate
       - fetch_grad_count
+      - fetch_grad_rate_crosstab
+      - fetch_dropout_by_group
       - fetch_6yr_grad_rate
       - fetch_all_6yr_grad_rate
       - id_grad_aggs

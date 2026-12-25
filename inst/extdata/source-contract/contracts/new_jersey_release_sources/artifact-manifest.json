@@ -15995,6 +15995,699 @@
         "tag": "sources-2026-12-17-postsecondary"
       },
       "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-1998.zip",
+      "byte_length": 66821,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050643id_/http://www.state.nj.us/education/data/grd/grd99/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd99/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "1998",
+        "family": "graduation",
+        "file_id": "early-graduates-1998.zip"
+      },
+      "sha256": "bdaf4dfb575fc8f4008a8f65f60eab328f51911a7a606d33413d0626fe768122",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd99/grd.zip",
+      "storage": {
+        "asset_id": 941521346,
+        "asset_name": "graduates-1998.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-1998.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-1999.zip",
+      "byte_length": 55965,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050641id_/http://www.state.nj.us/education/data/grd/grd00/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd00/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "1999",
+        "family": "graduation",
+        "file_id": "early-graduates-1999.zip"
+      },
+      "sha256": "ecc41aad43fa0ff61a071ad8cfecbaa714a1dbe41b130fb2691f882aaeec9957",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd00/grd.zip",
+      "storage": {
+        "asset_id": 941521348,
+        "asset_name": "graduates-1999.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-1999.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2000.zip",
+      "byte_length": 64324,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050640id_/http://www.state.nj.us/education/data/grd/grd01/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd01/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2000",
+        "family": "graduation",
+        "file_id": "early-graduates-2000.zip"
+      },
+      "sha256": "512f37fb4ba03f675ccaf91acb435eb14f367e46502a03f962f71c31c7d7b6b3",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd01/grd.zip",
+      "storage": {
+        "asset_id": 941521347,
+        "asset_name": "graduates-2000.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2000.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2001.zip",
+      "byte_length": 61837,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050638id_/http://www.state.nj.us/education/data/grd/grd02/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd02/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2001",
+        "family": "graduation",
+        "file_id": "early-graduates-2001.zip"
+      },
+      "sha256": "cc90d42aeab8b9c870f03ca7817c3e1928501023a396589c531b08d20043d816",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd02/grd.zip",
+      "storage": {
+        "asset_id": 941521398,
+        "asset_name": "graduates-2001.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2001.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2002.zip",
+      "byte_length": 64758,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050637id_/http://www.state.nj.us/education/data/grd/grd03/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd03/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2002",
+        "family": "graduation",
+        "file_id": "early-graduates-2002.zip"
+      },
+      "sha256": "e16005990083b21564e34f907653ef1e928cf12fbda2c31fe40e57a39ed1fba0",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd03/grd.zip",
+      "storage": {
+        "asset_id": 941521448,
+        "asset_name": "graduates-2002.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2002.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2003.zip",
+      "byte_length": 70356,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050636id_/http://www.state.nj.us/education/data/grd/grd04/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd04/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2003",
+        "family": "graduation",
+        "file_id": "early-graduates-2003.zip"
+      },
+      "sha256": "59d6ec4c0d350e4264a37e914baf872af687e05124364886f1d6483c9fca2292",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd04/grd.zip",
+      "storage": {
+        "asset_id": 941521461,
+        "asset_name": "graduates-2003.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2003.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2004.zip",
+      "byte_length": 62566,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050634id_/http://www.state.nj.us/education/data/grd/grd05/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd05/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2004",
+        "family": "graduation",
+        "file_id": "early-graduates-2004.zip"
+      },
+      "sha256": "e2ed52d3acbed1f647839910cb0ca87c65f72d63e9a1138935ed95d202c8dedb",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd05/grd.zip",
+      "storage": {
+        "asset_id": 941521466,
+        "asset_name": "graduates-2004.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2004.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2005.zip",
+      "byte_length": 63303,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050625id_/http://www.state.nj.us/education/data/grd/grd06/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd06/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2005",
+        "family": "graduation",
+        "file_id": "early-graduates-2005.zip"
+      },
+      "sha256": "57fdc11811959d54dd393cf555a5f021db1a04829a15be6f59f23d9ab6e99090",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd06/grd.zip",
+      "storage": {
+        "asset_id": 941521480,
+        "asset_name": "graduates-2005.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2005.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2006.zip",
+      "byte_length": 63161,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050624id_/http://www.state.nj.us/education/data/grd/grd07/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd07/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2006",
+        "family": "graduation",
+        "file_id": "early-graduates-2006.zip"
+      },
+      "sha256": "2ccd671a7ebd5d83a6d04cc9ac1e0ab9873d9abf8492bfb710e955a1daa0bac5",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd07/grd.zip",
+      "storage": {
+        "asset_id": 941521482,
+        "asset_name": "graduates-2006.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2006.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2007.zip",
+      "byte_length": 65745,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050622id_/http://www.state.nj.us/education/data/grd/grd08/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd08/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2007",
+        "family": "graduation",
+        "file_id": "early-graduates-2007.zip"
+      },
+      "sha256": "54c463416d3cb72ec6e7bb32e422cfc598a01095cc195cfd1c952903720be0d8",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd08/grd.zip",
+      "storage": {
+        "asset_id": 941521509,
+        "asset_name": "graduates-2007.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2007.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-graduates-2008.zip",
+      "byte_length": 67721,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709050621id_/http://www.state.nj.us/education/data/grd/grd09/grd.zip",
+        "file_name": "grd.zip",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "zip",
+        "url": "https://www.state.nj.us/education/data/grd/grd09/grd.zip"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2008",
+        "family": "graduation",
+        "file_id": "early-graduates-2008.zip"
+      },
+      "sha256": "434264826a4ec66400a5c168d0e9470de4671ffe620be640eac072176d107513",
+      "source_identity": "https://www.state.nj.us/education/data/grd/grd09/grd.zip",
+      "storage": {
+        "asset_id": 941521508,
+        "asset_name": "graduates-2008.zip",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/graduates-2008.zip",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-espa-1999.txt",
+      "byte_length": 788100,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709024611id_/http://www.state.nj.us/education/schools/achievement/2000/espa.zip",
+        "file_name": "DFGFILE99b.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2000/espa.zip#DFGFILE99b.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "1999",
+        "family": "assessment",
+        "file_id": "early-espa-1999.txt"
+      },
+      "sha256": "a270d81121fdb4f9506f62f26f5f220790cfa8788fe294d537c73b396df92a0b",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2000/espa.zip#DFGFILE99b.txt",
+      "storage": {
+        "asset_id": 941521211,
+        "asset_name": "espa-1999.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/espa-1999.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-espa-2000.txt",
+      "byte_length": 797046,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709024558id_/http://www.state.nj.us/education/schools/achievement/2001/espa.zip",
+        "file_name": "espa.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2001/espa.zip#espa.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2000",
+        "family": "assessment",
+        "file_id": "early-espa-2000.txt"
+      },
+      "sha256": "10aa3ccddfeeecd831de1c12da1fca7d24f27b43504b9dee336a5376c7b3896f",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2001/espa.zip#espa.txt",
+      "storage": {
+        "asset_id": 941521219,
+        "asset_name": "espa-2000.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/espa-2000.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-espa-2001.txt",
+      "byte_length": 804714,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709024508id_/http://www.state.nj.us/education/schools/achievement/2002/espa.zip",
+        "file_name": "ESPA2001.TXT",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2002/espa.zip#ESPA2001.TXT"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2001",
+        "family": "assessment",
+        "file_id": "early-espa-2001.txt"
+      },
+      "sha256": "58dd07ad0533b0679400eab74e410c2ec4033e52d10bdcfb2340a20f37635315",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2002/espa.zip#ESPA2001.TXT",
+      "storage": {
+        "asset_id": 941521212,
+        "asset_name": "espa-2001.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/espa-2001.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-espa-2002.txt",
+      "byte_length": 832846,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709024431id_/http://www.state.nj.us/education/schools/achievement/2003/espa.zip",
+        "file_name": "2002-ESPA-State-Summary.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2003/espa.zip#2002-ESPA-State-Summary.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2002",
+        "family": "assessment",
+        "file_id": "early-espa-2002.txt"
+      },
+      "sha256": "7d799bd4c881fce4b1f819a7b95e9d909a7f14d3fd34b60662c4567d15982896",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2003/espa.zip#2002-ESPA-State-Summary.txt",
+      "storage": {
+        "asset_id": 941521223,
+        "asset_name": "espa-2002.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/espa-2002.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-gepa-2000.txt",
+      "byte_length": 492882,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709064940id_/http://www.state.nj.us/education/schools/achievement/2001/gepa.zip",
+        "file_name": "gepa.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2001/gepa.zip#gepa.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2000",
+        "family": "assessment",
+        "file_id": "early-gepa-2000.txt"
+      },
+      "sha256": "7f6beb2c9e6a5bb66dc27032a736b328e359363c2ee8eaddf9a5d0bc335a7437",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2001/gepa.zip#gepa.txt",
+      "storage": {
+        "asset_id": 941521222,
+        "asset_name": "gepa-2000.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/gepa-2000.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-gepa-2001.txt",
+      "byte_length": 505662,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709024512id_/http://www.state.nj.us/education/schools/achievement/2002/gepa.zip",
+        "file_name": "GEPA2001.TXT",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2002/gepa.zip#GEPA2001.TXT"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2001",
+        "family": "assessment",
+        "file_id": "early-gepa-2001.txt"
+      },
+      "sha256": "352cda6028730ecd52a2716e9c0f9a01a34d77d744e1c3c9804a0a51626dcb91",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2002/gepa.zip#GEPA2001.TXT",
+      "storage": {
+        "asset_id": 941521320,
+        "asset_name": "gepa-2001.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/gepa-2001.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-gepa-2002.txt",
+      "byte_length": 551700,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709024456id_/http://www.state.nj.us/education/schools/achievement/2003/gepa.zip",
+        "file_name": "GEPA2002.TXT",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2003/gepa.zip#GEPA2002.TXT"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2002",
+        "family": "assessment",
+        "file_id": "early-gepa-2002.txt"
+      },
+      "sha256": "33aba25c6b3a86baa9c440d792479fbdf5e11e8be6e3b99bfeca3c16ce59f8ca",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2003/gepa.zip#GEPA2002.TXT",
+      "storage": {
+        "asset_id": 941521349,
+        "asset_name": "gepa-2002.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/gepa-2002.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-hspa-2002.txt",
+      "byte_length": 296550,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20151016135212id_/http://www.state.nj.us/education/schools/achievement/2003/hspa.zip",
+        "file_name": "HSPA2002.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2003/hspa.zip#HSPA2002.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2002",
+        "family": "assessment",
+        "file_id": "early-hspa-2002.txt"
+      },
+      "sha256": "e66ab0e2632e65624b1d3055c9b905723bf864274954b5411f38ee2aa3002235",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2003/hspa.zip#HSPA2002.txt",
+      "storage": {
+        "asset_id": 941521536,
+        "asset_name": "hspa-2002.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/hspa-2002.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-hspt-2000.txt",
+      "byte_length": 115692,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709064930id_/http://www.state.nj.us/education/schools/achievement/2001/hspt.zip",
+        "file_name": "hspt.txt",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2001/hspt.zip#hspt.txt"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2000",
+        "family": "assessment",
+        "file_id": "early-hspt-2000.txt"
+      },
+      "sha256": "78cb6d5b080bf6991cd045814be704763ee7226f49826ea430f46c01e2fd2848",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2001/hspt.zip#hspt.txt",
+      "storage": {
+        "asset_id": 941521539,
+        "asset_name": "hspt-2000.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/hspt-2000.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
+    },
+    {
+      "artifact_id": "early-hspt-2001.txt",
+      "byte_length": 116436,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "capture_url": "https://web.archive.org/web/20160709024514id_/http://www.state.nj.us/education/schools/achievement/2002/hspt.zip",
+        "file_name": "HSPTFALL2000.TXT",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-25T16:00:00.000000Z",
+        "source_type": "text",
+        "url": "http://www.state.nj.us/education/schools/achievement/2002/hspt.zip#HSPTFALL2000.TXT"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2001",
+        "family": "assessment",
+        "file_id": "early-hspt-2001.txt"
+      },
+      "sha256": "1b4ee569ccac021154242e0b459ffeb9a57fba96bb39fe28d956eda5a559574e",
+      "source_identity": "http://www.state.nj.us/education/schools/achievement/2002/hspt.zip#HSPTFALL2000.TXT",
+      "storage": {
+        "asset_id": 941521538,
+        "asset_name": "hspt-2001.txt",
+        "backend": "release_asset",
+        "download_url": "https://github.com/almartin82/njschooldata/releases/download/sources-2026-12-25/hspt-2001.txt",
+        "release_id": 497494667,
+        "repository": "almartin82/njschooldata",
+        "tag": "sources-2026-12-25"
+      },
+      "tier": "shipped"
     }
   ],
   "contract_id": "new_jersey_release_sources",

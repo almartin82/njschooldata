@@ -12,7 +12,7 @@ If `TRUE`, successful years are returned with request status available from
 [get_source_results()].}
 }
 \value{
-A data frame with all ACCESS results (2022-2025, all grades)
+A data frame with all ACCESS results (2022-2026, all grades)
 }
 \description{
 Convenience function to download and combine all available ACCESS
