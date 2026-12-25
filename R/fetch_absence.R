@@ -11,7 +11,10 @@ absence_supported_years <- function(type = "chronic", level = "school") {
   years <- get_source_years("absence")
   if (level == "district") years <- years[years >= 2017L]
   if (type == "days_absent") years <- years[years >= 2016L]
-  if (type == "by_grade") years <- years[years >= 2018L]
+  # 2017 by grade is served for the state only, which is a district-level row.
+  if (type == "by_grade") {
+    years <- years[years >= if (level == "district") 2017L else 2018L]
+  }
   if (type == "essa") years <- get_source_years("essa_chronic_absence")
   years
 }
@@ -141,8 +144,12 @@ tidy_absence <- function(df) {
 #' for a withheld rate, so `chronically_absent_rate` is missing on those rows.
 #' A 0 beside a printed target is kept.
 #'
+#' For `type = "by_grade"`, the statewide rate for each grade is on the
+#' `is_state` rows of `level = "district"`, for 2017-2019 and 2021-2025. For
+#' 2017 those statewide rows are all that is returned.
+#'
 #' The 2020 workbook omits the absence sheets; by_grade additionally excludes
-#' 2013-2017 and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
+#' 2013-2016 (and 2017 at school level) and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
 #' values. Day-count bands abs_0, abs_1_5, abs_6_10 and abs_11_15 (2016-2023),
 #' abs_15_plus (2016-2017), and abs_over_15 (2018-2023) are distinct from the
 #' percent-of-days bands in 2024-2025. The printed 15+ and over-15 boundaries
@@ -192,9 +199,11 @@ fetch_absence <- function(end_year, level = "school", type = "chronic",
   }
 
   # Check cache
-  if (!end_year %in% absence_supported_years(type)) {
+  years <- absence_supported_years(type)
+  if (type == "by_grade") years <- absence_supported_years(type, level)
+  if (!end_year %in% years) {
     stop("Absence type '", type, "' is not published for end_year ", end_year,
-         ". Supported years: ", paste(absence_supported_years(type), collapse = ", "),
+         ". Supported years: ", paste(years, collapse = ", "),
          call. = FALSE)
   }
   if (use_cache) {

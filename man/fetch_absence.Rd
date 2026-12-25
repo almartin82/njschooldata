@@ -51,7 +51,7 @@ one who missed 10 percent or more of the days enrolled; NJDOE states that
 definition in its 2014-15 guide and later. The state's average daily
 attendance and days-absent bands are different measures.
 
-`chronically_absent_count`, the last column for `type = "chronic"`, is the
+`chronically_absent_count`, for `type = "chronic"`, is the
 printed number of chronically absent students (2018-2019 and 2021-2025). It is
 missing where NJDOE masks it, which it sometimes does beside a printed rate.
 
@@ -60,8 +60,12 @@ school rows where NJDOE prints 0 beside a masked (`**`) target. That 0 stands
 for a withheld rate, so `chronically_absent_rate` is missing on those rows.
 A 0 beside a printed target is kept.
 
+For `type = "by_grade"`, the statewide rate for each grade is on the
+`is_state` rows of `level = "district"`, for 2017-2019 and 2021-2025. For
+2017 those statewide rows are all that is returned.
+
 The 2020 workbook omits the absence sheets; by_grade additionally excludes
-2013-2017 and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
+2013-2016 (and 2017 at school level) and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
 values. Day-count bands abs_0, abs_1_5, abs_6_10 and abs_11_15 (2016-2023),
 abs_15_plus (2016-2017), and abs_over_15 (2018-2023) are distinct from the
 percent-of-days bands in 2024-2025. The printed 15+ and over-15 boundaries

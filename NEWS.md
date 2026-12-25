@@ -7,6 +7,12 @@
   rows. The evidence is the row's own target, printed as `**`; no row with that
   mask prints any rate but 0. The other 637 zeros sit beside a printed target
   and are unchanged. District rates are unchanged.
+* `fetch_absence(type = "by_grade", level = "district")` and
+  `fetch_absenteeism_by_grade()` now serve NJDOE's statewide chronic absence
+  rate for each grade, on the `is_state` rows. NJDOE prints it in a separate
+  column the package did not read. In 2018, 2019 and 2022-2025, 84 state rows
+  that were missing a rate now have one. For 2017, 14 statewide rows are new;
+  they are the only 2017 rows by grade. The 2021 rates were already served.
 * `fetch_absence()` and `fetch_chronic_absenteeism()` now serve 2013-2016 at
   school level, from the school Performance Report workbooks. Those years print
   one schoolwide rate per school, with no district, state or student group rows.

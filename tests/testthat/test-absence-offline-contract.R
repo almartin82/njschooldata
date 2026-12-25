@@ -61,3 +61,45 @@ test_that("the withheld-zero rule stops if a masked row prints a rate", {
   expect_error(.chronic_absence_zero_withheld(rows, 2017L, "school"),
                "does not hold")
 })
+
+test_that("statewide chronic absence by grade is read from the state column", {
+  local_absence_offline()
+  grades <- c("PK", "KG", as.character(1:12))
+  state <- function(year) {
+    d <- fetch_absence(year, level = "district", type = "by_grade", use_cache = FALSE)
+    d <- d[d$is_state, ]
+    label <- sub("^Grade ", "", d$grade_level)
+    expect_setequal(label, grades)
+    expect_equal(nrow(d), 14L)
+    expect_false(any(d$is_district | d$is_school))
+    d$chronically_absent_rate[match(grades, label)]
+  }
+  # Database_DistrictStateDetail.xlsx, StatePercent in ChronicAbsByGrade
+  # (2016-17) and ChronicAbsenteeismRate_State in ChronicAbsenteeismGrade
+  # (2024-25), PK, KG and grades 1 to 12.
+  expect_equal(state(2017), c(30.6, 12.5, 9.0, 7.8, 7.2, 7.0, 6.9, 8.0, 8.7,
+                              9.5, 10.9, 12.1, 14.0, 20.1))
+  expect_equal(state(2025), c(29.9, 17.8, 14.3, 12.7, 11.6, 11.2, 11.3, 12.1,
+                              13.3, 14.2, 14.3, 15.7, 17.0, 21.0))
+  expect_error(fetch_absence(2017, type = "by_grade"), "not published")
+  expect_error(fetch_absenteeism_by_grade(2017), "statewide")
+})
+
+test_that("statewide chronic absence by grade is complete in every printed year", {
+  if (!identical(Sys.getenv("SCHOOLDATA_TEST_TIER"), "full")) {
+    skip("full tier: set SCHOOLDATA_TEST_TIER=full")
+  }
+  local_absence_offline()
+  # Printed statewide grade 12 rate, same workbook and sheet family.
+  grade_12 <- c(`2018` = 21, `2019` = 19, `2021` = 16, `2022` = 24,
+                `2023` = 22, `2024` = 21)
+  for (year in names(grade_12)) {
+    d <- fetch_absence(as.integer(year), level = "district", type = "by_grade",
+                       use_cache = FALSE)
+    d <- d[d$is_state, ]
+    expect_equal(nrow(d), 14L, info = year)
+    expect_false(anyNA(d$chronically_absent_rate), info = year)
+    expect_equal(d$chronically_absent_rate[d$grade_level == "12"],
+                 grade_12[[year]], info = year)
+  }
+})

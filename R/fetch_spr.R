@@ -527,8 +527,14 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
 #' Downloads and extracts chronic absenteeism data broken down by grade level
 #' from the SPR database.
 #'
-#' @param end_year A school year (2017-2025). Year is the end of the academic
-#'   year - eg 2020-21 school year is end_year '2021'.
+#' Statewide rates are the rows with \code{is_state} \code{TRUE} in the
+#' \code{level = "district"} output, one per grade. NJDOE prints them in a
+#' separate state column (2017-2019 and 2022-2025) or on the state rows
+#' themselves (2021).
+#'
+#' @param end_year A school year (2018-2019 or 2021-2025, plus 2017 with
+#'   \code{level = "district"}, which returns the statewide rows only). Year is
+#'   the end of the academic year - eg 2020-21 school year is end_year '2021'.
 #' @param level One of "school" or "district". "school" returns school-level
 #'   data, "district" returns district and state-level data.
 #'
@@ -555,10 +561,14 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
 #' }
 fetch_absenteeism_by_grade <- function(end_year, level = "school") {
   # Determine sheet name (changed over time)
-  # 2018-2019:  ChronicAbsByGrade
+  # 2017-2019:  ChronicAbsByGrade
   # 2020-2024:  ChronicAbsenteeismByGrade
   # 2025+:      ChronicAbsenteeismGrade
-  sheet_name <- if (end_year %in% c(2018, 2019)) {
+  if (end_year == 2017 && level != "district") {
+    stop("Only the statewide rates by grade are served for end_year 2017; ",
+         "use level = \"district\".", call. = FALSE)
+  }
+  sheet_name <- if (end_year %in% 2017:2019) {
     "ChronicAbsByGrade"
   } else if (end_year >= 2025) {
     "ChronicAbsenteeismGrade"
@@ -590,6 +600,7 @@ fetch_absenteeism_by_grade <- function(end_year, level = "school") {
 
   # Process chronic absenteeism columns
   df <- process_chronic_absenteeism_cols(df)
+  df <- .absence_by_grade_state_rates(df, end_year)
 
   # Select and order columns (subgroup and chronically_absent_rate may not exist in all sheets)
   df %>%
@@ -603,6 +614,43 @@ fetch_absenteeism_by_grade <- function(end_year, level = "school") {
       is_state, is_county, is_district, is_school,
       is_charter, is_charter_sector, is_allpublic
     )
+}
+
+
+# The statewide rate for each grade is printed in its own column, repeated on
+# every row of that grade. The state rows leave the district rate blank, so
+# their rate is read from the state column. The 2021 sheet has no such column
+# and prints the rate on the state rows. The 2017 sheet has the column but no
+# state rows, so its printed statewide rates become one row per grade, with the
+# identifiers that workbook gives its state rows elsewhere.
+.absence_by_grade_state_rates <- function(df, end_year) {
+  column <- intersect(c("state_percent", "chronic_absenteeism_rate_state"), names(df))
+  if (!length(column)) return(df)
+  printed <- trimws(as.character(df[[column[1L]]]))
+  state_rate <- suppressWarnings(as.numeric(sub("%$", "", printed)))
+  if (any(is.na(state_rate) & !is.na(printed))) {
+    stop("Unrecognized statewide absence rate for end_year ", end_year, call. = FALSE)
+  }
+  if (end_year == 2017) {
+    by_grade <- unique(data.frame(grade = df$grade_level, rate = state_rate))
+    if (anyDuplicated(by_grade$grade) || anyNA(by_grade$rate)) {
+      stop("The 2017 sheet does not print one statewide rate per grade.", call. = FALSE)
+    }
+    records <- get_source_results(df)
+    df <- df[match(by_grade$grade, df$grade_level), , drop = FALSE]
+    df$county_id <- "STATE"
+    df$district_id <- "STATE"
+    df$county_name <- NA_character_
+    df$district_name <- NA_character_
+    df <- assign_entity_flags(df)
+    df$chronically_absent_rate <- by_grade$rate
+    grades <- c("PK", "KG", as.character(1:12))
+    df <- df[order(match(df$grade_level, grades)), , drop = FALSE]
+    return(attach_source_results(df, records))
+  }
+  fill <- df$is_state & is.na(df$chronically_absent_rate)
+  df$chronically_absent_rate[fill] <- state_rate[fill]
+  df
 }
 
 

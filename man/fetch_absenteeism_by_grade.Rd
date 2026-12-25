@@ -7,8 +7,9 @@
 fetch_absenteeism_by_grade(end_year, level = "school")
 }
 \arguments{
-\item{end_year}{A school year (2017-2025). Year is the end of the academic
-year - eg 2020-21 school year is end_year '2021'.}
+\item{end_year}{A school year (2018-2019 or 2021-2025, plus 2017 with
+\code{level = "district"}, which returns the statewide rows only). Year is
+the end of the academic year - eg 2020-21 school year is end_year '2021'.}
 
 \item{level}{One of "school" or "district". "school" returns school-level
 data, "district" returns district and state-level data.}
@@ -27,6 +28,12 @@ Data frame with chronic absenteeism by grade including:
 \description{
 Downloads and extracts chronic absenteeism data broken down by grade level
 from the SPR database.
+}
+\details{
+Statewide rates are the rows with \code{is_state} \code{TRUE} in the
+\code{level = "district"} output, one per grade. NJDOE prints them in a
+separate state column (2017-2019 and 2022-2025) or on the state rows
+themselves (2021).
 }
 \examples{
 \dontrun{
