@@ -132,9 +132,14 @@ tidy_absence <- function(df) {
 #' definition in its 2014-15 guide and later. The state's average daily
 #' attendance and days-absent bands are different measures.
 #'
-#' `chronically_absent_count`, the last column for `type = "chronic"`, is the
+#' `chronically_absent_count`, for `type = "chronic"`, is the
 #' printed number of chronically absent students (2018-2019 and 2021-2025). It is
 #' missing where NJDOE masks it, which it sometimes does beside a printed rate.
+#'
+#' `zero_rate_withheld`, the last column for `type = "chronic"`, marks 2017
+#' school rows where NJDOE prints 0 beside a masked (`**`) target. That 0 stands
+#' for a withheld rate, so `chronically_absent_rate` is missing on those rows.
+#' A 0 beside a printed target is kept.
 #'
 #' The 2020 workbook omits the absence sheets; by_grade additionally excludes
 #' 2013-2017 and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing

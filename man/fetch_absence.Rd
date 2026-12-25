@@ -55,6 +55,11 @@ attendance and days-absent bands are different measures.
 printed number of chronically absent students (2018-2019 and 2021-2025). It is
 missing where NJDOE masks it, which it sometimes does beside a printed rate.
 
+`zero_rate_withheld`, the last column for `type = "chronic"`, marks 2017
+school rows where NJDOE prints 0 beside a masked (`**`) target. That 0 stands
+for a withheld rate, so `chronically_absent_rate` is missing on those rows.
+A 0 beside a printed target is kept.
+
 The 2020 workbook omits the absence sheets; by_grade additionally excludes
 2013-2017 and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
 values. Day-count bands abs_0, abs_1_5, abs_6_10 and abs_11_15 (2016-2023),

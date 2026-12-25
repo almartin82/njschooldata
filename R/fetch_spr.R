@@ -432,7 +432,15 @@ process_days_absent_cols <- function(df) {
 #'     \item Aggregation flags (is_state, is_county, is_district, is_school, is_charter)
 #'     \item chronically_absent_count - Printed number of chronically absent
 #'       students, 2018 on; missing where masked or not published
+#'     \item zero_rate_withheld - \code{TRUE} where the 2016-17 school sheet
+#'       prints 0 for a withheld rate. The rate is missing on those rows.
 #'   }
+#'
+#' The 2016-17 school sheet masks both target cells with \code{**} for small
+#' groups. All 9,367 masked rows print either no rate or a 0, never another
+#' rate, so a 0 beside that mask is not a measured rate and is served as
+#' missing with \code{zero_rate_withheld} set to \code{TRUE}. A 0 beside a
+#' printed target is kept.
 #'
 #' @export
 #'
@@ -468,6 +476,8 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
   # Process chronic absenteeism columns
   df <- process_chronic_absenteeism_cols(df)
   df$chronically_absent_count <- .chronic_absence_count(df)
+  df$zero_rate_withheld <- .chronic_absence_zero_withheld(df, end_year, level)
+  df$chronically_absent_rate[df$zero_rate_withheld] <- NA_real_
 
   # Select and order columns
   df %>%
@@ -480,8 +490,24 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
       chronically_absent_rate,
       is_state, is_county, is_district, is_school,
       is_charter, is_charter_sector, is_allpublic,
-      chronically_absent_count
+      chronically_absent_count, zero_rate_withheld
     )
+}
+
+# The 2016-17 school sheet prints 0 for some withheld rates. The evidence is on
+# the row: its target cell is "**", and none of the 9,367 rows with that mask
+# prints a rate other than 0. The rule stops there. The 2016-17 district sheet
+# prints real rates beside "**" (282 rows), as do later years, so the mask does
+# not show that a rate is withheld in those sheets and their zeros stand.
+.chronic_absence_zero_withheld <- function(df, end_year, level) {
+  if (end_year != 2017L || level != "school") return(rep(FALSE, nrow(df)))
+  masked <- df$target %in% "**"
+  rate <- df$chronically_absent_rate
+  if (any(masked & !is.na(rate) & rate != 0)) {
+    stop("A 2016-17 school row prints a rate beside a masked target; ",
+         "the withheld-zero rule does not hold.", call. = FALSE)
+  }
+  masked & rate %in% 0
 }
 
 # The printed number of chronically absent students: a plain count from 2018,

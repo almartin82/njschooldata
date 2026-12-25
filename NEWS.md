@@ -1,5 +1,12 @@
-# njschooldata (development version)
+# njschooldata 0.11.9
 
+* 2016-17 chronic absenteeism by school (`fetch_absence(2017)` and
+  `fetch_chronic_absenteeism(2017)`): 6,539 of the 21,079 rates served before
+  were a 0 that NJDOE prints where it withholds a small group's rate. They are
+  now missing, and a new column at the end, `zero_rate_withheld`, is `TRUE` on those
+  rows. The evidence is the row's own target, printed as `**`; no row with that
+  mask prints any rate but 0. The other 637 zeros sit beside a printed target
+  and are unchanged. District rates are unchanged.
 * `fetch_absence()` and `fetch_chronic_absenteeism()` now serve 2013-2016 at
   school level, from the school Performance Report workbooks. Those years print
   one schoolwide rate per school, with no district, state or student group rows.

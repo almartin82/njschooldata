@@ -24,7 +24,15 @@ Data frame with chronic absenteeism rates including:
     \item Aggregation flags (is_state, is_county, is_district, is_school, is_charter)
     \item chronically_absent_count - Printed number of chronically absent
       students, 2018 on; missing where masked or not published
+    \item zero_rate_withheld - \code{TRUE} where the 2016-17 school sheet
+      prints 0 for a withheld rate. The rate is missing on those rows.
   }
+
+The 2016-17 school sheet masks both target cells with \code{**} for small
+groups. All 9,367 masked rows print either no rate or a 0, never another
+rate, so a 0 beside that mask is not a measured rate and is served as
+missing with \code{zero_rate_withheld} set to \code{TRUE}. A 0 beside a
+printed target is kept.
 }
 \description{
 Downloads and extracts chronic absenteeism data from the SPR database.
