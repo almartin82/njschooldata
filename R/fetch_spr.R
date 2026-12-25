@@ -271,9 +271,10 @@ fetch_spr_data <- function(sheet_name, end_year, level = "school",
     df$subgroup <- clean_spr_subgroups(df$subgroup)
   }
 
-  # The legacy graduation code 997 identifies Philip's Academy in Paterson
-  # in the school workbooks (2017-25 SchoolDay, 2025 HeaderContact row 2465).
-  district_codes <- if (level == "school" && sheet_name == "SchoolDay") {
+  # The school workbooks list schools only. In them code 997, a district-wide
+  # code in old graduation files, is Philip's Academy Charter School of Paterson
+  # (80-6106-997; 2025 HeaderContact row 2465).
+  district_codes <- if (level == "school") {
     c("888", "999")
   } else {
     c("888", "997", "999")

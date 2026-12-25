@@ -13,6 +13,11 @@
   column the package did not read. In 2018, 2019 and 2022-2025, 84 state rows
   that were missing a rate now have one. For 2017, 14 statewide rows are new;
   they are the only 2017 rows by grade. The 2021 rates were already served.
+* Philip's Academy Charter School of Paterson (80-6106, school code 997) is now
+  flagged `is_school`, not `is_district`, in every school-level Performance
+  Reports sheet, not only `SchoolDay`. This corrects the two flags on 3,381
+  workbook rows across 2017-2025 and changes no other value. It was the only
+  school with this problem.
 * `fetch_absence()` and `fetch_chronic_absenteeism()` now serve 2013-2016 at
   school level, from the school Performance Report workbooks. Those years print
   one schoolwide rate per school, with no district, state or student group rows.

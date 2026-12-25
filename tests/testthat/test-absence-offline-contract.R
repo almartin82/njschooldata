@@ -103,3 +103,21 @@ test_that("statewide chronic absence by grade is complete in every printed year"
                  grade_12[[year]], info = year)
   }
 })
+
+test_that("school workbooks flag every row as a school, code 997 included", {
+  local_absence_offline()
+  # 2016-17 Database_SchoolDetail.xlsx: ChronicAbsenteeism row 23488 is the
+  # Schoolwide rate, 12.10, of Philip's Academy Charter School of Paterson,
+  # whose school code is 997. Code 998 is Camden's Promise Charter School.
+  d <- fetch_absence(2017, use_cache = FALSE)
+  academy <- d[d$county_id == "80" & d$district_id == "6106", ]
+  expect_equal(nrow(academy), 10L)
+  expect_identical(unique(academy$school_id), "997")
+  expect_identical(unique(academy$school_name),
+                   "Philip's Academy Charter School of Paterson")
+  expect_equal(academy$chronically_absent_rate[academy$subgroup == "total"], 12.1)
+  expect_true(all(academy$is_school))
+  expect_false(any(academy$is_district))
+  expect_true(all(d$is_school))
+  expect_false(any(d$is_district | d$is_county | d$is_state))
+})
