@@ -362,6 +362,10 @@ clean_6yr_grad_subgroups <- function(group) {
 #' 5-year data (SPR database vs ACGR files), which is why it has its own
 #' fetch function rather than being an option in \code{fetch_grad_rate()}.
 #'
+#' Here `end_year` is the year of the report, not the class. The six-year rates
+#' in the 2024-25 reports (`2025`) are for the class of 2023. In
+#' [fetch_grad_rate_crosstab()] the same class is `end_year = 2023`.
+#'
 #' @param end_year A school year. Year is the end of the academic year - eg
 #'   2020-21 school year is end_year '2021'. Valid values are 2021-2025.
 #' @param level One of "school" or "district". "school" returns school-level

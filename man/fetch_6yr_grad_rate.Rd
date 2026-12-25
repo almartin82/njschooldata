@@ -35,6 +35,10 @@ who graduated within six years of entering high school.
 The 6-year graduation data is from a different source than the 4-year and
 5-year data (SPR database vs ACGR files), which is why it has its own
 fetch function rather than being an option in \code{fetch_grad_rate()}.
+
+Here `end_year` is the year of the report, not the class. The six-year rates
+in the 2024-25 reports (`2025`) are for the class of 2023. In
+[fetch_grad_rate_crosstab()] the same class is `end_year = 2023`.
 }
 \examples{
 \dontrun{
