@@ -22,6 +22,8 @@ Data frame with chronic absenteeism rates including:
     \item subgroup - Student group (total population, racial/ethnic groups, etc.)
     \item chronically_absent_rate - Percentage chronically absent (0-100)
     \item Aggregation flags (is_state, is_county, is_district, is_school, is_charter)
+    \item chronically_absent_count - Printed number of chronically absent
+      students, 2018 on; missing where masked or not published
   }
 }
 \description{

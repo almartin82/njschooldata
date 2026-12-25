@@ -5,6 +5,10 @@
   one schoolwide rate per school, with no district, state or student group rows.
   The 2013-2015 workbooks list no school with a grade 12.
   `fetch_absence(2016, type = "days_absent")` serves the days-absent bands.
+* `fetch_absence()` and `fetch_chronic_absenteeism()` add a last column,
+  `chronically_absent_count`: the number of chronically absent students as
+  printed, 2018-2019 and 2021-2025. It is missing where NJDOE masks it and in
+  years without a printed count.
 * `fetch_dropout_by_group()` is new: one-year dropout rates by school and
   student group, 2002-2016. Cells that are not rates are missing, with the
   printed token kept: program groups in 2006 and 2007, all groups and school

@@ -430,6 +430,8 @@ process_days_absent_cols <- function(df) {
 #'     \item subgroup - Student group (total population, racial/ethnic groups, etc.)
 #'     \item chronically_absent_rate - Percentage chronically absent (0-100)
 #'     \item Aggregation flags (is_state, is_county, is_district, is_school, is_charter)
+#'     \item chronically_absent_count - Printed number of chronically absent
+#'       students, 2018 on; missing where masked or not published
 #'   }
 #'
 #' @export
@@ -465,6 +467,7 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
 
   # Process chronic absenteeism columns
   df <- process_chronic_absenteeism_cols(df)
+  df$chronically_absent_count <- .chronic_absence_count(df)
 
   # Select and order columns
   df %>%
@@ -476,8 +479,20 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
       subgroup,
       chronically_absent_rate,
       is_state, is_county, is_district, is_school,
-      is_charter, is_charter_sector, is_allpublic
+      is_charter, is_charter_sector, is_allpublic,
+      chronically_absent_count
     )
+}
+
+# The printed number of chronically absent students: a plain count from 2018,
+# "2,179 students" in 2025, not published in 2017. Masked cells stay missing.
+.chronic_absence_count <- function(df) {
+  column <- intersect(c("chronic_abs_count", "students_chronically_absent_school",
+                        "students_chronically_absent_district"), names(df))
+  if (!length(column)) return(rep(NA_real_, nrow(df)))
+  text <- sub(" students?$", "", trimws(as.character(df[[column[1L]]])))
+  text[!grepl("^[0-9,]+([.]0+)?$", text)] <- NA_character_
+  as.numeric(gsub(",", "", text, fixed = TRUE))
 }
 
 
