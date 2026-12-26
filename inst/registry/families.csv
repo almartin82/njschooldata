@@ -9,10 +9,10 @@ pattern,family,taxonomy_category
 ^(iam|istep10|eca)$,assessment,Assessments
 ^graduation_cohorts$,graduation_cohorts,Graduation Rates
 ^enrollment_fte$,funding_fte,Funded Enrollment (FTE)
-^(enr_.*|demographics|enrollment|enrollment_.*|.*_enrollment.*|fall_enrollment_report|membership|population.*|populations|program_shares|all[-_]students|gender|race|race[-_].*|grade|meal|meal_.*|frl|economically-disadvantaged|high_needs|enrollment-source|ny-source-foundation)$,enrollment,Enrollment & Demographics
+^(enr_.*|demographics|enrollment|sqp_membership_pages|virginia_sqp_membership|enrollment_.*|.*_enrollment.*|fall_enrollment_report|membership|population.*|populations|program_shares|all[-_]students|gender|race|race[-_].*|grade|meal|meal_.*|frl|economically-disadvantaged|high_needs|enrollment-source|ny-source-foundation)$,enrollment,Enrollment & Demographics
 ^(assessment|assessment[-_].*|.*_assessment|staar|staar_(eoc|tapr_raw)|nyseslat|elpac|nysaa|regents|iread3|district_disaggregated|keystone|pssa|kprep|hs_assessment|proficiency_levels|telpas_assessment|act|sat|ap-ib|ap_ib|early_literacy|kindergarten_screen|wakids|district_achievement|src)$,assessment,Assessments
 ^(growth.*|staar_growth|value_added|learning_gains|gap_closing.*)$,growth,Assessments
-^(graduation|graduation_.*|nongraduate|suny-destinations|postsecondary|college_destination|college_destination_bulk|postsecondary_readiness|readiness|ninth_grade_on_track|cte-pathways|courses)$,graduation,Graduation Rates
+^(graduation|graduation_.*|grad_outcomes|grad_5yr|college_going(_rate)?|cgr|cdip|nongraduate|suny-destinations|postsecondary|college_destination|college_destination_bulk|postsecondary_readiness|readiness|ninth_grade_on_track|cte-pathways|courses)$,graduation,Graduation Rates
 ^(directory|directory_.*|closures|catalog|district_profile)$,directory,School/District Directory
 ^(facilities|facility_.*|capital_needs)$,facilities,Facilities
 ^(noe|state_aid|finance|finance_.*|cost_per_.*|afr|ppe|revenue|expenditure_detail|per_pupil|per-pupil.*|fiscal.*)$,finance,Per-Pupil Expenditure
@@ -25,6 +25,10 @@ pattern,family,taxonomy_category
 ^(sped|sped_.*|special[-_ ]ed|special[-_ ]ed_.*|special[-_ ]education|students-with-disabilities|disability_profile)$,sped,Special Ed Classification
 ^(staff|staff_.*|s275|teacher_.*)$,staff,Teacher/Staff Data
 ^(dropout)$,dropout,Dropout Rates
-^(discipline)$,discipline,Discipline
+^(advanced)$,advanced,Advanced Coursework
+^(cte_perkins)$,cte_perkins,Career and Technical Education Perkins Performance
+^(discipline|restraint_seclusion)$,discipline,Discipline
 ^(crosswalk|identifiers|identifier_crosswalk|nces_crosswalk|reference|supplemental identifiers|multi_family_state_snapshots)$,reference,Reference
 ^(funding_fte|funded_fte|apportionment_fte)$,funding_fte,Funded Enrollment (FTE)
+^attendance_rates(_by_entity)?$,attendance_rates,Attendance
+^quarterly_ada$,quarterly_ada,Attendance
