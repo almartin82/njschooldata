@@ -1,3 +1,12 @@
+# njschooldata 0.11.14
+
+* `validate_end_year()` stopped with "subscript out of bounds" for some years
+  outside the valid run. It now says the year is not published, or not held by
+  this package, and lists the valid years. This reaches `fetch_parcc(2010, 3, "ela")`,
+  `fetch_essa_chronic_absenteeism(2010)`, `get_one_rc_database(2002)`,
+  `get_standalone_rc_database()` and `get_merged_rc_database()`. Other messages
+  and all results are unchanged.
+
 # njschooldata 0.11.13
 
 * `fetch_absence_multi()` stopped with "subscript out of bounds" when a requested

@@ -81,14 +81,16 @@ validate_end_year <- function(end_year, data_type) {
   if (!end_year %in% valid_years) {
     family <- resolve_data_family(data_type)
     entry <- get_source_registry()[[family]]
-    skipped_reason <- entry$skipped_reasons[[as.character(end_year)]]
-    if (!is.null(skipped_reason)) {
+    # `[[` on a named vector stops when the year has no recorded reason.
+    key <- as.character(end_year)
+    reasons <- entry$skipped_reasons
+    if (key %in% names(reasons)) {
       stop(
         sprintf(
           "`end_year` = %d is not available for %s data.\n%s",
           end_year,
           gsub("_", " ", family),
-          skipped_reason
+          reasons[[key]]
         ),
         call. = FALSE
       )
@@ -96,9 +98,11 @@ validate_end_year <- function(end_year, data_type) {
 
     stop(
       sprintf(
-        "`end_year` = %d is not valid for %s data.\nValid years: %s",
+        "`end_year` = %d is not valid for %s data%s.\nValid years: %s",
         end_year,
         gsub("_", " ", data_type),
+        # Families that record why some years are missing say so for the rest too.
+        if (length(reasons)) ": not published, or not held by this package" else "",
         format_valid_values(valid_years)
       ),
       call. = FALSE
