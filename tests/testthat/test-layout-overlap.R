@@ -54,7 +54,7 @@ EXPECTED_OVERLAP_PAIRS <- list(
 EXPECTED_LAYOUT_ROWS <- list(
   layout_hspa = 559L, layout_njask = 551L,
   layout_hspa04 = 439L, layout_hspa05 = 463L,
-  layout_hspa06 = 511L, layout_hspa10 = 527L,
+  layout_hspa06 = 511L, layout_hspa10 = 535L,
   layout_njask04 = 362L, layout_njask05 = 435L,
   layout_njask06gr3 = 460L, layout_njask06gr5 = 463L,
   layout_njask07gr3 = 486L, layout_njask07gr5 = 523L,

@@ -79,6 +79,8 @@
 #' No counts, percentages or combined proficiency values are calculated.
 #' The four DLM performance levels are Emerging, Approaching, At Target and
 #' Advanced (`pct_l1` through `pct_l4`). Masked cells retain their token and status.
+#' The 2026 files have 23 rows with no student group name (ELA 10, mathematics
+#' 10, science 3), each for one student. They are not served.
 #' @param end_year School year end.
 #' @param subj One of `"ela"`, `"math"`, `"science"`.
 #' @param grade Optional printed grade; NULL returns every grade in the workbook.

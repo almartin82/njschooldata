@@ -1,3 +1,55 @@
+# njschooldata 0.11.10
+
+Assessments. Values, flags and names change below; no column is removed or
+renamed.
+
+* Wrong values corrected: `fetch_old_nj_assess(grade = 11, tidy = TRUE)` served
+  0% partially proficient, 0% proficient and 0% advanced on HSPA rows where
+  nobody had a valid score or the count is masked: 4,801 rows in 2004, 30 in
+  2005 and 39 in 2007. NJDOE prints zeros there as filler. The three percents are
+  now missing, and a new column, `level_percent_zero_fill`, is `TRUE` on those
+  rows. A 0 beside other printed levels is unchanged.
+* Statewide group rows are no longer flagged as districts. In tidy NJASK, GEPA
+  and HSPA results for 2004-2014, `county_code` `"NS"`, `"SN"`, `"N"`, `"O"` and
+  `"S"` rows (11,551 rows over all years, grades and subjects) had
+  `is_district = TRUE`. So did the 1,190 "DFG Not Designated" rows of
+  `fetch_parcc()` for 2015-2018 (279, 303, 303 and 305), which keep
+  `is_dfg = TRUE`. The rows and their numbers are unchanged. Before, a sum over
+  `filter(is_district)` counted the state again. If you worked around that by
+  dropping those codes, you can stop. To get the rows, filter on `county_code`,
+  or on `is_dfg` for PARCC.
+* Printed cells that were missing are now served in tidy NJASK, GEPA and HSPA
+  results:
+    * `number_apa`, students given the alternate assessment: 273,693 cells in
+      NJASK grades 3 and 4 (2006-2008) and GEPA (2006-2007).
+    * `number_enrolled` in NJASK grades 3 and 4 (2004-2008) and GEPA
+      (2004-2007): 343,043 printed counts. Those files print one count per
+      student group, with no subject, so it is repeated on each subject's row
+      (966,985 rows). Do not add it across subjects.
+    * `special_needs`: `"Y"` for districts and schools in a special needs
+      (Abbott) district, 1,015,463 rows in 2004-2014. It is missing otherwise,
+      where the file prints a blank. The column is now character.
+    * HSPA science in March 2007 for students who are not economically
+      disadvantaged: 663 rows with results (statewide 79,268 valid scores, 20.8%,
+      66.2% and 13.0%). `layout_hspa10` gains its eight columns, bytes 2751 to
+      2790, so tidy HSPA results for 2007-2011 have one more group row per school
+      in science, empty in 2008-2011 like the other science rows.
+* Student group names in tidy `fetch_parcc()` and `fetch_njgpa()` results now
+  match the names other years use:
+    * 2026: `"PACIFIC ISLANDER"` is `"pacific_islander"`, `"MULTI-RACIAL"` is
+      `"other"`, `"CURRENT - NJML"` is `"lep_current"` and `"FORMER - NJML"` is
+      `"lep_former"`.
+    * 2019 science: `"ENGLISH LEARNERS"` is `"lep_current_former"` (2,813 rows).
+
+  If you filter on the old capitals, switch to these names; a filter written for
+  2022-2025 now works for 2026. The groups printed for the first time in 2026
+  keep their printed names: `"MULTILINGUAL LEARNER (ML)- YES"` and `"- NO"`,
+  `"IEP - YES"` and `"IEP - NO"`, `"504"` and `"DECLINED-TO-REPORT"`.
+* `fetch_parcc()` and `fetch_njgpa()` return an ordinary tibble, not a row-wise
+  one, and are faster.
+* The `fetch_dlm()` help says which rows are not served: 23 rows of the 2026
+  files that print one student and no group name.
+
 # njschooldata 0.11.9
 
 * 2016-17 chronic absenteeism by school (`fetch_absence(2017)` and

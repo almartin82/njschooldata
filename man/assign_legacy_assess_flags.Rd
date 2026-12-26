@@ -26,9 +26,10 @@ The legacy NJ DOE files encode entity type in the
   \item DFG letter (A, B, CD, DE, FG, GH, I, J, R, V) = DFG aggregate
   \item numeric county code (01..41 or 80) = district/school row;
         \code{"80"} specifically tags the charter sector
-  \item \code{"NS"} / \code{"SN"} = Non-/Special-Needs aggregates
-        (none of \code{is_state} / \code{is_dfg} / \code{is_district} /
-        \code{is_school} apply to these rows)
+  \item \code{"NS"} / \code{"SN"} = Non-/Special-Needs aggregates, and
+        \code{"N"} (DFG not designated), \code{"O"} and \code{"S"} =
+        other statewide groups (none of \code{is_state} / \code{is_dfg} /
+        \code{is_district} / \code{is_school} apply to these rows)
 }
 
 `is_charter_sector` and `is_allpublic` are FALSE on every row -

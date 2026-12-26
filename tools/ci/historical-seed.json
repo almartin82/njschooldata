@@ -1460,6 +1460,294 @@
           "selectors": {
             "file_id": "kipp-cooper-norcross-2022-annual"
           }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-Cohort2025_4YearAdjustedCohortGraduationRatesbyStudentGroup.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-ACGR2013_4And5YearCohort12.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-ACGR2014_4And5YearCohort13.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-ACGR2015_4And5YearCohort14.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-ACGR2016_4And5YearCohort14.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-ACGR2017_4And5YearCohort.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-ACGR2018_4and5YearGraduationRates.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-ACGR2019_Cohort20184-YearAnd5-YearAdjustedCohortGraduationRates.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "graduation-Cohort2019_4-YearAnd5-YearAdjustedCohortGraduationRates.xlsx",
+            "family": "graduation"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-njgpa-2026-ela",
+            "family": "assessment_njgpa"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-njgpa-2026-math",
+            "family": "assessment_njgpa"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-essa_chronic_absence-2017",
+            "family": "essa_chronic_absence"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-essa_chronic_absence-2018",
+            "family": "essa_chronic_absence"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-essa_chronic_absence-2019",
+            "family": "essa_chronic_absence"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-essa_chronic_absence-2022",
+            "family": "essa_chronic_absence"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-essa_chronic_absence-2023",
+            "family": "essa_chronic_absence"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-essa_chronic_absence-2024",
+            "family": "essa_chronic_absence"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2015-ela-3",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-ela-3",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-ela-4",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-ela-5",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-ela-6",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-ela-7",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-ela-8",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-ela-9",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-3",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-4",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-5",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-6",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-7",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-8",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-ALG1",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-GEO",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "njschooldata-assessment-2026-math-ALG2",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "early-gepa-2002.txt",
+            "family": "assessment"
+          }
+        },
+        {
+          "contract_id": "new_jersey_release_sources",
+          "function": "nj_release_source",
+          "selectors": {
+            "file_id": "early-hspt-2001.txt",
+            "family": "assessment"
+          }
         }
       ]
     }

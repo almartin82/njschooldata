@@ -66,6 +66,12 @@ test_that("tidy_parcc_subgroup standardizes NJGPA/Science and 2024-25 labels", {
   expect_equal(tidy_parcc_subgroup("English Language Learners"), "lep_current_former")
   expect_equal(tidy_parcc_subgroup("Non-Binary/Undesignated"), "nonbinary_undesignated")
   expect_equal(tidy_parcc_subgroup("SE Accommodation"), "sped_accomodations")
+  # Spring 2019 science and spring 2026 wording for groups other years print.
+  expect_equal(tidy_parcc_subgroup("English Learners"), "lep_current_former")
+  expect_equal(tidy_parcc_subgroup("Pacific Islander"), "pacific_islander")
+  expect_equal(tidy_parcc_subgroup("Multi-Racial"), "other")
+  expect_equal(tidy_parcc_subgroup("Current - Njml"), "lep_current")
+  expect_equal(tidy_parcc_subgroup("Former - Njml"), "lep_former")
 })
 
 test_that("fetch_njgpa returns district rows keyed by standardized subgroups", {

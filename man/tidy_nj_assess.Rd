@@ -19,4 +19,19 @@ same seven entity-selector flag columns emitted by tidy PARCC output -
 \code{is_charter}, \code{is_charter_sector}, \code{is_allpublic} - so
 downstream code can filter cross-format (PARCC + NJASK/HSPA/GEPA) results on
 the same predicates.
+
+Statewide group rows (\code{county_code} \code{"NS"}, \code{"SN"},
+\code{"N"}, \code{"O"}, \code{"S"}) are kept and have none of
+\code{is_state}, \code{is_dfg}, \code{is_district} or \code{is_school}.
+
+NJASK grades 3 and 4 and GEPA before 2008-09 print one enrolled count per
+student group. \code{number_enrolled} repeats it on each subject's row, so do
+not add it across subjects. \code{number_apa} is the printed number of
+students given the alternate assessment. \code{special_needs} is \code{"Y"}
+for a special needs (Abbott) district and missing otherwise.
+
+HSPA prints zeros where nobody had a valid score or the count is masked. The
+mean score and level percents are missing there, with
+\code{scale_score_mean_zero_fill} and \code{level_percent_zero_fill}
+\code{TRUE}.
 }

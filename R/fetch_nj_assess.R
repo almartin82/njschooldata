@@ -132,6 +132,21 @@ fetch_old_nj_assess <- function(end_year, grade, tidy = FALSE) {
 #' \code{is_charter}, \code{is_charter_sector}, \code{is_allpublic} - so
 #' downstream code can filter cross-format (PARCC + NJASK/HSPA/GEPA) results on
 #' the same predicates.
+#'
+#' Statewide group rows (\code{county_code} \code{"NS"}, \code{"SN"},
+#' \code{"N"}, \code{"O"}, \code{"S"}) are kept and have none of
+#' \code{is_state}, \code{is_dfg}, \code{is_district} or \code{is_school}.
+#'
+#' NJASK grades 3 and 4 and GEPA before 2008-09 print one enrolled count per
+#' student group. \code{number_enrolled} repeats it on each subject's row, so do
+#' not add it across subjects. \code{number_apa} is the printed number of
+#' students given the alternate assessment. \code{special_needs} is \code{"Y"}
+#' for a special needs (Abbott) district and missing otherwise.
+#'
+#' HSPA prints zeros where nobody had a valid score or the count is masked. The
+#' mean score and level percents are missing there, with
+#' \code{scale_score_mean_zero_fill} and \code{level_percent_zero_fill}
+#' \code{TRUE}.
 #' @param assess_name NJASK, GEPA, HSPA
 #' @param df a processed data frame (eg, output of process_njask)
 #' @export
@@ -252,7 +267,7 @@ tidy_nj_assess <- function(assess_name, df) {
   district_name <- grepl('District_Name', names(df), fixed = TRUE)
   school_name <- grepl('School_Name', names(df), fixed = TRUE)
   dfg <- grepl('^DFG', names(df), perl = TRUE)
-  special_needs <- grepl('^Special_Needs', names(df), fixed = TRUE)
+  special_needs <- grepl('^Special_Needs', names(df))
   
   constant_df <- data.frame(
     assess_name = assess_name,
@@ -264,9 +279,11 @@ tidy_nj_assess <- function(assess_name, df) {
     district_name = tidy_col(district_name, df),
     school_name = tidy_col(school_name, df),
     dfg = tidy_col(dfg, df),
-    special_needs = tidy_col(special_needs, df),
+    special_needs = as.character(tidy_col(special_needs, df)),
     stringsAsFactors = FALSE
   )
+  # Printed Y for a special needs (Abbott) district, blank otherwise.
+  constant_df$special_needs[!nzchar(trimws(constant_df$special_needs))] <- NA_character_
   
   iters <- 1
   
@@ -282,17 +299,24 @@ tidy_nj_assess <- function(assess_name, df) {
       
       this_df <- df[, subgroup_mask & subj_mask]
 
+      # NJASK 3-4 and GEPA before 2008-09 print one enrolled count per group,
+      # with no subject. It applies to each subject's row.
+      enrolled <- tidy_col(grepl('Number_Enrolled', names(this_df)), this_df)
+      if (!any(grepl('Number_Enrolled', names(this_df)))) {
+        enrolled <- tidy_col(subgroup_mask & number_enrolled_mask, df)
+      }
+
       this_tidy <- cbind(
         constant_df,
         data.frame(
           subgroup = i,
           test_name = j,
 
-          number_enrolled = tidy_col(grepl('Number_Enrolled', names(this_df)), this_df),
+          number_enrolled = enrolled,
           number_not_present = tidy_col(grepl('Number_Not_Present', names(this_df)), this_df),
           number_of_voids = tidy_col(grepl('Number_of_Voids', names(this_df)), this_df),
           number_of_valid_classifications = tidy_col(grepl('Number_of_Valid_Classifications', names(this_df)), this_df),
-          number_apa = tidy_col(grepl('Number_APA', names(this_df)), this_df),
+          number_apa = tidy_col(grepl('Number_(of_)?APA', names(this_df)), this_df),
           number_valid_scale_scores = tidy_col(grepl('Number_of_Valid_Scale_Scores', names(this_df)), this_df),
           partially_proficient = tidy_col(grepl('Partially_Proficient_Percentage', names(this_df)), this_df),
           proficient = tidy_col(grepl('(?<!Partially_|Advanced_)Proficient_Percentage', names(this_df), perl = TRUE), this_df),
@@ -310,12 +334,23 @@ tidy_nj_assess <- function(assess_name, df) {
   out <- dplyr::bind_rows(result_list)
   # HSPA has a 100-300 scale. In 2004/05 the printed 0000 is paired with
   # zero valid scores. In 2007 the printed 00 accompanies a masked count.
+  # The three level percents beside such a mean are printed 0000 too: nobody
+  # was tested, or the count is masked, so none of them is a measured 0%.
   if (assess_name == "HSPA") {
     filler <- out$testing_year %in% c(2004, 2005, 2007) &
       !is.na(out$scale_score_mean) & out$scale_score_mean == 0 &
       (is.na(out$number_valid_scale_scores) | out$number_valid_scale_scores == 0)
     out$scale_score_mean_zero_fill <- filler
     out$scale_score_mean[filler] <- NA_real_
+    levels <- c("partially_proficient", "proficient", "advanced_proficient")
+    printed_levels <- as.matrix(out[levels])
+    if (any(printed_levels[filler, ] != 0, na.rm = TRUE)) {
+      stop("An HSPA row with no scores prints a level percent; ",
+           "the zero-fill rule does not hold.", call. = FALSE)
+    }
+    out$level_percent_zero_fill <- filler &
+      rowSums(printed_levels == 0, na.rm = TRUE) == length(levels)
+    out[out$level_percent_zero_fill, levels] <- NA_real_
   }
 
   # ----- school_code canonicalization (issue #26) ------------------------
@@ -403,9 +438,10 @@ canonicalize_legacy_assess_school_code <- function(df) {
 #'   \item DFG letter (A, B, CD, DE, FG, GH, I, J, R, V) = DFG aggregate
 #'   \item numeric county code (01..41 or 80) = district/school row;
 #'         \code{"80"} specifically tags the charter sector
-#'   \item \code{"NS"} / \code{"SN"} = Non-/Special-Needs aggregates
-#'         (none of \code{is_state} / \code{is_dfg} / \code{is_district} /
-#'         \code{is_school} apply to these rows)
+#'   \item \code{"NS"} / \code{"SN"} = Non-/Special-Needs aggregates, and
+#'         \code{"N"} (DFG not designated), \code{"O"} and \code{"S"} =
+#'         other statewide groups (none of \code{is_state} / \code{is_dfg} /
+#'         \code{is_district} / \code{is_school} apply to these rows)
 #' }
 #'
 #' `is_charter_sector` and `is_allpublic` are FALSE on every row -
@@ -425,8 +461,10 @@ assign_legacy_assess_flags <- function(df) {
 
   df$is_state <- !is.na(cc) & cc == "ST"
   df$is_dfg <- !is.na(cc) & cc %in% dfg_codes
-  df$is_district <- !is.na(df$district_code) & is.na(df$school_code) &
-    !df$is_state & !df$is_dfg
+  # A district has a numeric county code. The statewide group rows (NS, SN, N,
+  # O, S) print a blank district code, which is read as "", not NA.
+  df$is_district <- grepl("^[0-9]{2}$", cc) & !is.na(df$district_code) &
+    is.na(df$school_code)
   df$is_school <- !is.na(df$school_code)
   # Charter status is three-valued and County_Code is its only evidence here.
   # A published code IS an answer in both directions: "80" is NJDOE's charter

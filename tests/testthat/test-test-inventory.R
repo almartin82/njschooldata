@@ -81,7 +81,17 @@ test_that("network-bearing R tests are explicitly gated", {
     # local_mocked_bindings(); the fixtures carry values no download produces.
     "test-fetch-spr-enrollment-by-group.R",
     # Mocked SPR sheets only; no transport is reached.
-    "test-schema-normalization.R"
+    "test-schema-normalization.R",
+    # The fetches in these run with NJSCHOOLDATA_OFFLINE = "true" against a
+    # seeded, empty or corrupted store, or on literal frames; none can transfer.
+    "test-assessment-2026.R",
+    "test-assessment-publisher-rows.R",
+    "test-camden-report-waitlist.R",
+    "test-community-paterson-waitlist.R",
+    "test-enrollment-district-cases.R",
+    "test-historical-store-recovery.R",
+    "test-pride-waitlist.R",
+    "test-school-day-source.R"
   )
   network_pattern <- paste(
     c(

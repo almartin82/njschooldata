@@ -28,56 +28,58 @@ build_njask_fixture <- function() {
   # produce mask-mismatch warnings unrelated to this test.)
   data.frame(
     `County_Code/DFG/Aggregation_Code` = c(
-      "ST", "A", "V", "01", "01", "80", "80", "NS", "SN"
+      "ST", "A", "V", "01", "01", "80", "80", "NS", "SN", "N", "O", "S"
     ),
+    # The reader returns "" for the blank codes the files print on statewide
+    # rows, not NA. An NA here hid the NS/SN/N rows being flagged as districts.
     District_Code = c(
-      NA_character_, NA_character_, NA_character_,
+      "", "", "",
       "0010", "0010",
       "0010", "0010",
-      NA_character_, NA_character_
+      "", "", "", "", ""
     ),
     School_Code = c(
-      NA_character_, NA_character_, NA_character_,
-      NA_character_,        # regular district row (county 01, district 0010)
+      "", "", "",
+      "",                   # regular district row (county 01, district 0010)
       "030",                # regular school row  (county 01, district 0010, school 030)
       "010",                # charter school row  (county 80, district 0010, school 010)
-      NA_character_,        # charter district row (county 80, district 0010)
-      NA_character_, NA_character_
+      "",                   # charter district row (county 80, district 0010)
+      "", "", "", "", ""
     ),
     County_Name = c(
       NA, NA, NA,
       "ATLANTIC", "ATLANTIC",
       "CHARTERS", "CHARTERS",
-      NA, NA
+      NA, NA, NA, NA, NA
     ),
     District_Name = c(
       NA, NA, NA,
       "ABSECON CITY", "ABSECON CITY",
       "OCEANSIDE CS", "OCEANSIDE CS",
-      NA, NA
+      NA, NA, NA, NA, NA
     ),
     School_Name = c(
       NA, NA, NA,
       NA, "H L JOHNSON SCHOOL",
       "OCEANSIDE CHARTER SCHOOL", NA,
-      NA, NA
+      NA, NA, NA, NA, NA
     ),
-    DFG = c(NA, NA, NA, "B", "B", NA, NA, NA, NA),
-    Special_Needs = c(NA, NA, NA, NA, NA, NA, NA, NA, "Y"),
-    Testing_Year = rep(2014L, 9),
-    Grade = rep(6L, 9),
+    DFG = c(NA, NA, NA, "B", "B", NA, NA, NA, NA, NA, NA, NA),
+    Special_Needs = c("", "", "", "", "", "", "Y", "", "", "", "", ""),
+    Testing_Year = rep(2014L, 12),
+    Grade = rep(6L, 12),
     # One minimal measure column so the language_arts subgroup loop produces
     # output. The COUNT value is NA — only the column NAME matters for the
     # tidy machinery.
-    TOTAL_POPULATION_Number_Enrolled_ELA = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Number_Not_Present = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Number_of_Voids = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Number_APA = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Number_of_Valid_Scale_Scores = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Partially_Proficient_Percentage = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Proficient_Percentage = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Advanced_Proficient_Percentage = rep(NA_real_, 9),
-    TOTAL_POPULATION_LANGUAGE_ARTS_Scale_Score_Mean = rep(NA_real_, 9),
+    TOTAL_POPULATION_Number_Enrolled_ELA = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Number_Not_Present = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Number_of_Voids = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Number_APA = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Number_of_Valid_Scale_Scores = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Partially_Proficient_Percentage = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Proficient_Percentage = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Advanced_Proficient_Percentage = rep(NA_real_, 12),
+    TOTAL_POPULATION_LANGUAGE_ARTS_Scale_Score_Mean = rep(NA_real_, 12),
     stringsAsFactors = FALSE,
     check.names = FALSE
   )
@@ -197,17 +199,23 @@ test_that("is_charter_sector and is_allpublic are always FALSE on raw tidy outpu
 test_that("entity-level flags partition every row exactly once", {
   # Every row in tidy NJASK is one and only one of:
   # state, dfg, aggregate (NS/SN), district, school.
-  # In our fixture the 2 aggregate rows (NS, SN) are NOT covered by any
+  # In our fixture the 5 aggregate rows (NS, SN, N, O, S) are NOT covered by any
   # of {is_state, is_dfg, is_district, is_school} — they are an
   # acknowledged 5th class. The flag implementation must NOT silently
   # mis-tag them. Test:
   tidy <- tidy_fixture()
   flag_sum <- tidy$is_state + tidy$is_dfg + tidy$is_district + tidy$is_school
-  # state(1) + dfg(2) + district(2) + school(2) = 7 of 10 rows covered
+  # state(1) + dfg(2) + district(2) + school(2) = 7 of 12 rows covered
   expect_equal(sum(flag_sum), 7L)
   # every covered row has exactly one entity-level flag set
   covered <- flag_sum > 0
   expect_true(all(flag_sum[covered] == 1L))
+})
+
+
+test_that("special_needs is the printed Y and missing otherwise", {
+  tidy <- tidy_fixture()
+  expect_identical(tidy$special_needs, c(rep(NA_character_, 6), "Y", rep(NA_character_, 5)))
 })
 
 

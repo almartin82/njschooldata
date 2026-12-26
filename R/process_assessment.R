@@ -248,7 +248,6 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
   # For ELA/Math: L4 + L5 (proficient = L4, advanced = L5)
   if (is_njgpa) {
     parcc_file <- parcc_file %>%
-      dplyr::rowwise() %>%
       dplyr::mutate(
         proficient_above = ifelse(
           is.finite(pct_l2),
@@ -258,7 +257,6 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
       )
   } else if (is_science) {
     parcc_file <- parcc_file %>%
-      dplyr::rowwise() %>%
       dplyr::mutate(
         proficient_above = ifelse(
           is.finite(pct_l3) & is.finite(pct_l4),
@@ -268,7 +266,6 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
       )
   } else {
     parcc_file <- parcc_file %>%
-      dplyr::rowwise() %>%
       dplyr::mutate(
         proficient_above = ifelse(
           is.finite(pct_l4) & is.finite(pct_l5),
@@ -301,6 +298,9 @@ process_parcc <- function(parcc_file, end_year, grade, subj) {
     recognize_state_label = TRUE,
     na_school_is_district = TRUE
   )
+  # District Factor Group summary rows, "DFG Not Designated" included, are
+  # statewide groups. That one prints its label in the district column.
+  parcc_file$is_district <- parcc_file$is_district & !parcc_file$is_dfg
 
   # Normalize state-level records to use standard codes
   # ID-SOURCE: NJDOE enrollment file STAT_ENR.CSV (enrollment_0405.zip, SY2004-05
@@ -369,6 +369,10 @@ tidy_parcc_subgroup <- function(sv) {
   )
   sv <- gsub("AMERICAN INDIAN", "american_indian", sv, fixed = TRUE)
   sv <- gsub("OTHER", "other", sv, fixed = TRUE)
+  # 2025-26 files: "Pacific Islander" was "Native Hawaiian" and "Multi-Racial"
+  # was "Other" through 2024-25.
+  sv <- gsub("PACIFIC ISLANDER", "pacific_islander", sv, fixed = TRUE)
+  sv <- gsub("MULTI-RACIAL", "other", sv, fixed = TRUE)
 
   sv <- gsub("FEMALE", "female", sv, fixed = TRUE)
   sv <- gsub("MALE", "male", sv, fixed = TRUE)
@@ -385,6 +389,8 @@ tidy_parcc_subgroup <- function(sv) {
   )
 
   sv <- gsub("ENGLISH LANGUAGE LEARNERS", "lep_current_former", sv, fixed = TRUE)
+  # The spring 2019 science files print "English Learners".
+  sv <- gsub("ENGLISH LEARNERS", "lep_current_former", sv, fixed = TRUE)
   sv <- gsub("CURRENT - ELL", "lep_current", sv, fixed = TRUE)
   sv <- gsub("FORMER - ELL", "lep_former", sv, fixed = TRUE)
 
@@ -393,6 +399,11 @@ tidy_parcc_subgroup <- function(sv) {
   sv <- gsub("MULTILINGUAL LEARNERS", "lep_current_former", sv, fixed = TRUE)
   sv <- gsub("CURRENT - ML", "lep_current", sv, fixed = TRUE)
   sv <- gsub("FORMER - ML", "lep_former", sv, fixed = TRUE)
+  # 2025-26 files. Their "Multilingual Learner (ML) - Yes/No", "IEP - Yes/No",
+  # "504" and "Declined-To-Report" groups were not printed before, so they have
+  # no earlier name and stay as printed.
+  sv <- gsub("CURRENT - NJML", "lep_current", sv, fixed = TRUE)
+  sv <- gsub("FORMER - NJML", "lep_former", sv, fixed = TRUE)
 
   # Gender category added in 2022+ files.
   sv <- gsub("NON-BINARY/UNDESIGNATED", "nonbinary_undesignated", sv, fixed = TRUE)
