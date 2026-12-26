@@ -26,13 +26,25 @@ Data frame with chronic absenteeism rates including:
       students, 2018 on; missing where masked or not published
     \item zero_rate_withheld - \code{TRUE} where the 2016-17 school sheet
       prints 0 for a withheld rate. The rate is missing on those rows.
+    \item zero_rate_unreported - \code{TRUE} where the 2016-17 workbook
+      prints 0 for a school or district that did not report attendance. The
+      rate is missing on those rows.
   }
 
 The 2016-17 school sheet masks both target cells with \code{**} for small
 groups. All 9,367 masked rows print either no rate or a 0, never another
 rate, so a 0 beside that mask is not a measured rate and is served as
 missing with \code{zero_rate_withheld} set to \code{TRUE}. A 0 beside a
-printed target is kept.
+printed target is kept, with one exception.
+
+Eight schools in the 2016-17 workbook print 96 to 100 percent of their
+students with 0 absences for the whole year (05-0475-050, 13-3570-003,
+31-4010-060, 31-4010-150, 31-4010-301, 80-6090-977, 80-6091-974 and
+80-6320-920). No other school prints more than 60 percent. The three charter
+districts among them (80-6090, 80-6091, 80-6320) print 100 percent in the
+district workbook too. Their zeros mean that attendance was not reported, so
+they are missing with \code{zero_rate_unreported} set to \code{TRUE}. The few
+rates above 0 at these schools are served as printed; treat them with care.
 }
 \description{
 Downloads and extracts chronic absenteeism data from the SPR database.

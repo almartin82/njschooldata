@@ -7,8 +7,7 @@
 fetch_absenteeism_by_grade(end_year, level = "school")
 }
 \arguments{
-\item{end_year}{A school year (2018-2019 or 2021-2025, plus 2017 with
-\code{level = "district"}, which returns the statewide rows only). Year is
+\item{end_year}{A school year (2017-2019 or 2021-2025). Year is
 the end of the academic year - eg 2020-21 school year is end_year '2021'.}
 
 \item{level}{One of "school" or "district". "school" returns school-level
@@ -20,9 +19,11 @@ Data frame with chronic absenteeism by grade including:
     \item end_year, county_id, county_name, district_id, district_name
     \item school_id, school_name (for school-level data)
     \item subgroup - Student group (total population, racial/ethnic groups, etc.)
-    \item grade_level - Grade level (PK, KG, 01-12)
+    \item grade_level - Grade: \code{"PK"}, \code{"KG"},
+      \code{"1"} to \code{"12"}
     \item chronically_absent_rate - Percentage chronically absent (0-100)
     \item Aggregation flags (is_state, is_county, is_district, is_school, is_charter)
+    \item zero_rate_unreported - see Details
   }
 }
 \description{
@@ -34,6 +35,10 @@ Statewide rates are the rows with \code{is_state} \code{TRUE} in the
 \code{level = "district"} output, one per grade. NJDOE prints them in a
 separate state column (2017-2019 and 2022-2025) or on the state rows
 themselves (2021).
+
+\code{zero_rate_unreported} marks 2017 rows that print 0 for a school or
+district that did not report attendance; see
+\code{\link{fetch_chronic_absenteeism}}. Their rate is missing.
 }
 \examples{
 \dontrun{
@@ -42,6 +47,6 @@ ca_grade <- fetch_absenteeism_by_grade(2024)
 
 # Analyze kindergarten absenteeism
 k_absent <- ca_grade \%>\%
-  filter(grade_level == "KF", subgroup == "total population")
+  filter(grade_level == "KG")
 }
 }

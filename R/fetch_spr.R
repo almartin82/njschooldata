@@ -435,13 +435,25 @@ process_days_absent_cols <- function(df) {
 #'       students, 2018 on; missing where masked or not published
 #'     \item zero_rate_withheld - \code{TRUE} where the 2016-17 school sheet
 #'       prints 0 for a withheld rate. The rate is missing on those rows.
+#'     \item zero_rate_unreported - \code{TRUE} where the 2016-17 workbook
+#'       prints 0 for a school or district that did not report attendance. The
+#'       rate is missing on those rows.
 #'   }
 #'
 #' The 2016-17 school sheet masks both target cells with \code{**} for small
 #' groups. All 9,367 masked rows print either no rate or a 0, never another
 #' rate, so a 0 beside that mask is not a measured rate and is served as
 #' missing with \code{zero_rate_withheld} set to \code{TRUE}. A 0 beside a
-#' printed target is kept.
+#' printed target is kept, with one exception.
+#'
+#' Eight schools in the 2016-17 workbook print 96 to 100 percent of their
+#' students with 0 absences for the whole year (05-0475-050, 13-3570-003,
+#' 31-4010-060, 31-4010-150, 31-4010-301, 80-6090-977, 80-6091-974 and
+#' 80-6320-920). No other school prints more than 60 percent. The three charter
+#' districts among them (80-6090, 80-6091, 80-6320) print 100 percent in the
+#' district workbook too. Their zeros mean that attendance was not reported, so
+#' they are missing with \code{zero_rate_unreported} set to \code{TRUE}. The few
+#' rates above 0 at these schools are served as printed; treat them with care.
 #'
 #' @export
 #'
@@ -476,9 +488,12 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
 
   # Process chronic absenteeism columns
   df <- process_chronic_absenteeism_cols(df)
+  df$subgroup <- .absence_group_names(df$subgroup)
   df$chronically_absent_count <- .chronic_absence_count(df)
   df$zero_rate_withheld <- .chronic_absence_zero_withheld(df, end_year, level)
-  df$chronically_absent_rate[df$zero_rate_withheld] <- NA_real_
+  df$zero_rate_unreported <- !df$zero_rate_withheld &
+    .chronic_absence_zero_unreported(df, end_year, level)
+  df$chronically_absent_rate[df$zero_rate_withheld | df$zero_rate_unreported] <- NA_real_
 
   # Select and order columns
   df %>%
@@ -491,8 +506,15 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
       chronically_absent_rate,
       is_state, is_county, is_district, is_school,
       is_charter, is_charter_sector, is_allpublic,
-      chronically_absent_count, zero_rate_withheld
+      chronically_absent_count, zero_rate_withheld, zero_rate_unreported
     )
+}
+
+# The 2024-25 workbooks print "Hispanic/Latino" where 2016-17 to 2023-24 print
+# "Hispanic". The absence outputs keep one name for every year.
+.absence_group_names <- function(subgroup) {
+  subgroup[subgroup %in% "hispanic/latino"] <- "hispanic"
+  subgroup
 }
 
 # The 2016-17 school sheet prints 0 for some withheld rates. The evidence is on
@@ -509,6 +531,22 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
          "the withheld-zero rule does not hold.", call. = FALSE)
   }
   masked & rate %in% 0
+}
+
+# The 2016-17 workbooks also print each entity's share of students by number of
+# days absent. Eight schools, three of them the only school of their charter
+# district, print 96 to 100 percent of students with 0 absences for the whole
+# year; no other entity prints more than 60. That is attendance not reported, so
+# a chronic absence rate of 0 there is not a measured rate. Any other printed
+# rate, and a 0 at any other entity, stands.
+.chronic_absence_zero_unreported <- function(df, end_year, level) {
+  if (end_year != 2017L) return(rep(FALSE, nrow(df)))
+  days <- fetch_spr_data("DaysAbsent", 2017L, level = level, clean_subgroups = FALSE)
+  days <- days[days$subgroup %in% "0 Absences", ]
+  if (!nrow(days)) stop("The 2016-17 days absent sheet has no 0-absence rows.", call. = FALSE)
+  key <- function(x) paste(x$county_id, x$district_id, x$school_id)
+  none_absent <- suppressWarnings(as.numeric(days$pct)) >= 80
+  key(df) %in% key(days)[none_absent %in% TRUE] & df$chronically_absent_rate %in% 0
 }
 
 # The printed number of chronically absent students: a plain count from 2018,
@@ -533,8 +571,11 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
 #' separate state column (2017-2019 and 2022-2025) or on the state rows
 #' themselves (2021).
 #'
-#' @param end_year A school year (2018-2019 or 2021-2025, plus 2017 with
-#'   \code{level = "district"}, which returns the statewide rows only). Year is
+#' \code{zero_rate_unreported} marks 2017 rows that print 0 for a school or
+#' district that did not report attendance; see
+#' \code{\link{fetch_chronic_absenteeism}}. Their rate is missing.
+#'
+#' @param end_year A school year (2017-2019 or 2021-2025). Year is
 #'   the end of the academic year - eg 2020-21 school year is end_year '2021'.
 #' @param level One of "school" or "district". "school" returns school-level
 #'   data, "district" returns district and state-level data.
@@ -544,9 +585,11 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
 #'     \item end_year, county_id, county_name, district_id, district_name
 #'     \item school_id, school_name (for school-level data)
 #'     \item subgroup - Student group (total population, racial/ethnic groups, etc.)
-#'     \item grade_level - Grade level (PK, KG, 01-12)
+#'     \item grade_level - Grade: \code{"PK"}, \code{"KG"},
+#'       \code{"1"} to \code{"12"}
 #'     \item chronically_absent_rate - Percentage chronically absent (0-100)
 #'     \item Aggregation flags (is_state, is_county, is_district, is_school, is_charter)
+#'     \item zero_rate_unreported - see Details
 #'   }
 #'
 #' @export
@@ -558,17 +601,13 @@ fetch_chronic_absenteeism <- function(end_year, level = "school") {
 #'
 #' # Analyze kindergarten absenteeism
 #' k_absent <- ca_grade %>%
-#'   filter(grade_level == "KF", subgroup == "total population")
+#'   filter(grade_level == "KG")
 #' }
 fetch_absenteeism_by_grade <- function(end_year, level = "school") {
   # Determine sheet name (changed over time)
   # 2017-2019:  ChronicAbsByGrade
   # 2020-2024:  ChronicAbsenteeismByGrade
   # 2025+:      ChronicAbsenteeismGrade
-  if (end_year == 2017 && level != "district") {
-    stop("Only the statewide rates by grade are served for end_year 2017; ",
-         "use level = \"district\".", call. = FALSE)
-  }
   sheet_name <- if (end_year %in% 2017:2019) {
     "ChronicAbsByGrade"
   } else if (end_year >= 2025) {
@@ -601,7 +640,12 @@ fetch_absenteeism_by_grade <- function(end_year, level = "school") {
 
   # Process chronic absenteeism columns
   df <- process_chronic_absenteeism_cols(df)
-  df <- .absence_by_grade_state_rates(df, end_year)
+  # The 2024-25 sheet prints "Grade 5" where every other year prints "5".
+  df$grade_level <- sub("^Grade ", "", df$grade_level)
+  if ("subgroup" %in% names(df)) df$subgroup <- .absence_group_names(df$subgroup)
+  df$zero_rate_unreported <- .chronic_absence_zero_unreported(df, end_year, level)
+  df$chronically_absent_rate[df$zero_rate_unreported] <- NA_real_
+  df <- .absence_by_grade_state_rates(df, end_year, level)
 
   # Select and order columns (subgroup and chronically_absent_rate may not exist in all sheets)
   df %>%
@@ -613,7 +657,7 @@ fetch_absenteeism_by_grade <- function(end_year, level = "school") {
       dplyr::any_of(c("subgroup", "chronically_absent_rate")),
       grade_level,
       is_state, is_county, is_district, is_school,
-      is_charter, is_charter_sector, is_allpublic
+      is_charter, is_charter_sector, is_allpublic, zero_rate_unreported
     )
 }
 
@@ -622,9 +666,11 @@ fetch_absenteeism_by_grade <- function(end_year, level = "school") {
 # every row of that grade. The state rows leave the district rate blank, so
 # their rate is read from the state column. The 2021 sheet has no such column
 # and prints the rate on the state rows. The 2017 sheet has the column but no
-# state rows, so its printed statewide rates become one row per grade, with the
-# identifiers that workbook gives its state rows elsewhere.
-.absence_by_grade_state_rates <- function(df, end_year) {
+# state rows, so its printed statewide rates become one row per grade after the
+# district rows, with the identifiers that workbook gives its state rows
+# elsewhere.
+.absence_by_grade_state_rates <- function(df, end_year, level) {
+  if (end_year == 2017 && level != "district") return(df)
   column <- intersect(c("state_percent", "chronic_absenteeism_rate_state"), names(df))
   if (!length(column)) return(df)
   printed <- trimws(as.character(df[[column[1L]]]))
@@ -638,16 +684,17 @@ fetch_absenteeism_by_grade <- function(end_year, level = "school") {
       stop("The 2017 sheet does not print one statewide rate per grade.", call. = FALSE)
     }
     records <- get_source_results(df)
-    df <- df[match(by_grade$grade, df$grade_level), , drop = FALSE]
-    df$county_id <- "STATE"
-    df$district_id <- "STATE"
-    df$county_name <- NA_character_
-    df$district_name <- NA_character_
-    df <- assign_entity_flags(df)
-    df$chronically_absent_rate <- by_grade$rate
+    state <- df[match(by_grade$grade, df$grade_level), , drop = FALSE]
+    state$county_id <- "STATE"
+    state$district_id <- "STATE"
+    state$county_name <- NA_character_
+    state$district_name <- NA_character_
+    state <- assign_entity_flags(state)
+    state$chronically_absent_rate <- by_grade$rate
+    state$zero_rate_unreported <- FALSE
     grades <- c("PK", "KG", as.character(1:12))
-    df <- df[order(match(df$grade_level, grades)), , drop = FALSE]
-    return(attach_source_results(df, records))
+    state <- state[order(match(state$grade_level, grades)), , drop = FALSE]
+    return(attach_source_results(rbind(df, state), records))
   }
   fill <- df$is_state & is.na(df$chronically_absent_rate)
   df$chronically_absent_rate[fill] <- state_rate[fill]

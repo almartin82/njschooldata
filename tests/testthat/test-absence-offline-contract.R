@@ -45,9 +45,12 @@ test_that("2017 school zeros beside a masked target are missing and flagged", {
   expect_false(row("multiracial")$zero_rate_withheld)
   expect_identical(row("total")$chronically_absent_rate, 9.3)
 
+  # 637 zeros sit beside a printed target. 26 of them are at schools that did
+  # not report attendance and are missing too.
   expect_equal(sum(d$zero_rate_withheld), 6539L)
-  expect_equal(sum(d$chronically_absent_rate %in% 0), 637L)
-  expect_equal(sum(!is.na(d$chronically_absent_rate)), 21079L - 6539L)
+  expect_equal(sum(d$zero_rate_unreported), 26L)
+  expect_equal(sum(d$chronically_absent_rate %in% 0), 637L - 26L)
+  expect_equal(sum(!is.na(d$chronically_absent_rate)), 21079L - 6539L - 26L)
 })
 
 test_that("the withheld-zero rule stops if a masked row prints a rate", {
@@ -81,8 +84,7 @@ test_that("statewide chronic absence by grade is read from the state column", {
                               9.5, 10.9, 12.1, 14.0, 20.1))
   expect_equal(state(2025), c(29.9, 17.8, 14.3, 12.7, 11.6, 11.2, 11.3, 12.1,
                               13.3, 14.2, 14.3, 15.7, 17.0, 21.0))
-  expect_error(fetch_absence(2017, type = "by_grade"), "not published")
-  expect_error(fetch_absenteeism_by_grade(2017), "statewide")
+  expect_error(fetch_absence(2016, type = "by_grade"), "not published")
 })
 
 test_that("statewide chronic absence by grade is complete in every printed year", {

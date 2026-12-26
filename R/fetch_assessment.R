@@ -672,6 +672,20 @@ get_chronic_absenteeism_url <- function(end_year) {
   resolve_source_url("essa_chronic_absence", end_year = end_year)
 }
 
+# The column headings are on row 2 in 2017-2019, row 6 in 2022 and row 7 in 2023
+# and 2024.
+.essa_header_row <- function(path) {
+  top <- suppressMessages(readxl::read_excel(
+    path, sheet = "Chronic Absenteeism", range = "A1:A12",
+    col_names = FALSE, col_types = "text"
+  ))
+  row <- which(top[[1L]] %in% "County Code")
+  if (length(row) != 1L) {
+    stop("The Chronic Absenteeism sheet has no single heading row.", call. = FALSE)
+  }
+  row
+}
+
 .get_raw_essa_chronic_absence_result <- function(
     end_year, request_fn = .default_source_request) {
   target_url <- get_chronic_absenteeism_url(end_year)
@@ -685,9 +699,11 @@ get_chronic_absenteeism_url <- function(end_year) {
     readxl::read_excel(
       path = transport$data,
       sheet = "Chronic Absenteeism",
-      skip = 6,
-      na = c("*", "N", "NA", ""),
-      guess_max = 5000
+      skip = .essa_header_row(transport$data) - 1L,
+      # Read cells as text. The 2022 sheet holds the logical value TRUE, not a
+      # rate, for one school's American Indian students (23-1290-160).
+      na = c("*", "N", "NA", "", "TRUE"),
+      col_types = "text"
     ),
     error = identity
   )
@@ -709,8 +725,14 @@ get_chronic_absenteeism_url <- function(end_year) {
 #' Fetch ESSA Chronic Absenteeism data
 #'
 #' Downloads and processes chronic absenteeism data from ESSA Accountability
-#' Workbooks. Data shows attendance rates by student subgroup; chronic
-#' absenteeism rate = 100 - attendance rate.
+#' Workbooks.
+#'
+#' The columns named \code{attendance_*} are not attendance rates. NJDOE prints
+#' in them the percent of each group's students who were \strong{not}
+#' chronically absent, so 90 means that 10 percent were chronically absent. For
+#' any group, the chronic absenteeism rate is 100 minus the column.
+#' \code{chronic_absenteeism_total} is that figure for all students. For average
+#' daily attendance see \code{\link{fetch_attendance_rate}}.
 #'
 #' Note: This data is from ESSA accountability workbooks and covers schools
 #' included in ESSA accountability calculations (approximately 2,300+ schools).
@@ -723,8 +745,9 @@ get_chronic_absenteeism_url <- function(end_year) {
 #' @return Processed chronic absenteeism dataframe with columns including:
 #'   \itemize{
 #'     \item county_id, district_id, school_id, configuration
-#'     \item Attendance rates by student subgroup (asian, black, hispanic, etc.)
-#'     \item total_attendance_rate, total_chronic_absenteeism_rate
+#'     \item attendance_total and attendance_* by student group (asian_pacific,
+#'       black, hispanic, etc.): percent of students not chronically absent
+#'     \item chronic_absenteeism_total: 100 minus attendance_total
 #'   }
 #' @export
 #' @examples
@@ -773,7 +796,8 @@ fetch_essa_chronic_absenteeism <- function(end_year) {
 
   # Remove rows without county_id
   ca_data <- ca_data %>%
-    dplyr::filter(!is.na(county_id))
+    dplyr::filter(!is.na(county_id),
+                  !grepl("^end of worksheet$", trimws(county_id), ignore.case = TRUE))
 
   # Tag record types
   ca_data$is_school <- TRUE

@@ -91,12 +91,13 @@
   df$chronically_absent_rate <- .nj_pr_percent(df[[value]])
   df$chronically_absent_count <- NA_real_
   df$zero_rate_withheld <- FALSE
+  df$zero_rate_unreported <- FALSE
   out <- dplyr::select(
     df, end_year, county_id, county_name, district_id, district_name,
     school_id, school_name, subgroup, chronically_absent_rate,
     is_state, is_county, is_district, is_school,
     is_charter, is_charter_sector, is_allpublic, chronically_absent_count,
-    zero_rate_withheld
+    zero_rate_withheld, zero_rate_unreported
   )
   attach_source_results(out, records)
 }

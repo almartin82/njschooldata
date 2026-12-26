@@ -11,10 +11,7 @@ absence_supported_years <- function(type = "chronic", level = "school") {
   years <- get_source_years("absence")
   if (level == "district") years <- years[years >= 2017L]
   if (type == "days_absent") years <- years[years >= 2016L]
-  # 2017 by grade is served for the state only, which is a district-level row.
-  if (type == "by_grade") {
-    years <- years[years >= if (level == "district") 2017L else 2018L]
-  }
+  if (type == "by_grade") years <- years[years >= 2017L]
   if (type == "essa") years <- get_source_years("essa_chronic_absence")
   years
 }
@@ -139,17 +136,27 @@ tidy_absence <- function(df) {
 #' printed number of chronically absent students (2018-2019 and 2021-2025). It is
 #' missing where NJDOE masks it, which it sometimes does beside a printed rate.
 #'
-#' `zero_rate_withheld`, the last column for `type = "chronic"`, marks 2017
+#' `zero_rate_withheld`, for `type = "chronic"`, marks 2017
 #' school rows where NJDOE prints 0 beside a masked (`**`) target. That 0 stands
 #' for a withheld rate, so `chronically_absent_rate` is missing on those rows.
-#' A 0 beside a printed target is kept.
+#' A 0 beside a printed target is kept, except as follows.
 #'
-#' For `type = "by_grade"`, the statewide rate for each grade is on the
-#' `is_state` rows of `level = "district"`, for 2017-2019 and 2021-2025. For
-#' 2017 those statewide rows are all that is returned.
+#' `zero_rate_unreported`, the last column for `type = "chronic"` and
+#' `type = "by_grade"`, marks 2017 rows that print 0 for one of eight schools or
+#' three charter districts that did not report attendance: they print 96 to 100
+#' percent of students with no absence all year. The rate is missing on those
+#' rows. [fetch_chronic_absenteeism()] lists the schools.
+#'
+#' For `type = "by_grade"`, `grade_level` is `"PK"`, `"KG"` or `"1"` to `"12"`,
+#' and the statewide rate for each grade is on the `is_state` rows of
+#' `level = "district"`, for 2017-2019 and 2021-2025.
+#'
+#' For `type = "essa"`, the columns named `attendance_*` hold the share of
+#' students who were not chronically absent, by group. They are not attendance
+#' rates; see [fetch_essa_chronic_absenteeism()].
 #'
 #' The 2020 workbook omits the absence sheets; by_grade additionally excludes
-#' 2013-2016 (and 2017 at school level) and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
+#' 2013-2016 and days_absent 2013-2015. For days_absent, the 2017 long distribution is reshaped without changing
 #' values. Day-count bands abs_0, abs_1_5, abs_6_10 and abs_11_15 (2016-2023),
 #' abs_15_plus (2016-2017), and abs_over_15 (2018-2023) are distinct from the
 #' percent-of-days bands in 2024-2025. The printed 15+ and over-15 boundaries

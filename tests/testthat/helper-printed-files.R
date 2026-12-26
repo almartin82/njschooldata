@@ -185,3 +185,17 @@ expect_2026_files <- function(files) {
       tested = sum(all$number_of_valid_scale_scores[all[[level]]], na.rm = TRUE))
   }, numeric(2))
 }
+
+# Chronic absence sheets of the School Performance Reports databases, by header.
+printed_absence <- function(path, sheet, skip) {
+  x <- as.data.frame(suppressMessages(readxl::read_excel(
+    path, sheet = sheet, skip = skip, col_types = "text", na = character()
+  )))
+  x[!is.na(x[[1L]]) & !grepl("^end of", x[[1L]], ignore.case = TRUE), ]
+}
+
+# A printed rate: a number, with or without a percent sign. Masks are missing.
+printed_rate <- function(x) printed_number(sub("%$", "", trimws(x)))
+
+# A printed count: "2,179", "2,179 students" or "2179". Masks are missing.
+printed_count <- function(x) printed_number(gsub(",", "", sub(" students?$", "", trimws(x))))

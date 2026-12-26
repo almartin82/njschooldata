@@ -13,16 +13,23 @@ fetch_essa_chronic_absenteeism(end_year)
 Processed chronic absenteeism dataframe with columns including:
   \itemize{
     \item county_id, district_id, school_id, configuration
-    \item Attendance rates by student subgroup (asian, black, hispanic, etc.)
-    \item total_attendance_rate, total_chronic_absenteeism_rate
+    \item attendance_total and attendance_* by student group (asian_pacific,
+      black, hispanic, etc.): percent of students not chronically absent
+    \item chronic_absenteeism_total: 100 minus attendance_total
   }
 }
 \description{
 Downloads and processes chronic absenteeism data from ESSA Accountability
-Workbooks. Data shows attendance rates by student subgroup; chronic
-absenteeism rate = 100 - attendance rate.
+Workbooks.
 }
 \details{
+The columns named \code{attendance_*} are not attendance rates. NJDOE prints
+in them the percent of each group's students who were \strong{not}
+chronically absent, so 90 means that 10 percent were chronically absent. For
+any group, the chronic absenteeism rate is 100 minus the column.
+\code{chronic_absenteeism_total} is that figure for all students. For average
+daily attendance see \code{\link{fetch_attendance_rate}}.
+
 Note: This data is from ESSA accountability workbooks and covers schools
 included in ESSA accountability calculations (approximately 2,300+ schools).
 Data for 2020-2021 is not available due to COVID-19 pandemic disruptions.

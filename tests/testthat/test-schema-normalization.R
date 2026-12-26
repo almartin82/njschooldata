@@ -40,7 +40,7 @@ test_that("missing-sheet years fail before source acquisition", {
     expect_error(fetch_teacher_experience(year), "not published")
     expect_error(fetch_cte_participation(year), "not published")
   }
-  expect_error(fetch_absence(2017, type = "by_grade"), "not published")
+  expect_error(fetch_absence(2016, type = "by_grade"), "not published")
   expect_error(fetch_days_absent(2020), "not published")
   for (type in c("chronic", "by_grade", "days_absent")) {
     expect_error(fetch_absence(2020, type = type), "not published")

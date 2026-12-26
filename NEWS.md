@@ -1,3 +1,37 @@
+# njschooldata 0.11.12
+
+Chronic absence.
+
+* 2016-17 zeros that mean attendance was not reported are now missing, with a new
+  last column, `zero_rate_unreported`, set to `TRUE`. In `fetch_absence(2017)` and
+  `fetch_chronic_absenteeism(2017)` that is 26 school rows and 19 district rows.
+  The evidence is in the same workbook: eight schools print 96 to 100 percent of
+  students with 0 absences for the whole year, and no other school prints more
+  than 60. The schools are 05-0475-050, 13-3570-003, 31-4010-060, 31-4010-150,
+  31-4010-301, 80-6090-977, 80-6091-974 and 80-6320-920; the districts are the
+  three charter districts among them. The other 611 school zeros and 933 district
+  zeros are unchanged.
+* `fetch_absence(2017, type = "by_grade")` and `fetch_absenteeism_by_grade(2017)`
+  now return the printed rates for schools (12,947 rows) and districts (6,683
+  rows), as well as the 14 statewide rows. 35 school and 15 district zeros at the
+  entities above are missing and flagged. If you relied on the 2017 district
+  result holding only statewide rows, add `filter(is_state)`.
+* 2025 uses the names every other year uses. In `fetch_absence()`,
+  `fetch_chronic_absenteeism()` and `fetch_absenteeism_by_grade()`,
+  `"hispanic/latino"` is now `"hispanic"` (2,359 school and 649 district and state
+  rows), and grades are `"PK"`, `"KG"`, `"1"` to `"12"`, not `"Grade 5"` (12,832
+  school and 6,816 district and state rows). If you filter 2025 on the old names,
+  drop the `"/latino"` and the `"Grade "`.
+* `fetch_absence(type = "essa")` and `fetch_essa_chronic_absenteeism()` now return
+  16 school rows that were missing, the first of each sheet: 01-0010-050,
+  01-0010-060, 01-0110-010, 01-0110-030 and 01-0110-050 in 2017, 2018 and 2019, and
+  01-0010-050 in 2022. The "end of worksheet" row they returned as a school in
+  every year is gone. For 23-1290-160 in 2022, `attendance_native_american` was 1
+  because the workbook holds the word TRUE in that cell; it is now missing.
+* The columns named `attendance_*` in that result are the percent of students who
+  were not chronically absent. They are not attendance rates. The names are
+  unchanged; the help pages now say so.
+
 # njschooldata 0.11.11
 
 Graduation.
