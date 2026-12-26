@@ -65,6 +65,29 @@ test_that("the withheld-zero rule stops if a masked row prints a rate", {
                "does not hold")
 })
 
+test_that("a multi-year request refuses unpublished years as fetch_absence() does", {
+  local_absence_offline()
+  message_of <- function(expr) tryCatch(expr, error = conditionMessage)
+  for (type in c("chronic", "by_grade", "days_absent", "essa")) {
+    single <- message_of(fetch_absence(2001, type = type))
+    expect_match(single, "is not published for end_year 2001. Supported years: 201", fixed = TRUE)
+    expect_identical(message_of(fetch_absence_multi(c(2001, 2002), type = type)), single)
+    # One unpublished year stops the whole request.
+    expect_identical(message_of(fetch_absence_multi(c(2001, 2024), type = type)), single)
+  }
+  expect_identical(message_of(fetch_absence_multi(2099)), message_of(fetch_absence(2099)))
+
+  # allow_partial = TRUE names the missing year and serves the other one.
+  expect_warning(
+    both <- fetch_absence_multi(c(2001, 2017), level = "district", allow_partial = TRUE),
+    "missing: 2001/chronic/district [not_published]", fixed = TRUE
+  )
+  one <- fetch_absence(2017, level = "district")
+  expect_gt(nrow(one), 0L)
+  expect_equal(as.data.frame(both), as.data.frame(one), ignore_attr = TRUE)
+  expect_identical(attr(both, "missing_years"), 2001L)
+})
+
 test_that("statewide chronic absence by grade is read from the state column", {
   local_absence_offline()
   grades <- c("PK", "KG", as.character(1:12))

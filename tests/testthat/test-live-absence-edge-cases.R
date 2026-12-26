@@ -241,7 +241,7 @@ test_that("COVID: year 2021 succeeds (sheet exists for that year)", {
 test_that("COVID: fetch_absence_multi with only unavailable years errors", {
   expect_error(
     fetch_absence_multi(c(2001, 2002)),
-    "No absence data could be fetched"
+    "is not published for end_year 2001"
   )
 })
 

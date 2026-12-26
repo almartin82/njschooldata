@@ -1,3 +1,12 @@
+# njschooldata 0.11.13
+
+* `fetch_absence_multi()` stopped with "subscript out of bounds" when a requested
+  year was outside the published run, such as 2001. It now stops with the message
+  `fetch_absence()` gives, which lists the supported years. With
+  `allow_partial = TRUE` it warns, names the year and returns the others.
+  `get_rc_databases()` had the same fault for years such as 2002 and now says the
+  year is not published. Requests that worked before return the same rows.
+
 # njschooldata 0.11.12
 
 Chronic absence.

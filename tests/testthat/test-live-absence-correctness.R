@@ -676,7 +676,7 @@ test_that("multi-year: all-failing years produce error", {
   # Use years that definitely have no absenteeism data (far future)
   expect_error(
     fetch_absence_multi(c(2001, 2002)),
-    "No absence data could be fetched"
+    "is not published for end_year 2001"
   )
 })
 

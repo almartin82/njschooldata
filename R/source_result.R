@@ -313,7 +313,9 @@ capture_registered_source_call <- function(fn, data_type, end_year,
   if (as.integer(end_year) %in% entry$raw_years) {
     return(capture_source_call(fn, domain, end_year, component))
   }
-  warning <- entry$skipped_reasons[[as.character(end_year)]]
+  # `[[` on a named vector stops when the year has no recorded reason.
+  key <- as.character(end_year)
+  warning <- if (key %in% names(entry$skipped_reasons)) entry$skipped_reasons[[key]]
   if (is.null(warning)) {
     warning <- paste0(
       "No registered ", family, " source for end_year ", end_year, "."

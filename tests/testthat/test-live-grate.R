@@ -100,7 +100,7 @@ test_that("ground truth values on 2019 grate", {
    expect_equal(filter(ex,
                        district_id == '3570',
                        school_id == '030',
-                       subgroup == 'students with disability') %>%
+                       subgroup == 'students with disabilities') %>%
                    pull(grad_rate), .594)
 })
 
@@ -125,7 +125,7 @@ test_that("ground truth values on 2020 grate", {
   expect_equal(filter(ex,
                       district_id == '3570',
                       school_id == '030',
-                      subgroup == 'students with disability') %>%
+                      subgroup == 'students with disabilities') %>%
                  pull(grad_rate), 0.672)
 })
 
@@ -134,7 +134,8 @@ test_that("ground truth values on 2020 grate", {
 test_that('five year window is in more recent data', {
    ex <- fetch_grad_rate(2017, '5 year')
    expect_s3_class(ex, 'data.frame')
-   expect_equal(names(ex), grad_rate_cols)
+   # The five-year files print the same class's four-year rate beside it.
+   expect_setequal(names(ex), c(grad_rate_cols, "four_yr_grad_rate"))
 })
 
 

@@ -288,6 +288,13 @@ fetch_absence_multi <- function(end_years, level = "school", type = "chronic",
   } else {
     "absence"
   }
+  entry <- get_source_registry()[[family]]
+  unknown <- setdiff(sort(unique(end_years)), c(entry$raw_years, entry$skipped_years))
+  if (length(unknown) && !isTRUE(allow_partial)) {
+    # fetch_absence() refuses a year outside the published run before any request.
+    fetch_absence(unknown[1L], level = level, type = type, tidy = tidy,
+                  use_cache = use_cache)
+  }
   captures <- lapply(sort(unique(end_years)), function(year) {
     capture_registered_source_call(
       function() fetch_absence(
