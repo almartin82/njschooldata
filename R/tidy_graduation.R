@@ -257,8 +257,11 @@ tidy_grad_rate <- function(df, end_year, methodology = "4 year") {
     out <- df
   }
 
-  # 2018, 2019, 2020 silly row
-  out <- out %>% dplyr::filter(!county_id == "end of worksheet")
+  # End markers: "end of worksheet", and "end of spreadsheet" in the class of
+  # 2019 four- and five-year file.
+  out <- out %>%
+    dplyr::filter(!grepl("^end of (worksheet|spreadsheet)$", trimws(county_id),
+                         ignore.case = TRUE) & !is.na(county_id))
 
   out$group <- grad_file_group_cleanup(out$group)
   out <- out %>%

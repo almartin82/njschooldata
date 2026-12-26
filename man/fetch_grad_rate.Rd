@@ -28,6 +28,15 @@ years of high school. The class of 2023-24 is `2024` for both methods, so
 `fetch_grad_rate(2024, "5 year")` is that class after a fifth year, in 2025.
 These are the state's own rates. [fetch_grad_rate_crosstab()] and
 [fetch_spr_fed_grad()] have the federal ones.
+
+With `methodology = "5 year"`, `grad_rate` is the five-year rate and
+`four_yr_grad_rate` the same class's four-year rate, both as printed in one
+file.
+
+Do not use the five-year rate for the class of 2014. In NJDOE's file for that
+class the five-year column repeats the class of 2013: all 384 schools with a
+rate in both files have the same one, while only 13 share a four-year rate. The
+printed numbers are served unchanged.
 }
 \examples{
 \dontrun{

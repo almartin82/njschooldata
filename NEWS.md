@@ -1,3 +1,17 @@
+# njschooldata 0.11.11
+
+Graduation.
+
+* `fetch_grad_rate(methodology = "5 year")`: `four_yr_grad_rate` now has the
+  printed four-year rate for the classes of 2012 (394 schools), 2015 (396), 2016
+  (404), 2017 (410), 2018 (719 rows) and 2019 (725). Those 3,048 rates were
+  missing because their column headings carry the class year.
+* The class of 2019 file no longer returns its "end of spreadsheet" marker as a
+  school. The result has 732 rows, not 733.
+* The help page warns about the class of 2014: in NJDOE's file the five-year
+  column repeats the class of 2013 rates. The numbers are served as printed.
+* No other graduation value changes.
+
 # njschooldata 0.11.10
 
 Assessments. Values, flags and names change below; no column is removed or

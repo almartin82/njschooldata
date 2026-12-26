@@ -242,6 +242,15 @@ fetch_grad_count <- function(end_year) {
 #' These are the state's own rates. [fetch_grad_rate_crosstab()] and
 #' [fetch_spr_fed_grad()] have the federal ones.
 #'
+#' With `methodology = "5 year"`, `grad_rate` is the five-year rate and
+#' `four_yr_grad_rate` the same class's four-year rate, both as printed in one
+#' file.
+#'
+#' Do not use the five-year rate for the class of 2014. In NJDOE's file for that
+#' class the five-year column repeats the class of 2013: all 384 schools with a
+#' rate in both files have the same one, while only 13 share a four-year rate. The
+#' printed numbers are served unchanged.
+#'
 #' @param end_year End of the academic year - eg 2006-07 is 2007.
 #' Valid values are 2011-2025 for four years and 2012-2024 for five. The
 #' five-year files have no student groups.

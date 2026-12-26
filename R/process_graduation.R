@@ -289,6 +289,9 @@ process_grad_count <- function(df, end_year) {
 #' @keywords internal
 process_grad_rate <- function(df, end_year, methodology) {
 
+  # Stop on a class with no known rate scale before looking for its columns.
+  graduation_rate_fraction(numeric(), end_year, five_year = methodology == "5 year")
+
   # The Cohort 2020-2024 files head both rates with the class year, for example
   # "Cohort 2023 4-Year Graduation Rate" and "2024 5 Year Graduation Rate".
   if (methodology == "5 year" && end_year >= 2020) {
@@ -320,6 +323,12 @@ process_grad_rate <- function(df, end_year, methodology) {
 
     five_yr_col <- intersect(tolower(names(df)), five_yr_names)
 
+    # Five classes head the four-year column with the class year, for example
+    # "2012 4-Year Adj Cohort Grad Rate" and "Cohort 2015 4 Year Graduation Rate".
+    four_yr_col <- grep(paste0("^(cohort |class of )?", end_year,
+                               " 4[ -]year (adj cohort grad|graduation) rate$"),
+                        names(df))
+
     if (length(five_yr_col) > 0) {
       five_yr_col <- five_yr_col[1]
 
@@ -340,13 +349,16 @@ process_grad_rate <- function(df, end_year, methodology) {
       # Drop the raw 5yr column now that it's in grad_rate
       df[[five_yr_col]] <- NULL
 
+    } else if (length(four_yr_col) == 1L) {
+      # tidy_grad_rate() reads the five-year column under its printed heading.
+      text <- as.character(df[[four_yr_col]])
+      text[!grepl("^[0-9.]+$", text)] <- NA_character_
+      df[[four_yr_col]] <- NULL
+      df$four_yr_grad_rate <- graduation_rate_fraction(
+        as.numeric(text), end_year, five_year = TRUE
+      )
     } else {
-      # No separate 5yr column found — grad_rate may already be the 5yr rate
-      # (some file formats put the 5yr rate in the main "Graduation Rate" column)
-      # Preserve as-is but add an empty four_yr_grad_rate for consistency
-      if (!"four_yr_grad_rate" %in% names(df)) {
-        df$four_yr_grad_rate <- NA_real_
-      }
+      stop("Unrecognized four-year rate column for class of ", end_year, call. = FALSE)
     }
   } else if (methodology == "4 year") {
     # Check if there's a 5yr column in 4yr files (shouldn't be, but handle it)
