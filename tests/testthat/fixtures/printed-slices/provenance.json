@@ -1,0 +1,111 @@
+[
+ {
+  "artifact_id": "access-2026",
+  "source_url": "https://www.nj.gov/education/assessment/results/reports/2526/access/ACCESS_ELLS_DataFile_2025_26.xlsx",
+  "source_file": "ACCESS_ELLS_DataFile_2025_26.xlsx",
+  "source_sha256": "f82ab747e3bec97e3f4c76fb0d8e404d6ca75bbe7b064aca795da346d30e5f03",
+  "fixture": "ACCESS_ELLS_DataFile_2025_26.xlsx",
+  "fixture_sha256": "146ef3a2de46cf0038c0cbefeb1153e9a7be481b25ca26ce6871b16042b4f8ab",
+  "source_rows": {
+   "Overview": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "Kindergarten": [
+    1,
+    2,
+    3,
+    4,
+    483,
+    485,
+    523,
+    1463,
+    1464
+   ],
+   "Grade 10": [
+    1,
+    2,
+    3,
+    4,
+    223,
+    226,
+    238,
+    644,
+    645
+   ]
+  }
+ },
+ {
+  "artifact_id": "graduation-crosstab-2025",
+  "source_url": "https://www.nj.gov/education/spr/adddata/doc/acgrdocs/Cohort2025_4year_Cohort2024_5year_Cohort2023_6year_Graduation_Rates_CrossTabulated_by_Student_Group.xlsx",
+  "source_file": "Cohort2025_4year_Cohort2024_5year_Cohort2023_6year_Graduation_Rates_CrossTabulated_by_Student_Group.xlsx",
+  "source_sha256": "00d255151bebbf96861af0d55ad366ef1f94c1aa8546b3b8d49134b9ce8e6947",
+  "fixture": "graduation-crosstab-2025.xlsx",
+  "fixture_sha256": "90a4967e7c177e133402e9e987f1675af39ed0d9a27d531c28deec80435d3955",
+  "source_rows": {
+   "Cohort 2023 6-Year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    239048,
+    239049,
+    239336
+   ],
+   "Cohort 2024 5-Year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    239048,
+    239049,
+    239336
+   ],
+   "Cohort 2025 4-Year": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    75464,
+    77480,
+    77481,
+    80936,
+    81042,
+    239048,
+    239049,
+    239151,
+    239336
+   ]
+  }
+ },
+ {
+  "artifact_id": "graduates-2010",
+  "source_url": "https://www.state.nj.us/education/data/grd/grd11/grd.zip",
+  "source_file": "grd.zip",
+  "source_sha256": "b5ea390c9bdccc80eaef8ec77491bfd85eed962a34cadcb82e74fd218444581a",
+  "fixture": "graduates-2010.zip",
+  "fixture_sha256": "9751972a5d0f4965c34a733a197aa9d9b7326984aaac3b30055c7c695b0921a5",
+  "source_rows": {
+   "grad": [
+    1,
+    1763,
+    1769,
+    1870,
+    1984,
+    5115,
+    5124
+   ]
+  }
+ }
+]

@@ -1,4 +1,5 @@
-# Every row of the 2025 ACCESS workbook, the newest one the package holds.
+# Every row of the 2025 ACCESS workbook, the newest one the package holds, and
+# printed 2026 rows from a cut of the workbook read from its public address.
 test_that("every 2025 ACCESS cell equals the printed cell", {
   local_nj_offline_transport()
   local_held_files()
@@ -19,6 +20,31 @@ test_that("every 2025 ACCESS cell equals the printed cell", {
     )
   }))
   expect_printed(fetch_access(2025), printed, "ACCESS 2025")
+})
+
+test_that("2026 ACCESS state, district and school rows equal the printed cells", {
+  local_nj_offline_transport()
+  local_printed_slice("access-2026")
+  # ACCESS_ELLS_DataFile_2025_26.xlsx, sheets Kindergarten (rows 483, 485, 523,
+  # 1463) and Grade 10 (rows 223, 226, 238, 644). Rows 485 and 223 print "*".
+  printed <- data.frame(
+    testing_year = 2026, grade = rep(c("K", "10"), each = 4L),
+    county_id = rep(c("13", "13", "13", "State"), 2L),
+    district_id = rep(c("3570", "3570", "3570", NA), 2L),
+    school_id = c("170", "220", NA, NA, "010", "040", NA, NA),
+    valid_scores = c(23, NA, 792, 13342, NA, 209, 680, 8318),
+    pct_l1 = c(60.9, NA, 71.1, 74, NA, 13.4, 36.2, 24.4),
+    pct_l2 = c(8.7, NA, 9, 8.1, NA, 31.1, 27.9, 26.8),
+    pct_l3 = c(0, NA, 5.3, 6.1, NA, 43.1, 28.1, 34.7),
+    pct_l4 = c(21.7, NA, 7.7, 5.2, NA, 11.5, 7.1, 12.6),
+    pct_l5 = c(8.7, NA, 6.9, 6.6, NA, 1, 0.7, 1.4),
+    pct_l6 = c(0, NA, 0, 0, NA, 0, 0, 0.1),
+    is_state = rep(c(FALSE, FALSE, FALSE, TRUE), 2L),
+    is_district = rep(c(FALSE, FALSE, TRUE, FALSE), 2L),
+    is_school = rep(c(TRUE, TRUE, FALSE, FALSE), 2L)
+  )
+  expect_printed(fetch_access(2026), printed, "ACCESS 2026")
+  expect_printed(fetch_access(2026, grade = "10"), printed[5:8, ], "ACCESS 2026 grade 10")
 })
 
 test_that("the oldest held school tests carry the requested year", {

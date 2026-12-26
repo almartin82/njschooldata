@@ -199,3 +199,33 @@ printed_rate <- function(x) printed_number(sub("%$", "", trimws(x)))
 
 # A printed count: "2,179", "2,179 students" or "2179". Masks are missing.
 printed_count <- function(x) printed_number(gsub(",", "", sub(" students?$", "", trimws(x))))
+
+# Serve one cut of a file the package reads from its public address. The cuts in
+# fixtures/printed-slices keep the publisher's sheets, headings and cells;
+# provenance.json lists the rows kept and the SHA-256 of the full file. Only the
+# address of the recorded edition answers, so asking for another year stops.
+local_printed_slice <- function(artifact_id, .env = parent.frame()) {
+  folder <- testthat::test_path("fixtures", "printed-slices")
+  cuts <- jsonlite::read_json(file.path(folder, "provenance.json"))
+  cut <- Filter(function(x) identical(x$artifact_id, artifact_id), cuts)[[1L]]
+  fixture <- file.path(folder, cut$fixture)
+  recorded <- .publisher_sources()
+  recorded <- recorded[recorded$artifact_id == artifact_id, ]
+  testthat::expect_identical(cut$source_url, recorded$url)
+  testthat::expect_identical(cut$source_sha256, recorded$sha256)
+  testthat::expect_identical(digest::digest(file = fixture, algo = "sha256"),
+                             cut$fixture_sha256)
+  serve <- function(url, source_type, ...) {
+    if (!identical(url, cut$source_url)) stop("Not the ", artifact_id, " file: ", url)
+    copy <- tempfile(fileext = paste0(".", source_type))
+    file.copy(fixture, copy)
+    out <- new_source_result(data = copy, source_status = "actual", source_url = url,
+                             retrieved_at = Sys.time(), digest = cut$source_sha256)
+    out$ownership <- "temporary"
+    out$release <- function() unlink(copy)
+    out
+  }
+  testthat::local_mocked_bindings(.publisher_source = serve,
+                                  .package = "njschooldata", .env = .env)
+  invisible(cut)
+}

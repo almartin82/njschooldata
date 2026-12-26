@@ -711,24 +711,48 @@ test_that("parcc_aggregate_calcs produces clean school names", {
 
 # Issue #103: grad count should have combined gender x race subgroups
 
-test_that("fetch_grad_count declares its coverage floor rather than silently missing", {
-  # No network: get_grad_count() refuses the year before any download.
-  #
-  # Issue #103 asks for the pre-2011 gender x race subgroups (white_m,
-  # black_f, ...). process_grad_count() still carries that branch, but
-  # get_grad_count() stops below 2012, so the branch is unreachable and the
-  # subgroups do not exist for any year fetch_grad_count() will serve. That is
-  # a COVERAGE gap in this package, and the boundary is asserted here so it
-  # cannot move without a test noticing.
-  expect_error(fetch_grad_count(2010), "not yet supported")
+test_that("fetch_grad_count(2010) serves the printed counts by race and gender", {
+  local_nj_offline_transport()
+  local_printed_slice("graduates-2010")
+  # NJDOE published the class of 2010 graduates by race and gender together
+  # (grd11/grd.zip, grd.xls). "Total" program rows 1769 (Arts High School), 1870
+  # (Newark), 1984 (Essex County) and 5124 (state).
+  schools <- c("010", "997", "998", "999")
+  printed <- list(
+    white_m = c(3, 77, 1256, 28594.5), white_f = c(4, 86, 1225.5, 27673),
+    black_m = c(31, 748, 1731, 7051.5), black_f = c(39, 852, 1938, 7717.5),
+    hispanic_m = c(19, 323, 732, 7634), hispanic_f = c(25, 324, 781.5, 7667),
+    asian_m = c(0, 8, 185, 3983.5), asian_f = c(1, 11, 192.5, 3477),
+    native_american_m = c(0, 0, 9, 81.5), native_american_f = c(0, 0, 5, 90),
+    pacific_islander_m = c(0, 0, 1, 221), pacific_islander_f = c(0, 0, 2, 111.5),
+    multiracial_m = c(0, 0, 4, 493), multiracial_f = c(0, 0, 7, 184),
+    `total population` = c(122, 2429, 8069.5, 94979)
+  )
+  printed <- data.frame(
+    end_year = 2010, county_id = c("13", "13", "13", "99"),
+    district_id = c("3570", "3570", "9998", "9999"), school_id = schools,
+    subgroup = rep(names(printed), each = 4L),
+    graduated_count = unlist(printed, use.names = FALSE),
+    is_school = schools == "010", is_district = schools == "997",
+    is_county = schools == "998", is_state = schools == "999"
+  )
+  served <- as.data.frame(fetch_grad_count(2010))
+  # The other rows are gender and race totals, summed from these and flagged.
+  expect_equal(sum(served$is_rollup), 36L)
+  expect_printed(served[!served$is_rollup, ], printed, "class of 2010 graduates")
+})
+
+test_that("fetch_grad_count refuses the class of 2011, whose file has no counts", {
+  # No network: get_grad_count() refuses the year before any download. The class
+  # of 2011 file prints a rate and no graduate count.
   expect_error(fetch_grad_count(2011), "not yet supported")
 })
 
 test_that("grad count carries no gender x race subgroups in its covered years", {
   skip_if_no_live_tests()
 
-  # The honest state of issue #103 for the years this package actually serves.
-  # 2012 is the coverage floor; NJ DOE's cohort file publishes race and gender
+  # The honest state of issue #103 for the years from 2012 (1998-2010 are served
+  # crossed, above). NJ DOE's cohort file publishes race and gender
   # separately, never crossed, so the crossed subgroups are absent. Asserted
   # rather than skipped so that implementing #103 (or NJ DOE publishing the
   # cross) turns this red and forces the expectation to be rewritten.
