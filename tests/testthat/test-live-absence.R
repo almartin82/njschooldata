@@ -168,9 +168,10 @@ test_that("fetch_absence_multi binds multiple years", {
 })
 
 test_that("fetch_absence_multi warns on unavailable years", {
+  expect_error(fetch_absence_multi(c(2020, 2024)), class = "njsd_not_published")
   expect_warning(
-    df <- fetch_absence_multi(c(2020, 2024)),
-    "Could not fetch"
+    df <- fetch_absence_multi(c(2020, 2024), allow_partial = TRUE),
+    "missing: 2020"
   )
 
   # Should still return 2024 data
@@ -178,8 +179,6 @@ test_that("fetch_absence_multi warns on unavailable years", {
 })
 
 test_that("fetch_absence_multi errors when no years succeed", {
-  expect_error(
-    fetch_absence_multi(c(2020, 2021)),
-    "No absence data could be fetched"
-  )
+  # 2020 is the one unpublished year; 2021 is served.
+  expect_error(fetch_absence_multi(2020), class = "njsd_not_published")
 })

@@ -663,10 +663,10 @@ test_that("multi-year: subgroups are consistent across years (tidy)", {
   expect_true(all(core %in% subs_2024))
 })
 
-test_that("multi-year: COVID years (2020, 2021) are skipped with warning", {
+test_that("multi-year: the COVID year 2020 is skipped with a warning", {
   expect_warning(
-    df <- fetch_absence_multi(c(2020, 2024)),
-    "Could not fetch"
+    df <- fetch_absence_multi(c(2020, 2024), allow_partial = TRUE),
+    "missing: 2020"
   )
   expect_true(2024 %in% df$end_year)
   expect_false(2020 %in% df$end_year)

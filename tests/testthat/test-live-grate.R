@@ -41,8 +41,9 @@ test_that('fetch_grad_rate works with 4 year', {
 test_that('fetch_grad_rate all years', {
 
    expect_error(fetch_grad_rate(2010))
-   expect_error(fetch_grad_rate(2011))
-   #grr12 <- fetch_grad_rate(2011)
+   # ACGR2012_gradrate.xls, Sheet1 cell I691: statewide rate, class of 2011.
+   grr12 <- fetch_grad_rate(2011)
+   expect_equal(grr12$grad_rate[grr12$is_state], 0.8317)
    grr13 <- fetch_grad_rate(2012)
    grr14 <- fetch_grad_rate(2013)
    grr15 <- fetch_grad_rate(2014)
@@ -56,7 +57,11 @@ test_that('fetch_grad_rate all years', {
    grr22 <- fetch_grad_rate(2022)
    grr23 <- fetch_grad_rate(2023)
    grr24 <- fetch_grad_rate(2024)
-   expect_error(fetch_grad_rate(2025))
+   # Cohort2025 four-year file, row 12808: state, All Students.
+   grr25 <- fetch_grad_rate(2025)
+   state <- grr25[grr25$is_state & grr25$subgroup == "total", ]
+   expect_equal(c(state$grad_rate, state$cohort_count, state$graduated_count),
+                c(0.918, 110955, 101904))
 
 })
 
@@ -213,7 +218,10 @@ test_that('fetch_grad_count all years', {
   gr23 <- fetch_grad_count(2022)
   gr24 <- fetch_grad_count(2023)
   gr25 <- fetch_grad_count(2024)
-  expect_error(fetch_grad_count(2025))
+  # Cohort2025 four-year file, row 12808: state, All Students.
+  gr26 <- fetch_grad_count(2025)
+  state <- gr26[gr26$is_state & gr26$subgroup == "total", ]
+  expect_equal(c(state$cohort_count, state$graduated_count), c(110955, 101904))
 })
 
 test_that("ground truth values on 2019 grad count", {
@@ -324,11 +332,12 @@ grad_rate_6yr_cols <- c(
 )
 
 test_that("fetch_6yr_grad_rate works for all valid years", {
-  # 6-year data is available 2021-2024
+  # 6-year data is available 2021-2025
   ex21 <- fetch_6yr_grad_rate(2021)
   ex22 <- fetch_6yr_grad_rate(2022)
   ex23 <- fetch_6yr_grad_rate(2023)
   ex24 <- fetch_6yr_grad_rate(2024)
+  ex25 <- fetch_6yr_grad_rate(2025)
 
   expect_s3_class(ex21, "data.frame")
   expect_s3_class(ex22, "data.frame")
@@ -336,13 +345,20 @@ test_that("fetch_6yr_grad_rate works for all valid years", {
   expect_s3_class(ex24, "data.frame")
 
   expect_equal(names(ex24), grad_rate_6yr_cols)
+  expect_equal(names(ex25), grad_rate_6yr_cols)
+
+  # 2024-25 Database_SchoolDetail.xlsx, sheet GraduationCohortProfile, row 39:
+  # Atlantic City High School, All Students.
+  row <- ex25[ex25$district_id == "0110" & ex25$school_id == "010" &
+                ex25$subgroup == "total population", ]
+  expect_equal(c(row$grad_rate_6yr, row$continuing_rate, row$non_continuing_rate,
+                 row$persistence_rate), c(85.6, 0, 14.4, 85.6))
 })
 
 test_that("fetch_6yr_grad_rate returns error for invalid years", {
   expect_error(fetch_6yr_grad_rate(2020),
-               "6-year graduation rate data is available for years: 2021, 2022, 2023, 2024")
+               "6-year graduation rate data is available for years: 2021, 2022, 2023, 2024, 2025")
   expect_error(fetch_6yr_grad_rate(2019))
-  expect_error(fetch_6yr_grad_rate(2025))
 })
 
 test_that("fetch_6yr_grad_rate works with school level", {
@@ -427,7 +443,5 @@ test_that("fetch_all_6yr_grad_rate returns combined data", {
   expect_equal(names(ex), grad_rate_6yr_cols)
 
   # Should have data from multiple years
-  years_present <- unique(ex$end_year)
-  expect_true(length(years_present) >= 2)
-  expect_true(all(years_present %in% c(2021, 2022, 2023, 2024)))
+  expect_setequal(unique(ex$end_year), 2021:2025)
 })

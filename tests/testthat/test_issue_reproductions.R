@@ -728,18 +728,27 @@ test_that("fetch_grad_count(2010) serves the printed counts by race and gender",
     multiracial_m = c(0, 0, 4, 493), multiracial_f = c(0, 0, 7, 184),
     `total population` = c(122, 2429, 8069.5, 94979)
   )
-  printed <- data.frame(
-    end_year = 2010, county_id = c("13", "13", "13", "99"),
-    district_id = c("3570", "3570", "9998", "9999"), school_id = schools,
-    subgroup = rep(names(printed), each = 4L),
-    graduated_count = unlist(printed, use.names = FALSE),
-    is_school = schools == "010", is_district = schools == "997",
-    is_county = schools == "998", is_state = schools == "999"
+  # Gender and race totals are not printed. Each is the sum of its printed parts.
+  part <- function(pattern) Reduce(`+`, printed[grepl(pattern, names(printed))])
+  computed <- list(
+    male = part("_m$"), female = part("_f$"), white = part("^white_"),
+    black = part("^black_"), hispanic = part("^hispanic_"), asian = part("^asian_"),
+    `american indian` = part("^native_american_"),
+    `pacific islander` = part("^pacific_islander_"), multiracial = part("^multiracial_")
   )
+  rows <- function(counts, rollup) {
+    data.frame(
+      end_year = 2010, county_id = c("13", "13", "13", "99"),
+      district_id = c("3570", "3570", "9998", "9999"), school_id = schools,
+      subgroup = rep(names(counts), each = 4L),
+      graduated_count = unlist(counts, use.names = FALSE),
+      is_school = schools == "010", is_district = schools == "997",
+      is_county = schools == "998", is_state = schools == "999", is_rollup = rollup
+    )
+  }
   served <- as.data.frame(fetch_grad_count(2010))
-  # The other rows are gender and race totals, summed from these and flagged.
-  expect_equal(sum(served$is_rollup), 36L)
-  expect_printed(served[!served$is_rollup, ], printed, "class of 2010 graduates")
+  expect_printed(served[!served$is_rollup, ], rows(printed, FALSE), "class of 2010 graduates")
+  expect_printed(served[served$is_rollup, ], rows(computed, TRUE), "class of 2010 totals")
 })
 
 test_that("fetch_grad_count refuses the class of 2011, whose file has no counts", {

@@ -229,3 +229,44 @@ local_printed_slice <- function(artifact_id, .env = parent.frame()) {
                                   .package = "njschooldata", .env = .env)
   invisible(cut)
 }
+
+# The printed six-year rows of the 2024-25 database, at "school" or "district"
+# level. Each measure has a column per level: school, district and state in the
+# school file, district and state in the district file. District rows repeat the
+# state rate beside their own; only the state rows are served from it.
+printed_six_year_2025 <- function(level, .local_envir = parent.frame()) {
+  school <- level == "school"
+  path <- printed_file(resolve_source_url("grate_6yr", 2025L, level = level), .local_envir)
+  x <- printed_cells(path, "GraduationCohortProfile", 4L)
+  x <- x[x[[if (school) 8L else 6L]] == "6-Year", ]
+  groups <- c(
+    "All Students" = "total population", "White" = "white",
+    "Black or African American" = "black", "Hispanic/Latino" = "hispanic",
+    "Asian, Native Hawaiian, or Pacific Islander" = "asian",
+    "American Indian Or Alaska Native" = "american indian",
+    "Two or More Races" = "multiracial", "Female" = "female", "Male" = "male",
+    "Non-Binary/undesignated gender" = "non-binary/undesignated gender",
+    "Economically disadvantaged students" = "economically disadvantaged",
+    "Students with disabilities" = "students with disabilities",
+    "Multilingual learners" = "limited english proficiency",
+    "Students experiencing homelessness" = "students experiencing homelessness",
+    "Students in foster care" = "students in foster care",
+    "Military-connected students" = "military-connected students",
+    "Migrant students" = "migrant students"
+  )
+  labels <- x[[if (school) 9L else 7L]]
+  testthat::expect_setequal(unique(labels), names(groups))
+  state <- x[[1L]] == "State"
+  rate <- function(measure) {
+    if (school) return(printed_rate(x[[7L + 3L * measure]]))
+    printed_rate(ifelse(state, x[[7L + 2L * measure]], x[[6L + 2L * measure]]))
+  }
+  data.frame(
+    end_year = 2025, county_id = ifelse(state, "99", x[[1L]]),
+    district_id = ifelse(state, "9999", x[[3L]]),
+    school_id = if (school) x[[5L]] else "999", subgroup = unname(groups[labels]),
+    grad_rate_6yr = rate(1L), continuing_rate = rate(2L),
+    non_continuing_rate = rate(3L), persistence_rate = rate(4L),
+    is_state = state, is_district = !state & !school, is_school = school
+  )
+}

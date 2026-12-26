@@ -80,38 +80,7 @@ test_that("both printed rates are served for the classes of 2012 to 2019", {
 test_that("every 2025 six-year district and state cell equals the printed cell", {
   local_nj_offline_transport()
   local_held_files()
-  path <- printed_file(resolve_source_url("grate_6yr", 2025L, level = "district"))
-  x <- printed_cells(path, "GraduationCohortProfile", 4L)
-  x <- x[x[[6L]] == "6-Year", ]
-  groups <- c(
-    "All Students" = "total population", "White" = "white",
-    "Black or African American" = "black", "Hispanic/Latino" = "hispanic",
-    "Asian, Native Hawaiian, or Pacific Islander" = "asian",
-    "American Indian Or Alaska Native" = "american indian",
-    "Two or More Races" = "multiracial", "Female" = "female", "Male" = "male",
-    "Non-Binary/undesignated gender" = "non-binary/undesignated gender",
-    "Economically disadvantaged students" = "economically disadvantaged",
-    "Students with disabilities" = "students with disabilities",
-    "Multilingual learners" = "limited english proficiency",
-    "Students experiencing homelessness" = "students experiencing homelessness",
-    "Students in foster care" = "students in foster care",
-    "Military-connected students" = "military-connected students",
-    "Migrant students" = "migrant students"
-  )
-  expect_setequal(unique(x[[7L]]), names(groups))
-  state <- x[[1L]] == "State"
-  # Each measure is a district column followed by a state column. District rows
-  # repeat the state rate beside their own; only the state rows are served from it.
-  rate <- function(column) {
-    printed_rate(ifelse(state, x[[column + 1L]], x[[column]]))
-  }
-  printed <- data.frame(
-    end_year = 2025, county_id = ifelse(state, "99", x[[1L]]),
-    district_id = ifelse(state, "9999", x[[3L]]), subgroup = unname(groups[x[[7L]]]),
-    grad_rate_6yr = rate(8L), continuing_rate = rate(10L),
-    non_continuing_rate = rate(12L), persistence_rate = rate(14L),
-    is_state = state, is_district = !state, is_school = FALSE
-  )
+  printed <- printed_six_year_2025("district")
   served <- suppressWarnings(fetch_6yr_grad_rate(2025, level = "district"))
   expect_printed(served, printed, "2025 six years")
   expect_equal(c(sum(served$is_state), sum(served$is_district)), c(17L, 5423L))

@@ -247,8 +247,8 @@ test_that("COVID: fetch_absence_multi with only unavailable years errors", {
 
 test_that("COVID: fetch_absence_multi skips 2020, keeps others", {
   expect_warning(
-    df <- fetch_absence_multi(c(2020, 2024)),
-    "Could not fetch"
+    df <- fetch_absence_multi(c(2020, 2024), allow_partial = TRUE),
+    "missing: 2020"
   )
   expect_true(2024 %in% df$end_year)
   expect_false(2020 %in% df$end_year)
@@ -261,7 +261,7 @@ test_that("COVID: fetch_absence_multi includes 2021 (data available)", {
 
 test_that("COVID: warning message includes the failing year", {
   expect_warning(
-    fetch_absence_multi(c(2020, 2024)),
+    fetch_absence_multi(c(2020, 2024), allow_partial = TRUE),
     "2020"
   )
 })
