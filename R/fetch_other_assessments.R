@@ -224,7 +224,7 @@ fetch_parcc_fall <- function(end_year, test_code = NULL) {
       names(x) <- c("county_id","county_name","district_id","district_name","school_id","school_name",
         "subgroup_type","subgroup","registered_to_test","not_tested","valid_scores",paste0("pct_l",1:3))
       x$test_code <- source$test_code
-      x$is_state <- !is.na(x$county_id) & x$county_id == "State"
+      x$is_state <- !is.na(x$county_id) & toupper(trimws(x$county_id)) == "STATE"
       x$is_district <- !x$is_state & (is.na(x$school_id) | x$school_id %in% c("District","999"))
       x$is_school <- !x$is_state & !x$is_district
       x$publication_scope <- "school_district_state"
