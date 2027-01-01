@@ -1,4 +1,4 @@
-# Every row of the 2025 ACCESS workbook, the newest one the package holds, and
+# Every row of the 2025 ACCESS workbook, a held-file check of 2026, and
 # printed 2026 rows from a cut of the workbook read from its public address.
 test_that("every 2025 ACCESS cell equals the printed cell", {
   local_nj_offline_transport()
@@ -52,4 +52,13 @@ test_that("the oldest held school tests carry the requested year", {
   local_held_files()
   expect_identical(unique(fetch_early_assessment(2002, "GEPA")$testing_year), 2002L)
   expect_identical(unique(fetch_hspt(2001)$testing_year), 2001L)
+})
+
+test_that("the held 2026 ACCESS file serves offline", {
+  local_nj_offline_transport()
+  local_held_files()
+  out <- fetch_access(2026, grade = "K")
+  state <- out[out$is_state, ]
+  expect_equal(state$valid_scores, 13342)
+  expect_equal(state$pct_l1, 74)
 })

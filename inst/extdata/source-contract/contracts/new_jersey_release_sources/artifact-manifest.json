@@ -5217,6 +5217,36 @@
       "tier": "shipped"
     },
     {
+      "artifact_id": "njschooldata-access-2026",
+      "byte_length": 892439,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "ACCESS_ELLS_DataFile_2025_26.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-31T23:00:00.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/reports/2526/access/ACCESS_ELLS_DataFile_2025_26.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2026",
+        "family": "assessment_access",
+        "file_id": "njschooldata-access-2026"
+      },
+      "sha256": "f82ab747e3bec97e3f4c76fb0d8e404d6ca75bbe7b064aca795da346d30e5f03",
+      "source_identity": "https://www.nj.gov/education/assessment/results/reports/2526/access/ACCESS_ELLS_DataFile_2025_26.xlsx",
+      "storage": {
+        "asset_name": "njschooldata-access-2026.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/f82ab747e3bec97e3f4c76fb0d8e404d6ca75bbe7b064aca795da346d30e5f03/njschooldata-access-2026.xlsx",
+        "published_commit": "dc7a2cb42292cb4a2b807cdfaaeadf7bf2352cf0",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
       "artifact_id": "njschooldata-access-2025",
       "byte_length": 907180,
       "lineage": {

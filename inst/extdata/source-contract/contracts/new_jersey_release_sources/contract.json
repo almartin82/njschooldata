@@ -2456,6 +2456,21 @@
     {
       "alternatives": [
         [
+          "njschooldata-access-2026"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment_access",
+        "file_id": "njschooldata-access-2026"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
           "njschooldata-access-2025"
         ]
       ],
