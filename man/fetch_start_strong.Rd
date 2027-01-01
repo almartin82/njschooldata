@@ -7,7 +7,7 @@
 fetch_start_strong(end_year, test_code = NULL)
 }
 \arguments{
-\item{end_year}{School-year end, 2022 or 2023.}
+\item{end_year}{School-year end, 2021 to 2023.}
 
 \item{test_code}{Optional publisher test code (e.g. `"ELA04"`, `"ALG01"`,
 `"SC06"`). NULL returns every published test.}
@@ -18,8 +18,10 @@ A data frame of printed counts and three performance percentages,
 }
 \description{
 Start Strong is a separate assessment with three printed support levels.
-Serves fall 2021 (school-year end 2022) and fall 2022 (end 2023), including
-science. Each test stays identified by its publisher test code. Identifiers
+Serves fall 2020 (school-year end 2021), fall 2021 (end 2022) and fall 2022
+(end 2023), including science. Fall 2020 was a pilot that districts chose to
+join: NJDOE prints district totals only, with no state row, so the districts
+do not stand for New Jersey. Each test stays identified by its publisher test code. Identifiers
 retain the exact strings printed in that year's files; no cross-year joins.
 Repeated identities are flagged and every row is retained. Values are never
 summed or filled; masked percentages such as `<10` remain NA with their token.

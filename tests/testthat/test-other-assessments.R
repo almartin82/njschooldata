@@ -2,10 +2,10 @@ test_that("other assessments declare distinct years and guard unsupported calls"
   local_nj_offline_transport()
   expect_identical(get_available_years("assessment_apa"), 2006:2017)
   expect_identical(get_available_years("assessment_parcc_fall"), 2016:2019)
-  expect_identical(get_available_years("assessment_start_strong"), 2022:2023)
+  expect_identical(get_available_years("assessment_start_strong"), 2021:2023)
   expect_error(fetch_apa(2018), "coverage")
   expect_error(fetch_parcc_fall(2020), "No fall PARCC")
-  expect_error(fetch_start_strong(2021), "coverage")
+  expect_error(fetch_start_strong(2020), "coverage")
 })
 
 test_that("APA serves printed science levels and reporting groups without invented IDs", {
@@ -69,7 +69,7 @@ test_that("the registry credits each new publication to its served school years"
   local_nj_offline_transport()
   registry <- get_data_registry()
   expected <- list(apa_science_results = 2015:2017,
-    fall_parcc_state_summaries = 2016:2019, start_strong_results = 2022:2023)
+    fall_parcc_state_summaries = 2016:2019, start_strong_results = 2021:2023)
   for (id in names(expected)) {
     rows <- registry[registry$source_id %in% id & registry$status == "served", ]
     expect_setequal(rows$end_year, expected[[id]])

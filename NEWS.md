@@ -1,5 +1,7 @@
 # njschooldata 0.11.14
 
+* `fetch_start_strong(2021)` serves the fall 2020 Start Strong pilot: NJDOE's
+  district totals by test. Districts chose to take part.
 * `validate_end_year()` stopped with "subscript out of bounds" for some years
   outside the valid run. It now says the year is not published, or not held by
   this package, and lists the valid years. This reaches `fetch_parcc(2010, 3, "ela")`,

@@ -13121,6 +13121,36 @@
       "tier": "shipped"
     },
     {
+      "artifact_id": "start-strong-2021",
+      "byte_length": 55931,
+      "lineage": {
+        "kind": "source"
+      },
+      "publisher_identity": {
+        "file_name": "StartStrongPilot_Fall2020_Summary_DistrictData_Final.xlsx",
+        "provider": "New Jersey Department of Education",
+        "retrieved_at": "2026-12-31T23:59:00.000000Z",
+        "source_type": "xlsx",
+        "url": "https://www.nj.gov/education/assessment/results/strong/fall2020/StartStrongPilot_Fall2020_Summary_DistrictData_Final.xlsx"
+      },
+      "runtime_dependencies": [],
+      "selectors": {
+        "end_year": "2021",
+        "family": "assessment",
+        "file_id": "start-strong-2021"
+      },
+      "sha256": "ba151da3e0d20104758ca1ba185ffafdb7e4f3173cca6cf5f40e84479321f93a",
+      "source_identity": "https://www.nj.gov/education/assessment/results/strong/fall2020/StartStrongPilot_Fall2020_Summary_DistrictData_Final.xlsx",
+      "storage": {
+        "asset_name": "start-strong-2021.xlsx",
+        "backend": "github_pages",
+        "download_url": "https://almartin82.github.io/njschooldata/historical-assets/ba151da3e0d20104758ca1ba185ffafdb7e4f3173cca6cf5f40e84479321f93a/start-strong-2021.xlsx",
+        "published_commit": "1c4d7b1bfc9e322b15ef1bcb66824ac97881f078",
+        "repository": "almartin82/njschooldata"
+      },
+      "tier": "shipped"
+    },
+    {
       "artifact_id": "start-strong-2022",
       "byte_length": 16271876,
       "lineage": {

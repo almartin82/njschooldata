@@ -204,6 +204,7 @@ fetch_parcc_fall <- function(end_year, test_code = NULL) {
 }
 
 .parse_start_strong <- function(path, source, test_code = NULL) {
+  if (source$end_year == 2021) return(.parse_start_strong_pilot(path, source, test_code))
   sheets <- readxl::excel_sheets(path)
   out <- lapply(sheets, function(sheet) {
     old <- source$end_year == 2022
@@ -246,15 +247,47 @@ fetch_parcc_fall <- function(end_year, test_code = NULL) {
   dplyr::bind_rows(out)
 }
 
+# The fall 2020 pilot: one sheet of district totals, all students.
+.parse_start_strong_pilot <- function(path, source, test_code = NULL) {
+  sheet <- readxl::excel_sheets(path)
+  x <- suppressMessages(readxl::read_excel(path, sheet = sheet, col_types = "text", skip = 1L))
+  printed <- c("AGG Description", "AGG Group Description", "Assessment Year", "District Code", "District Name", "District Name2",
+    "Test Code", "Valid Scores", "Percent Strong Support May Be Needed (Level 1)", "Precent Some Support May Be Needed (Level 2)",
+    "Percent Less Support May Be Needed (Level 3)")
+  if (length(sheet) != 1L || !identical(names(x), printed)) stop("Unexpected Start Strong pilot layout.", call. = FALSE)
+  names(x) <- c("aggregation", "subgroup", "assessment_year", "district_id", "district_name_upper", "district_name",
+    "test_code", "valid_scores", paste0("pct_l", 1:3))
+  x$source_row <- seq_len(nrow(x)) + 2L
+  x <- x[!is.na(x$test_code), ]
+  if (!all(x$aggregation == "District" & x$subgroup == "Total" & x$assessment_year == "2020-2021")) {
+    stop("Unexpected Start Strong pilot rows.", call. = FALSE)
+  }
+  x[c("aggregation", "assessment_year", "district_name_upper")] <- NULL
+  x$school_id <- NA_character_
+  x$is_state <- FALSE; x$is_district <- TRUE; x$is_school <- FALSE
+  x$publication_scope <- "district"
+  if (!is.null(test_code)) x <- x[x$test_code %in% test_code, ]
+  if (!nrow(x)) return(x)
+  x <- .assessment_printed_cells(x, c("valid_scores", paste0("pct_l", 1:3)))
+  x$source_sheet <- sheet; x$assess_name <- "Start Strong"
+  x$administration <- "fall"; x$administration_year <- 2020L
+  x$subject <- ifelse(grepl("^ELA", x$test_code), "ela", ifelse(grepl("^SC", x$test_code), "science", "math"))
+  key <- x[c("test_code", "district_id")]
+  x$publisher_repeated <- duplicated(key) | duplicated(key, fromLast = TRUE)
+  x
+}
+
 #' Fetch fall Start Strong assessment results
 #'
 #' Start Strong is a separate assessment with three printed support levels.
-#' Serves fall 2021 (school-year end 2022) and fall 2022 (end 2023), including
-#' science. Each test stays identified by its publisher test code. Identifiers
+#' Serves fall 2020 (school-year end 2021), fall 2021 (end 2022) and fall 2022
+#' (end 2023), including science. Fall 2020 was a pilot that districts chose to
+#' join: NJDOE prints district totals only, with no state row, so the districts
+#' do not stand for New Jersey. Each test stays identified by its publisher test code. Identifiers
 #' retain the exact strings printed in that year's files; no cross-year joins.
 #' Repeated identities are flagged and every row is retained. Values are never
 #' summed or filled; masked percentages such as `<10` remain NA with their token.
-#' @param end_year School-year end, 2022 or 2023.
+#' @param end_year School-year end, 2021 to 2023.
 #' @param test_code Optional publisher test code (e.g. `"ELA04"`, `"ALG01"`,
 #'   `"SC06"`). NULL returns every published test.
 #' @return A data frame of printed counts and three performance percentages,
@@ -270,7 +303,7 @@ fetch_start_strong <- function(end_year, test_code = NULL) {
   sources <- .assessment_extra_sources()
   sources <- sources[sources$type == "assessment_start_strong" & sources$end_year == end_year, ]
   if (!is.null(test_code)) sources <- sources[sources$test_code == "all" | sources$test_code %in% test_code, ]
-  if (!nrow(sources)) stop("Start Strong coverage is fall 2021 and fall 2022 (end years 2022 and 2023).", call. = FALSE)
+  if (!nrow(sources)) stop("Start Strong coverage is fall 2020 to fall 2022 (end years 2021 to 2023).", call. = FALSE)
   dplyr::bind_rows(lapply(seq_len(nrow(sources)), function(i) {
     source <- sources[i, ]
     .assessment_extra_read(source, function(path) .parse_start_strong(path, source, test_code))

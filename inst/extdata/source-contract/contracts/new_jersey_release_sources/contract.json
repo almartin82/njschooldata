@@ -6206,6 +6206,21 @@
     {
       "alternatives": [
         [
+          "start-strong-2021"
+        ]
+      ],
+      "function": "nj_release_source",
+      "parser_version": "publisher-bytes-v1",
+      "schema_version": "1",
+      "selectors": {
+        "family": "assessment",
+        "file_id": "start-strong-2021"
+      },
+      "workspace_bytes": 0
+    },
+    {
+      "alternatives": [
+        [
           "start-strong-2022"
         ]
       ],
